@@ -4,31 +4,50 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Social Edit by Munira</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pinyon+Script&family=Questrial&display=swap" rel="stylesheet">
+<meta name="description" content="The Social Edit by Munira: graphic design and social media management by Munira Sampalwala.">
 <style>
 /* VOICE  warm, editorial, a little playful: a designer with a coffee in hand
-   IDEA   the page behaves like her Instagram: you scroll a feed, and the feed scrolls back
-   PICTURE her own work: floating feed tiles, tumbling polaroids, a pinned phone
-   COLOUR olive #67662A and cream #F4F0DD in full-bleed fields, ink for type
-   TYPE   Instrument Serif (her condensed serif), Questrial (her Century Gothic), Pinyon Script */
-:root{--olive:#67662A;--olive-d:#4c4b1d;--cream:#F4F0DD;--cream-2:#EAE3C8;--ink:#2a2914;--soft:#6f6c52;color-scheme:light}
+   IDEA   her work kept like paper file folders on a graph-paper desk
+   COLOUR olive #67662A and cream #F4F0DD, folders run deep olive to sand
+   TYPE   Perandory (display, uppercase headings), Century Gothic (body), Amoresa (script) */
+@font-face{font-family:"Perandory";src:url(fonts/Perandory-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"CenturyGothicWeb";src:url(fonts/CenturyGothic.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"CenturyGothicWeb";src:url(fonts/CenturyGothic-Italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"CenturyGothicWeb";src:url(fonts/CenturyGothic-Bold.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Amoresa";src:url(fonts/Amoresa.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+:root{--olive:#67662A;--olive-d:#4c4b1d;--cream:#F4F0DD;--cream-2:#EAE3C8;--paper:#FBF8EC;--ink:#2a2914;--soft:#6f6c52;
+  --f-display:"Perandory",Didot,"Bodoni 72",Georgia,serif;
+  --f-body:"CenturyGothicWeb","Century Gothic","Questrial","Avenir Next",system-ui,sans-serif;
+  --f-script:"Amoresa","Snell Roundhand",cursive;
+  --navh:64px;--step:10px;--tabh:44px;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
 html{scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 Questrial,"Century Gothic",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
+html.lb-open{overflow:hidden}
+body{margin:0;color:var(--ink);font:16px/1.6 var(--f-body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+.paper,body{background-color:var(--cream);background-image:linear-gradient(rgba(103,102,42,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(103,102,42,.06) 1px,transparent 1px);background-size:24px 24px}
+img{display:block;max-width:100%;height:auto}
 a{color:inherit}
-.serif{font-family:"Instrument Serif",Didot,Georgia,serif;font-weight:400;letter-spacing:-.01em}
-.script{font-family:"Pinyon Script",cursive}
-.lab{font-size:13px;color:var(--soft)}
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}.w>span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.8,.2,1) calc(var(--i)*55ms)}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1.05}
+.serif{font-family:var(--f-display);font-weight:400}
+.script{font-family:var(--f-script);font-weight:400;text-transform:none;letter-spacing:0}
+.lab{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+section,header{scroll-margin-top:var(--navh)}
+:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+/* word reveal: the mask has room above, below and to the sides so script swashes are never clipped */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.15em .12em .3em;margin:-.15em -.12em -.3em}
+.w>span{display:inline-block;transform:translateY(calc(100% + .5em));transition:transform 1s cubic-bezier(.2,.8,.2,1) calc(var(--i)*55ms)}
 .in .w>span{transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.w>span{transform:none}}
+.vw{all:unset;display:block;cursor:pointer;width:100%}
+.vw::after{content:"";position:absolute;inset:0;z-index:3}
+.vw:focus-visible::after{outline:3px solid var(--olive);outline-offset:2px}
+.clip{position:absolute;width:26px;height:76px;fill:none;stroke:#8f8d6c;stroke-width:2.4;stroke-linecap:round;z-index:4;pointer-events:none;filter:drop-shadow(1px 2px 1px rgba(42,41,20,.25))}
+.draw path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s cubic-bezier(.6,0,.3,1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.w>span{transform:none}.draw path{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="clipS" viewBox="0 0 26 76"><path d="M17 24V60a5 5 0 0 1-10 0V10a8 8 0 0 1 16 0V62a11 11 0 0 1-22 0V18"/></symbol></svg>
 
 <style>
 .grain{position:fixed;inset:-50%;pointer-events:none;z-index:90;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1s steps(4) infinite}
@@ -42,119 +61,123 @@ a{color:inherit}
 .cur b{font-weight:400;opacity:0;transition:opacity .2s}
 .cur.big{width:74px;height:74px;margin:-37px 0 0 -37px;background:rgba(103,102,42,.88)}.cur.big b{opacity:1}
 @media (hover:none){.cur{display:none}}
-nav{position:fixed;inset:0 0 auto;z-index:80;display:flex;align-items:center;justify-content:space-between;padding:18px max(4vw,16px);mix-blend-mode:difference;color:#F4F0DD}
-nav .mk{font-size:26px;text-decoration:none;line-height:1}
-nav ul{display:flex;gap:clamp(12px,2.4vw,34px);list-style:none;margin:0;padding:0;flex-wrap:wrap;justify-content:flex-end}
-nav ul a{text-decoration:none;font-size:14px;position:relative}
-nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s}
-nav ul a:hover::after,nav ul a:focus-visible::after{transform:scaleX(1);transform-origin:left}
-@media (max-width:600px){nav ul li:nth-child(-n+2){display:none}}
+.top-nav{position:fixed;inset:0 0 auto;z-index:80;height:var(--navh);display:flex;align-items:center;justify-content:space-between;padding:0 max(4vw,16px);mix-blend-mode:difference;color:#F4F0DD}
+.top-nav .mk{font-size:26px;text-decoration:none;line-height:1;white-space:nowrap}
+.top-nav ul{display:flex;gap:clamp(14px,2.4vw,34px);list-style:none;margin:0;padding:0}
+.top-nav ul a{text-decoration:none;font-size:13px;letter-spacing:.1em;text-transform:uppercase;position:relative}
+.top-nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s}
+.top-nav ul a:hover::after,.top-nav ul a:focus-visible::after{transform:scaleX(1);transform-origin:left}
+@media (max-width:420px){.top-nav .mk{font-size:21px}.top-nav ul{gap:14px}.top-nav ul a{font-size:11px;letter-spacing:.06em}.top-nav li:nth-child(2){display:none}}
 </style>
 <div class="grain" aria-hidden="true"></div>
 <div class="loader" aria-hidden="true"><img src="img/logo-white.png" alt=""><span class="serif" id="pct">0</span></div>
 <div class="cur" aria-hidden="true"><b>view</b></div>
-<nav aria-label="Main">
+<nav class="top-nav" aria-label="Main">
   <a class="mk serif" href="#top" data-go>The Social Edit</a>
-  <ul><li><a href="#about" data-go>About</a></li><li><a href="#services" data-go>Services</a></li><li><a href="#work" data-go>Work</a></li><li><a href="#stories" data-go>Stories</a></li><li><a href="#contact" data-go>Contact</a></li></ul>
+  <ul><li><a href="#about" data-go>About</a></li><li><a href="#services" data-go>Services</a></li><li><a href="#work" data-go>Work</a></li><li><a href="#contact" data-go>Contact</a></li></ul>
 </nav>
 
 <style>
-.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--cream)}
-.h-in{position:absolute;inset:0;display:grid;place-items:center;will-change:transform}
-.h-logo{width:min(520px,72vw);text-align:center;position:relative;z-index:3}
+/* file-folder pile: used in the hero, the work cover and (as single tabs) on each folder */
+.pile{position:relative;height:calc(var(--th) + 4*var(--st) + var(--last))}
+.pf{position:absolute;left:0;right:0;bottom:0;top:calc(var(--th) + var(--k)*var(--st));z-index:var(--k);background:var(--fc);color:var(--ft);border-radius:14px 14px 0 0;box-shadow:0 -8px 22px -14px rgba(42,41,20,.55);text-decoration:none;transition:translate .35s cubic-bezier(.2,.8,.2,1)}
+.pf:hover,.pf:focus-visible{translate:0 -6px}
+.pt{position:absolute;bottom:calc(100% - 1px);left:calc(2% + var(--k)*19.2%);height:var(--th);min-width:clamp(104px,17.5%,250px);padding:0 10px;background:var(--fc);border-radius:12px 12px 0 0;display:flex;align-items:center;justify-content:center}
+.lbl{display:inline-block;background:var(--paper);color:var(--ink);font:12px/1 var(--f-body);text-transform:uppercase;letter-spacing:.1em;padding:6px 9px 5px;border-radius:3px;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(42,41,20,.14)}
+.pd{position:absolute;left:3%;top:12px;max-width:94%;font-size:24px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:1100px){.pd{display:none}}
+@media (max-width:760px){.pt{left:calc(3% + var(--k)*13%);min-width:0;padding:0 8px}.lbl{font-size:11px;letter-spacing:.08em;padding:5px 7px 4px}}
+
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;--pileh:calc(var(--th) + 4*var(--st) + var(--last))}
+.h-pile{position:absolute;left:max(3vw,10px);right:max(3vw,10px);bottom:0;--st:36px;--th:36px;--last:44px}
+.h-pile .pf{transform:translateY(300px)}
+.ready .h-pile .pf{transform:none;transition:transform 1.1s cubic-bezier(.34,1.45,.6,1) calc(1.3s + var(--k)*110ms),translate .35s}
+.hero{--st:36px;--th:36px;--last:44px}
+.h-in{position:absolute;inset:var(--navh) 0 calc(var(--pileh) + 70px);display:grid;place-items:center;will-change:transform}
+.h-logo{text-align:center;position:relative}
+.h-logo h1{margin:0 auto;width:min(500px,74vw,calc((100svh - var(--pileh) - 260px)*1.35))}
 .h-logo img{width:100%;clip-path:inset(0 100% 0 0);transition:clip-path 1.8s cubic-bezier(.65,0,.2,1) .5s}
-.ready .h-logo img{clip-path:inset(0 0 0 0)}
-.h-tag{font-size:clamp(22px,3vw,34px);margin:.3em 0 0;opacity:0;transform:translateY(16px);transition:1s 1.6s}
+.ready .h-logo img{clip-path:inset(-2% -2% -2% -2%)}
+.h-tag{font-family:var(--f-display);font-size:clamp(20px,2.8vw,32px);white-space:nowrap;margin:.35em 0 0;opacity:0;transform:translateY(16px);transition:1s 1.6s}
 .ready .h-tag{opacity:1;transform:none}
-.tile{position:absolute;z-index:2;box-shadow:0 18px 40px -18px rgba(42,41,20,.45);opacity:0;transition:opacity 1.2s calc(1.2s + var(--d)*120ms)}
-.ready .tile{opacity:1}
-.tile img{width:100%;height:100%;object-fit:cover}
-.tile .tw{width:100%;height:100%;will-change:transform}
-.t1{width:clamp(110px,15vw,230px);aspect-ratio:4/5;left:5vw;top:15%;rotate:-7deg}
-.t2{width:clamp(90px,11vw,170px);aspect-ratio:1;left:15vw;bottom:9%;rotate:5deg}
-.t3{width:clamp(120px,17vw,260px);aspect-ratio:735/808;right:5vw;top:13%;rotate:6deg}
-.t4{width:clamp(90px,10vw,160px);aspect-ratio:4/5;right:17vw;bottom:7%;rotate:-4deg}
-.t5{width:clamp(70px,8vw,130px);aspect-ratio:4/5;left:23vw;top:7%;rotate:3deg}
-.t6{width:clamp(70px,7vw,110px);aspect-ratio:9/16;right:26vw;top:6%;rotate:-8deg}
-.scroll-cue{position:absolute;left:50%;bottom:22px;translate:-50% 0;font-size:13px;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:3}
-.scroll-cue i{width:1px;height:42px;background:var(--olive);transform-origin:top;animation:cue 2s infinite}
-@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media (max-width:600px){.t5,.t6{display:none}.t1{top:12%;left:3vw}.t3{top:auto;bottom:16%;right:3vw}.t2{bottom:12%;left:6vw}.t4{top:14%;bottom:auto;right:6vw}.h-logo{width:78vw}}
+.h-note{position:absolute;left:50%;bottom:calc(var(--pileh) + 6px);display:flex;align-items:flex-start;gap:6px;color:var(--olive);pointer-events:none}
+.h-note span{font-style:italic;font-size:15px;transform:translateY(-6px);opacity:0;transition:opacity .8s 2.1s}
+.ready .h-note span{opacity:1}
+.h-note svg{width:70px;height:62px;fill:none;stroke:var(--olive);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ready .h-note path{stroke-dashoffset:0;transition-delay:2.2s}
+@media (max-width:760px){.hero{--st:32px;--th:32px;--last:40px}.h-note{left:auto;right:8vw}.h-in{bottom:calc(var(--pileh) + 74px)}}
 </style>
 <header class="hero" id="top">
   <div class="h-in" id="hIn">
-    <div class="tile t1" data-depth=".35" style="--d:0"><div class="tw"><img src="img/parina-2.jpg" alt="Parina International feed tile"></div></div>
-    <div class="tile t2" data-depth=".6" style="--d:1"><div class="tw"><img src="img/dd-2.jpg" alt="Double Dragon feed tile"></div></div>
-    <div class="tile t3" data-depth=".45" style="--d:2"><div class="tw"><img src="img/poster.jpg" alt="A printed card that reads You look like my next dream client"></div></div>
-    <div class="tile t4" data-depth=".7" style="--d:3"><div class="tw"><img src="img/jamjar-1.jpg" alt="Jamjar Diner feed tile"></div></div>
-    <div class="tile t5" data-depth=".25" style="--d:4"><div class="tw"><img src="img/seefah-1.jpg" alt="Seefah feed tile"></div></div>
-    <div class="tile t6" data-depth=".8" style="--d:5"><div class="tw"><img src="img/s-mariyam-2.jpg" alt="Mariyam Tandiwala Valentine's story"></div></div>
-    <div class="h-logo"><h1 style="margin:0"><img src="img/logo-olive.png" alt="The Social Edit by Munira"></h1><p class="h-tag serif">Your story, <em>our edit.</em></p></div>
+    <div class="h-logo">
+      <h1><img src="img/logo-olive.png" width="814" height="602" alt="The Social Edit by Munira"></h1>
+      <p class="h-tag">Your story, <em>our edit.</em></p>
+    </div>
   </div>
+  <div class="h-note" aria-hidden="true"><span>open a folder</span><svg class="draw" viewBox="0 0 70 62"><path pathLength="1" d="M4 6C26 4 46 14 44 32C43 42 40 48 46 56"/><path pathLength="1" d="M36 48L46 57L52 45"/></svg></div>
+  <nav class="pile h-pile" id="hPile" aria-label="Work folders"></nav>
 </header>
 
 <style>
-.curve{position:relative;z-index:2;margin-top:-14vh;border-radius:50% 50% 0 0/var(--cry,0px) var(--cry,0px) 0 0}
+.curve{position:relative;z-index:2;margin-top:-6vh;border-radius:50% 50% 0 0/var(--cry,0px) var(--cry,0px) 0 0}
 .about{background:var(--olive);color:var(--cream);padding:clamp(90px,16vh,180px) max(6vw,16px) clamp(80px,14vh,160px)}
 .ab{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center}
-.ab h2{font-size:clamp(44px,6.4vw,92px);line-height:1;margin:0 0 .35em}
-.ab h2 em{font-family:"Pinyon Script",cursive;font-style:normal;font-size:.82em;color:#E7DFB8}
+.ab h2{font-size:clamp(40px,5.4vw,80px);margin:0 0 .4em}
+.ab h2 em{display:block;font-family:var(--f-script);font-style:normal;text-transform:none;letter-spacing:0;font-size:.95em;line-height:1.25;color:#E7DFB8;margin-top:.1em}
 .ab p{font-size:clamp(16px,1.4vw,19px);max-width:52ch;color:#ECE7CF}
-.ab .lab{color:#D6D0AE}
-.pol-stage{position:relative;height:clamp(420px,52vw,640px)}
-.pol{position:absolute;background:#FBF8EC;padding:12px 12px 52px;box-shadow:0 30px 60px -25px rgba(0,0,0,.55);width:clamp(180px,22vw,300px);will-change:transform}
-.pol img{aspect-ratio:4/5;object-fit:cover;width:100%;filter:grayscale(1) contrast(1.05)}
-.pol figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;color:var(--ink);font-size:clamp(22px,2.2vw,30px)}
-.pol.a{left:2%;top:4%}.pol.b{right:2%;bottom:2%}
-.tape{position:absolute;top:-14px;left:50%;width:90px;height:28px;translate:-50% 0;rotate:-4deg;background:rgba(234,227,200,.75);box-shadow:0 2px 6px rgba(0,0,0,.08)}
-.ring{position:absolute;left:38%;top:40%;width:150px;opacity:.5;pointer-events:none}
-@media (max-width:760px){.ab{grid-template-columns:1fr}.pol-stage{height:520px}.pol{width:200px}}
+.ab .lab{color:#ECE7CF}
+.pol-stage{position:relative;height:clamp(440px,46vw,620px);display:grid;place-items:center}
+.pol{position:relative;margin:0;background:var(--paper);padding:14px 14px 64px;box-shadow:0 30px 60px -25px rgba(0,0,0,.55);width:clamp(230px,26vw,340px);will-change:transform}
+.pimg{position:relative;aspect-ratio:4/5;background:#ddd5b6;overflow:hidden}
+.pimg img{width:100%;height:100%;object-fit:cover}
+.pol.missing img{visibility:hidden}
+.pol.missing .pimg::after{content:"photo: img/munira.jpg";position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);font-size:13px;letter-spacing:.06em}
+.pol figcaption{position:absolute;left:0;right:0;bottom:6px;text-align:center;color:var(--ink);font-size:clamp(24px,2.3vw,32px);line-height:1.6;white-space:nowrap}
+.pol .clip{top:-38px;left:22%;rotate:-6deg}
+.ring{position:absolute;left:8%;top:6%;width:170px;opacity:.5;pointer-events:none}
+@media (max-width:760px){.ab{grid-template-columns:1fr}.pol-stage{height:500px}}
 </style>
+<main id="main">
 <section class="about curve" id="about" data-curve>
   <div class="ab">
     <div data-io>
       <p class="lab">About me</p>
-      <h2 class="serif" data-split>From pencils to pixels: <em>my creative journey</em></h2>
+      <h2 data-split>From pencils to pixels: <em>my creative journey</em></h2>
       <p>A graphic designer and social media enthusiast. I blend aesthetic vision with strategic content. Whether it’s crafting a dreamy grid layout or sketching ideas on Procreate with a coffee in hand, design is my language.</p>
       <p>Inspired by travel, textures and storytelling, I turn ideas into visuals, and visuals into impact.</p>
     </div>
-    <div class="pol-stage" id="polStage">
+    <div class="pol-stage">
       <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><filter id="rough"><feTurbulence baseFrequency=".05" numOctaves="2"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter><g filter="url(#rough)" fill="none" stroke="#3f3e17"><circle cx="50" cy="50" r="40" stroke-width="5" opacity=".5"/><circle cx="50" cy="50" r="35" stroke-width="1.5" opacity=".35"/></g></svg>
-      <figure class="pol a" data-pol="-1" style="margin:0"><span class="tape"></span><img src="img/me-scarf.jpg" alt="Munira, smiling in a white headscarf and glasses"><figcaption class="script">from pencils</figcaption></figure>
-      <figure class="pol b" data-pol="1" style="margin:0"><span class="tape"></span><img src="img/me-smile.jpg" alt="Munira, smiling with her chin resting on her hand"><figcaption class="script">to pixels</figcaption></figure>
+      <figure class="pol" id="mePol" data-pol="1"><svg class="clip" aria-hidden="true"><use href="#clipS"/></svg><div class="pimg"><img src="img/munira.jpg" width="958" height="1092" alt="Munira Sampalwala"></div><figcaption class="script">from pencils to pixels</figcaption></figure>
     </div>
   </div>
 </section>
 
 <style>
-.svc{background:var(--cream);padding:clamp(90px,16vh,170px) max(6vw,16px) clamp(60px,10vh,120px)}
+.svc{padding:clamp(90px,16vh,170px) max(6vw,16px) clamp(60px,10vh,120px)}
 .svc-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(24px,5vw,80px)}
-.svc h2{font-size:clamp(44px,6vw,88px);line-height:1;margin:0;color:var(--olive)}
+.svc h2{font-size:clamp(40px,5.4vw,80px);margin:0;color:var(--olive)}
 .svc ol{list-style:none;margin:0;padding:0;counter-reset:s}
-.svc li{counter-increment:s;position:relative;display:flex;align-items:baseline;gap:22px;padding:22px 0;font-size:clamp(28px,3.6vw,52px);line-height:1.05;cursor:default;transition:color .4s,padding .5s cubic-bezier(.2,.8,.2,1)}
-.svc li::before{content:"0" counter(s);font:13px Questrial,sans-serif;color:var(--soft)}
+.svc li{counter-increment:s;position:relative}
+.svc li a{display:flex;align-items:baseline;gap:22px;padding:22px 0;font-size:clamp(26px,3.4vw,48px);line-height:1.1;text-decoration:none;transition:color .4s,padding .5s cubic-bezier(.2,.8,.2,1)}
+.svc li a::before{content:"0" counter(s);font:13px var(--f-body);color:var(--soft)}
 .svc li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--olive);transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.7,0,.2,1) calc(var(--i)*120ms)}
 .svc ol.in li::after{transform:scaleX(1)}
-.svc li:hover{color:var(--olive);padding-left:14px}
-.prev{position:fixed;left:0;top:0;z-index:60;width:220px;aspect-ratio:4/5;pointer-events:none;overflow:hidden;opacity:0;scale:.6;transition:opacity .35s,scale .45s cubic-bezier(.2,.8,.2,1);box-shadow:0 30px 60px -25px rgba(42,41,20,.5)}
-.prev.on{opacity:1;scale:1}
-.prev img{width:100%;height:100%;object-fit:cover}
+.svc li a:hover,.svc li a:focus-visible{color:var(--olive);padding-left:14px}
 @media (max-width:760px){.svc-in{grid-template-columns:1fr}}
-@media (hover:none){.prev{display:none}}
 </style>
-<section class="svc curve" id="services" data-curve>
+<section class="svc curve paper" id="services" data-curve>
   <div class="svc-in">
-    <div data-io><p class="lab">My services</p><h2 class="serif" data-split>What I bring to the table</h2></div>
+    <div data-io><p class="lab">My services</p><h2 data-split>What I bring to the table</h2></div>
     <ol data-io>
-      <li class="serif" style="--i:0" data-img="img/kmg.jpg">Social media management</li>
-      <li class="serif" style="--i:1" data-img="img/seefah-2.jpg">Content curation</li>
-      <li class="serif" style="--i:2" data-img="img/thai-poster.jpg">Branding &amp; designing</li>
-      <li class="serif" style="--i:3" data-img="img/jamjar-2.jpg">Photoshoots &amp; videoshoots</li>
-      <li class="serif" style="--i:4" data-img="img/parina-1.jpg">Moodboards</li>
+      <li style="--i:0"><a class="serif" href="#f-social" data-go>Social media management</a></li>
+      <li style="--i:1"><a class="serif" href="#f-social" data-go>Content curation</a></li>
+      <li style="--i:2"><a class="serif" href="#f-design" data-go>Branding &amp; designing</a></li>
+      <li style="--i:3"><a class="serif" href="#f-social" data-go>Photoshoots &amp; videoshoots</a></li>
+      <li style="--i:4"><a class="serif" href="#f-previous" data-go>Moodboards</a></li>
     </ol>
   </div>
 </section>
-<div class="prev" aria-hidden="true"><img alt="" id="prevImg"></div>
 
 <style>
 .mq{background:var(--olive);color:var(--cream);padding:26px 0;overflow:hidden;position:relative;z-index:3}
@@ -162,62 +185,88 @@ nav ul a:hover::after,nav ul a:focus-visible::after{transform:scaleX(1);transfor
 .mq-row a{flex:none;font-size:clamp(30px,4.4vw,64px);text-decoration:none;padding:0 .45em;display:inline-flex;align-items:center;gap:.9em;transition:color .3s}
 .mq-row a::after{content:"";width:.18em;height:.18em;border-radius:50%;background:#C9C292}
 .mq-row a:hover{color:#E7DFB8;font-style:italic}
-.mq-row.r2 a{font-size:clamp(22px,2.6vw,36px);color:#D6D0AE}
-.mq p{margin:0 0 10px max(6vw,16px);font-size:13px;color:#D6D0AE}
+.mq-row.r2 a{font-size:clamp(22px,2.6vw,36px);color:#ECE7CF}
+.mq p{margin:0 0 10px max(6vw,16px);color:#ECE7CF}
 </style>
 <section class="mq" aria-label="Accounts I have worked on">
-  <p>Accounts I have worked on</p>
+  <p class="lab">Accounts I have worked on</p>
   <div class="mq-row r1 serif" id="mq1"></div>
   <div class="mq-row r2 serif" id="mq2"></div>
 </section>
 
 <style>
-.gl{background:var(--cream);padding:clamp(80px,14vh,150px) max(4vw,16px) clamp(60px,10vh,120px)}
-.gl-in{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,2fr);gap:clamp(20px,4vw,60px)}
-.gl-side{position:sticky;top:96px;align-self:start;background:#FBF8EC;padding:clamp(20px,2.4vw,34px);display:flex;flex-direction:column;gap:16px;min-height:calc(100svh - 130px)}
-.gl-side h2{font-size:clamp(44px,5.4vw,80px);line-height:.95;margin:0;color:var(--olive)}
-.gl-side .cnt{margin-top:auto;font-size:clamp(56px,7vw,110px);line-height:1;color:var(--olive)}
-.gl-side .cnt small{font-size:.3em;color:var(--soft)}
-.gl-side .now{font-size:22px;min-height:1.6em}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
-.col{display:flex;flex-direction:column;gap:18px;will-change:transform}
-.col.c2{padding-top:22vh}
-.card{position:relative;margin:0;background:#FBF8EC;padding:12px}
-.card .im{position:relative;overflow:hidden}
-.card img{width:100%;height:auto;transform:scale(1.15);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
-.card.in img{transform:scale(1)}
-.card:hover img{transform:scale(1.04)}
-.strips{position:absolute;inset:0;display:flex;flex-direction:column;pointer-events:none}
-.strips i{flex:1;background:#FBF8EC;transform-origin:top;transition:transform .75s cubic-bezier(.7,0,.2,1) calc(var(--k)*45ms)}
-.card.in .strips i{transform:scaleY(0)}
-.card figcaption{display:flex;justify-content:space-between;gap:10px;padding-top:10px;font-size:14px}
-.card figcaption span{color:var(--soft)}
-@media (max-width:860px){.gl-in{grid-template-columns:1fr}.gl-side{position:relative;top:0;min-height:0}.gl-side .cnt{display:none}}
-@media (max-width:520px){.cols{grid-template-columns:1fr}.col.c2{padding-top:0}}
+.cover{padding:clamp(90px,15vh,160px) max(3vw,10px) 0;position:relative;z-index:1}
+.cover-head{max-width:1240px;margin:0 auto clamp(40px,7vh,80px);padding:0 max(3vw,6px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 40px}
+.cover-head h2{font-size:clamp(48px,7vw,110px);margin:0;color:var(--olive)}
+.cover-head .script{font-size:clamp(34px,4vw,56px);color:var(--olive);margin:0;line-height:1.4}
+.c-pile{--st:92px;--th:46px;--last:120px;max-width:1320px;margin:0 auto}
+.c-pile .lbl{font-size:13px}
+@media (max-width:760px){.c-pile{--st:46px;--th:34px;--last:60px}}
 </style>
-<section class="gl" id="work">
-  <div class="gl-in">
-    <aside class="gl-side" data-io>
-      <p class="lab" style="margin:0">Grid layouts</p>
-      <h2 class="serif" data-split>Aesthetic feed flow</h2>
-      <p style="margin:0">Grids planned as one picture: colour, rhythm and texture across every tile. Most of these were made with my previous agency, Detales Brand Communications.</p>
-      <p class="now serif" id="glNow">Parina International</p>
-      <div class="cnt serif"><span id="glN">01</span><small> / <span id="glT">15</span></small></div>
-    </aside>
-    <div class="cols"><div class="col c1" id="c1"></div><div class="col c2" id="c2"></div></div>
-  </div>
+<section class="cover" id="work" aria-labelledby="h-work">
+  <div class="cover-head" data-io><div><p class="lab">Portfolio</p><h2 id="h-work" data-split>The work</h2></div><p class="script">open a folder</p></div>
+  <nav class="pile c-pile" id="cPile" aria-label="Work folders"></nav>
 </section>
 
 <style>
-.ph{position:relative;z-index:4;background:var(--olive-d);color:var(--cream);transition:background-color .8s}
-.ph-stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(16px,4vw,70px);padding:80px max(5vw,16px) 40px}
-.ph-txt .lab{color:#D6D0AE}
-.ph-name{position:relative;font-size:clamp(40px,4.8vw,76px);height:3em;overflow:hidden}
-.ph-name h3{position:absolute;inset:0;margin:0;font-size:1em;display:flex;align-items:flex-end;line-height:.98;transform:translateY(110%);transition:transform .9s cubic-bezier(.7,0,.2,1)}
-.ph-name h3.on{transform:none}.ph-name h3.gone{transform:translateY(-110%)}
-.ph-cat{font-size:18px;color:#E7DFB8;min-height:1.6em;margin:8px 0}
-.ph-txt a{font-size:15px;color:#D6D0AE;text-underline-offset:4px}
-.phone{position:relative;width:min(300px,64vw,calc((100svh - 160px)*.4615));aspect-ratio:640/1387;border-radius:46px;padding:9px;background:#141410;box-shadow:0 0 0 2px #3a3a2a,0 50px 90px -30px rgba(0,0,0,.7)}
+/* folders: each slides up over the one before; their tabs cascade in .rail while you read */
+.folders{position:relative;padding:0 max(1.5vw,8px);margin-top:-1px}
+.rail{position:sticky;top:var(--navh);height:0;z-index:30}
+.rt{position:absolute;top:calc(var(--k)*var(--step));left:calc(2% + var(--k)*19.2%);height:var(--tabh);min-width:clamp(104px,17.5%,250px);padding:0 10px;display:flex;align-items:center;justify-content:center;background:var(--fc);border-radius:12px 12px 6px 6px;box-shadow:0 10px 20px -12px rgba(42,41,20,.6);text-decoration:none;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .25s,visibility .25s}
+.rt.on{opacity:1;visibility:visible;transform:none}
+.rt.cur .lbl{box-shadow:inset 0 -2px 0 var(--olive),inset 0 0 0 1px rgba(42,41,20,.14)}
+.folder{position:relative;z-index:calc(var(--k) + 1);padding-top:var(--tabh);scroll-margin-top:calc(var(--navh) + var(--k)*var(--step))}
+.folder+.folder{margin-top:-26px}
+.f-tab{position:absolute;top:0;left:calc(2% + var(--k)*19.2%);height:calc(var(--tabh) + 1px);min-width:clamp(104px,17.5%,250px);padding:0 10px;display:flex;align-items:center;justify-content:center;background:var(--fc);border-radius:12px 12px 0 0}
+.f-body{background:var(--fc);color:var(--ft);border-radius:18px 18px 0 0;box-shadow:0 -14px 30px -18px rgba(42,41,20,.5);padding-bottom:clamp(60px,10vh,110px)}
+.folder:last-of-type .f-body{padding-bottom:clamp(120px,18vh,200px)}
+.f-tab,.f-head{transform:translateY(70px);transition:transform 1.1s cubic-bezier(.34,1.5,.6,1)}
+.folder.in .f-tab,.folder.in .f-head{transform:none}
+.f-head{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,80px);align-items:center;padding:clamp(60px,10vh,110px) max(5vw,20px) clamp(40px,7vh,80px)}
+.f-name{font-size:clamp(64px,9vw,140px);line-height:1.15;margin:0 0 .05em;padding:.05em .1em .1em 0}
+.f-desc{font-size:24px;line-height:1.35;margin:0 0 .9em;max-width:30ch}
+.f-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:clamp(19px,1.6vw,22px)}
+.folder[data-mid] .f-list{font-size:24px}
+.f-list li{display:flex;align-items:baseline;gap:14px}
+.f-list li::before{content:"";flex:none;width:9px;height:9px;border:1.5px solid currentColor;border-radius:50%;transform:translateY(-2px)}
+.f-prev{position:relative;display:flex;justify-content:center;padding:40px 0 20px}
+.f-arrow{position:absolute;left:-40px;top:38%;width:110px;height:56px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.folder.in .f-arrow path{stroke-dashoffset:0;transition-delay:.7s}
+.cpol{position:relative;margin:0;background:var(--paper);padding:12px 12px 58px;width:clamp(210px,24vw,320px);box-shadow:0 30px 50px -24px rgba(0,0,0,.55);rotate:var(--r,4deg);will-change:transform}
+.cpol .pi{aspect-ratio:4/5;overflow:hidden}
+.cpol img{width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%)}
+.cpol figcaption{position:absolute;left:0;right:0;bottom:4px;text-align:center;color:var(--ink);font-size:clamp(24px,2.2vw,30px);line-height:1.6;white-space:nowrap}
+.cpol .clip{top:-36px;right:20%}
+.note{position:relative;background:var(--paper);color:var(--ink);padding:36px 30px;width:min(340px,100%);box-shadow:0 30px 50px -24px rgba(0,0,0,.45);rotate:-2deg;font-size:19px;line-height:1.5}
+.note .clip{top:-38px;left:24px}
+.f-sec{max-width:1280px;margin:0 auto;padding:0 max(5vw,20px)}
+.f-sub{font-size:clamp(30px,3.6vw,52px);margin:0 0 .6em}
+@media (prefers-reduced-motion:reduce){.f-tab,.f-head{transform:none}}
+@media (max-width:760px){
+  .rail{height:auto;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px max(1.5vw,8px);margin:0 calc(-1*max(1.5vw,8px));background:rgba(244,240,221,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 14px -10px rgba(42,41,20,.4)}
+  .rail::-webkit-scrollbar{display:none}
+  .rt{position:static;flex:none;opacity:1;visibility:visible;transform:none;height:36px;min-width:0;padding:0 5px;border-radius:8px;box-shadow:none;background:transparent;border:1px solid rgba(103,102,42,.35)}
+  .rt.cur{background:var(--fc);border-color:var(--fc)}
+  .rt.cur .lbl{box-shadow:inset 0 0 0 1px rgba(42,41,20,.14)}
+  .folder{--tabh:36px;scroll-margin-top:calc(var(--navh) + 52px)}
+  .f-tab{left:calc(3% + var(--k)*13%);min-width:0;padding:0 8px}
+  .f-head{grid-template-columns:1fr;padding-top:44px}
+  .f-desc{font-size:20px}.folder[data-mid] .f-desc{font-size:24px}
+  .f-arrow{left:2%;top:-6px;rotate:70deg;width:80px}
+}
+</style>
+
+<style>
+/* folder 1: pinned phone */
+.ph{position:relative;background:var(--olive-d);color:var(--cream);transition:background-color .8s}
+.ph-stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(16px,4vw,70px);padding:calc(var(--navh) + 4*var(--step) + var(--tabh) + 20px) max(5vw,16px) 40px}
+.ph-txt .lab{color:#ECE7CF}
+.ph-name{display:grid;overflow:hidden;font-size:clamp(34px,4vw,64px);padding:.1em 0}
+.ph-name h3{grid-area:1/1;align-self:end;margin:0;font-size:1em;line-height:1.05;opacity:0;transform:translateY(115%);transition:transform .9s cubic-bezier(.7,0,.2,1),opacity .5s}
+.ph-name h3.on{transform:none;opacity:1}.ph-name h3.gone{transform:translateY(-230%)}
+.ph-cat{font-size:18px;color:#F1EBD2;min-height:1.6em;margin:8px 0}
+.ph-txt a{font-size:15px;color:#F1EBD2;text-underline-offset:4px}
+.phone{position:relative;width:min(300px,64vw,calc((100svh - 240px)*.4615));aspect-ratio:640/1387;border-radius:46px;padding:9px;background:#141410;box-shadow:0 0 0 2px #3a3a2a,0 50px 90px -30px rgba(0,0,0,.7)}
 .phone::before{content:"";position:absolute;top:18px;left:50%;translate:-50% 0;width:28%;height:24px;border-radius:20px;background:#141410;z-index:3}
 .scr{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#000}
 .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
@@ -225,102 +274,203 @@ nav ul a:hover::after,nav ul a:focus-visible::after{transform:scaleX(1);transfor
 .ghost{width:min(200px,15vw);aspect-ratio:640/1387;rotate:7deg;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -25px rgba(0,0,0,.7);position:relative;opacity:.95}
 .ghost img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s}
 .ph-n{font-size:clamp(40px,5vw,72px);line-height:1}
-.ph-n small{font-size:.32em;color:#D6D0AE}
+.ph-n small{font-size:.32em;color:#ECE7CF}
 .dots{display:flex;gap:6px;flex-wrap:wrap}
 .dots i{width:22px;height:3px;background:rgba(244,240,221,.25);transition:background .4s}
 .dots i.on{background:var(--cream)}
-@media (max-width:860px){.ph-stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;justify-items:center;text-align:center;padding-top:76px;gap:14px}.ph-side{display:none}.ph-name{font-size:clamp(30px,8vw,52px);height:2.05em;width:100%}.ph-name h3{justify-content:center}.phone{width:min(260px,58vw,calc((100svh - 290px)*.4615));border-radius:34px;padding:7px}.scr{border-radius:28px}.ph-cat{margin:2px 0}}
-</style>
-<section class="ph" id="phone" aria-label="Instagram pages I manage">
-  <div class="ph-stage">
-    <div class="ph-txt">
-      <p class="lab">Instagram pages · scroll through the feeds</p>
-      <div class="ph-name serif" id="phName"></div>
-      <p class="ph-cat" id="phCat"></p>
-      <a id="phLink" href="#" target="_blank" rel="noopener">View on Instagram</a>
-    </div>
-    <div class="phone"><div class="scr" id="scr"></div></div>
-    <div class="ph-side">
-      <div class="ghost" id="ghost"></div>
-      <div class="ph-n serif"><span id="phN">01</span><small> / <span id="phT">09</span></small></div>
-      <div class="dots" id="dots"></div>
-    </div>
-  </div>
-</section>
+@media (max-width:860px){.ph-stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;justify-items:center;text-align:center;padding-top:calc(var(--navh) + 64px);gap:12px}.ph-side{display:none}.ph-name{font-size:clamp(26px,7vw,46px);width:100%}.ph-name h3{justify-self:center}.phone{width:min(260px,58vw,calc((100svh - 340px)*.4615));border-radius:34px;padding:7px}.scr{border-radius:28px}.ph-cat{margin:2px 0}}
 
-<style>
-.st{position:relative;z-index:5;background:var(--cream)}
-.st-stage{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
-.st-track{display:flex;align-items:center;gap:clamp(16px,2vw,30px);padding:60px 8vw 0;will-change:transform}
-.st-head{flex:none;width:min(420px,78vw);padding-right:3vw}
-.st-head h2{font-size:clamp(56px,7vw,110px);line-height:.95;margin:0;color:var(--olive)}
-.st-head p{max-width:34ch}
-.story{flex:none;width:clamp(170px,19vw,250px);margin:0;transform-origin:50% 120%}
-.story .im{aspect-ratio:9/16;overflow:hidden;box-shadow:0 26px 50px -24px rgba(42,41,20,.55)}
-.story img{width:100%;height:100%;object-fit:cover}
-.story figcaption{font-size:13px;color:var(--soft);padding-top:10px}
-.story.first{margin-left:3vw}
-.st-bar{position:absolute;left:8vw;right:8vw;bottom:30px;height:1px;background:rgba(103,102,42,.25)}
-.st-bar i{position:absolute;inset:0;background:var(--olive);transform-origin:left;transform:scaleX(0)}
-</style>
-<section class="st curve" id="stories" data-curve>
-  <div class="st-stage">
-    <div class="st-track" id="stTrack">
-      <div class="st-head" data-io><p class="lab">Stories</p><h2 class="serif" data-split>Moments, in nine by sixteen</h2><p>Festive greetings, launches and everyday stories for the brands I look after.</p></div>
-    </div>
-    <div class="st-bar" aria-hidden="true"><i id="stBar"></i></div>
-  </div>
-</section>
+/* folder 2: previous work */
+.subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 auto clamp(30px,5vh,50px);max-width:1280px;padding:0 max(5vw,20px)}
+.subtabs button{all:unset;cursor:pointer;padding:10px 18px;border-radius:999px;border:1px solid rgba(244,240,221,.5);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.subtabs button[aria-selected="true"]{background:var(--cream);color:var(--olive);border-color:var(--cream)}
+.subtabs button:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+.gl{padding:0 max(3vw,12px)}
+.gl-in{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,2fr);gap:clamp(20px,4vw,60px)}
+.gl-side{position:sticky;top:calc(var(--navh) + 4*var(--step) + var(--tabh) + 16px);align-self:start;background:var(--paper);color:var(--ink);padding:clamp(20px,2.4vw,34px);display:flex;flex-direction:column;gap:16px;min-height:calc(100svh - 200px)}
+.gl-side{container-type:inline-size}
+.gl-side h3{font-size:min(60px,13cqw);margin:0;color:var(--olive)}
+.gl-side .cnt{margin-top:auto;font-size:clamp(56px,7vw,110px);line-height:1;color:var(--olive)}
+.gl-side .cnt small{font-size:.3em;color:var(--soft)}
+.gl-side .now{font-size:22px;min-height:1.6em;margin:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.col{display:flex;flex-direction:column;gap:18px;will-change:transform}
+.col.c2{padding-top:22vh}
+.card{position:relative;margin:0;background:var(--paper);color:var(--ink);padding:12px}
+.card .im{position:relative;display:block;overflow:hidden}
+.card img{width:100%;height:auto;transform:scale(1.15);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.card.in img{transform:scale(1)}
+.card:hover img{transform:scale(1.04)}
+.strips{position:absolute;inset:0;display:flex;flex-direction:column;pointer-events:none}
+.strips i{flex:1;background:var(--paper);transform-origin:top;transition:transform .75s cubic-bezier(.7,0,.2,1) calc(var(--k)*45ms)}
+.card.in .strips i{transform:scaleY(0)}
+.card figcaption{display:flex;justify-content:space-between;gap:10px;padding-top:10px;font-size:14px}
+.card figcaption span{color:var(--soft)}
+.cre{max-width:1280px;margin:0 auto;padding:0 max(5vw,20px);display:grid;gap:clamp(36px,6vh,60px)}
+.cre h3{font-size:clamp(28px,3vw,44px);margin:0 0 16px}
+.reel{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.cr{position:relative;aspect-ratio:9/16;overflow:hidden;box-shadow:0 26px 40px -24px rgba(0,0,0,.6)}
+.cr img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.cr:hover img{transform:scale(1.04)}
+@media (max-width:860px){.gl-in{grid-template-columns:1fr}.gl-side{position:relative;top:0;min-height:0}.gl-side .cnt{display:none}}
+@media (max-width:520px){.cols{grid-template-columns:1fr}.col.c2{padding-top:0}.reel{grid-template-columns:repeat(2,1fr)}}
 
-<style>
-.menu{position:relative;z-index:5;background:var(--cream-2);padding:clamp(90px,14vh,160px) max(6vw,16px)}
-.menu-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center}
-.menu h2{font-size:clamp(52px,7vw,110px);line-height:.95;margin:0;color:var(--olive)}
-.menu ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
-.menu ul a{font-size:20px;text-underline-offset:5px}
-.menu .pol{position:relative;width:min(380px,80vw);margin:0 auto}
-.menu .pol img{filter:none;aspect-ratio:573/741}
+/* folder 3 to 5 */
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:20px;max-width:980px}
+.menu-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center;margin-bottom:clamp(60px,10vh,110px)}
+.menu-in h3{font-size:clamp(44px,6vw,96px);margin:0 0 .3em;color:var(--olive)}
+.menu-in ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.menu-in ul a{font-size:20px;text-underline-offset:5px}
+.menu-pol{width:min(380px,100%);margin:0 auto;padding-bottom:62px}
+.menu-pol .pi{aspect-ratio:573/741}
+.pgroup{margin-bottom:clamp(50px,8vh,80px)}
+.pgroup h3{font-size:clamp(28px,3.4vw,48px);margin:0 0 20px;color:var(--olive)}
+.pgrid{columns:3 240px;column-gap:16px}
+.pc{position:relative;break-inside:avoid;margin:0 0 16px;background:var(--paper);padding:8px;box-shadow:0 20px 34px -22px rgba(42,41,20,.55)}
+.pc img{width:100%;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.pc .im{display:block;overflow:hidden}
+.pc:hover img{transform:scale(1.03)}
 @media (max-width:760px){.menu-in{grid-template-columns:1fr}}
 </style>
-<section class="menu curve" data-curve aria-label="Menu cards">
-  <div class="menu-in">
-    <div data-io><p class="lab">Menu cards</p><h2 class="serif" data-split>Sip. Savor. Scroll.</h2>
-      <p>Menus designed for Jamjar Diner’s festivals, so the table looks as good as the feed.</p>
-      <ul><li><a href="https://www.behance.net/gallery/205163649/Jamjar-Diner-Menu-Design" target="_blank" rel="noopener">Jamjar Diner · Sandwich &amp; Soda Fest</a></li><li><a href="https://drive.google.com/file/d/11ipQuDEUrbBksCKjTFXvwqCeYdCQu47i/view?usp=sharing" target="_blank" rel="noopener">Jamjar Diner · Gin Festival</a></li></ul>
+
+<div class="folders" id="folders">
+  <nav class="rail" id="rail" aria-label="Folders" data-lenis-prevent></nav>
+
+  <section class="folder" id="f-social" aria-labelledby="h-social">
+    <div class="f-body">
+      <div class="f-head"></div>
+      <div class="ph" id="ph" role="region" aria-label="Instagram pages I manage">
+        <div class="ph-stage">
+          <div class="ph-txt">
+            <p class="lab">Instagram pages · scroll through the feeds</p>
+            <div class="ph-name" id="phName"></div>
+            <p class="ph-cat" id="phCat"></p>
+            <a id="phLink" href="#" target="_blank" rel="noopener">View on Instagram</a>
+          </div>
+          <div class="phone"><div class="scr" id="scr"></div></div>
+          <div class="ph-side">
+            <div class="ghost" id="ghost"></div>
+            <div class="ph-n serif"><span id="phN">01</span><small> / <span id="phT">08</span></small></div>
+            <div class="dots" id="dots"></div>
+          </div>
+        </div>
+      </div>
     </div>
-    <figure class="pol" data-pol="1" data-view style="margin:0"><span class="tape"></span><img src="img/gin-menu.jpg" alt="Gin Seekers menu for Jamjar Diner's Gin Festival"><figcaption class="script">gin seekers</figcaption></figure>
-  </div>
-</section>
+  </section>
+
+  <section class="folder" id="f-previous" aria-labelledby="h-previous">
+    <div class="f-body">
+      <div class="f-head"></div>
+      <div class="subtabs" role="tablist" aria-label="Previous work">
+        <button type="button" role="tab" id="tb-grids" aria-controls="pn-grids" aria-selected="true">Grid layouts</button>
+        <button type="button" role="tab" id="tb-cre" aria-controls="pn-cre" aria-selected="false" tabindex="-1">Creatives</button>
+      </div>
+      <div id="pn-grids" role="tabpanel" aria-labelledby="tb-grids">
+        <div class="gl" id="gl">
+          <div class="gl-in">
+            <aside class="gl-side" data-io>
+              <p class="lab" style="margin:0">Grid layouts</p>
+              <h3 data-split>Aesthetic feed flow</h3>
+              <p style="margin:0">Grids planned as one picture: colour, rhythm and texture across every tile. Most of these were made with my previous agency, Detales Brand Communications.</p>
+              <p class="now serif" id="glNow">Parina International</p>
+              <div class="cnt serif"><span id="glN">01</span><small> / <span id="glT">14</span></small></div>
+            </aside>
+            <div class="cols"><div class="col c1" id="c1"></div><div class="col c2" id="c2"></div></div>
+          </div>
+        </div>
+      </div>
+      <div id="pn-cre" role="tabpanel" aria-labelledby="tb-cre" hidden><div class="cre" id="cre"></div></div>
+    </div>
+  </section>
+
+  <section class="folder" id="f-design" data-mid aria-labelledby="h-design">
+    <div class="f-body">
+      <div class="f-head"></div>
+      <div class="f-sec"><div class="dgrid" id="dgrid"></div></div>
+    </div>
+  </section>
+
+  <section class="folder" id="f-branding" aria-labelledby="h-branding">
+    <div class="f-body">
+      <div class="f-head"></div>
+      <div class="f-sec"><div class="dgrid" id="bgrid"></div></div>
+    </div>
+  </section>
+
+  <section class="folder" id="f-print" aria-labelledby="h-print">
+    <div class="f-body">
+      <div class="f-head"></div>
+      <div class="f-sec">
+        <div class="menu-in">
+          <div data-io><p class="lab" style="color:var(--ink)">Menu cards</p><h3 data-split>Sip. Savor. Scroll.</h3>
+            <p>Menus designed for Jamjar Diner’s festivals, so the table looks as good as the feed.</p>
+            <ul><li><a href="https://www.behance.net/gallery/205163649/Jamjar-Diner-Menu-Design" target="_blank" rel="noopener">Jamjar Diner · Sandwich &amp; Soda Fest</a></li><li><a href="https://drive.google.com/file/d/11ipQuDEUrbBksCKjTFXvwqCeYdCQu47i/view?usp=sharing" target="_blank" rel="noopener">Jamjar Diner · Gin Festival</a></li></ul>
+          </div>
+          <div id="menuPol"></div>
+        </div>
+        <div id="pgroups"></div>
+      </div>
+    </div>
+  </section>
+</div>
 
 <style>
-.ct{position:relative;z-index:6;background:var(--olive);color:var(--cream);padding:clamp(100px,18vh,200px) max(6vw,16px) 40px;overflow:hidden}
+.ct{position:relative;z-index:8;background:var(--olive);color:var(--cream);padding:clamp(100px,18vh,200px) max(6vw,16px) 40px;overflow:hidden}
 .ct-in{max-width:1240px;margin:0 auto}
-.ct h2{font-size:clamp(56px,9vw,150px);line-height:.9;margin:0}
-.ct h2 .script{display:block;font-size:1.15em;line-height:1.1;color:#E7DFB8;clip-path:inset(0 100% 0 0);transition:clip-path 2s cubic-bezier(.65,0,.2,1) .5s;padding-left:.4em}
-.ct .in .script{clip-path:inset(0 -10% 0 0)}
+.ct h2{font-size:clamp(48px,8vw,130px);line-height:1;margin:0}
+.ct h2 .script{display:block;font-size:1.25em;line-height:1.3;color:#E7DFB8;padding:0 .3em .15em .5em;clip-path:inset(-25% 100% -40% -25%);transition:clip-path 2s cubic-bezier(.65,0,.2,1) .5s}
+.ct .in .script{clip-path:inset(-25% -25% -40% -25%)}
 .ct-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),auto));gap:30px;margin-top:clamp(50px,8vh,90px);padding-top:30px;border-top:1px solid rgba(244,240,221,.3)}
-.ct-grid .lab{color:#D6D0AE;margin:0 0 6px}
-.ct-grid a,.ct-grid span{font-size:clamp(18px,1.8vw,24px);text-decoration:none;overflow-wrap:anywhere}
+.ct-grid .lab{color:#ECE7CF;margin:0 0 6px}
+.ct-grid a{font-size:clamp(18px,1.8vw,24px);text-decoration:none;overflow-wrap:anywhere}
 .ct-grid a:hover{text-decoration:underline;text-underline-offset:5px}
 .mail{display:inline-flex;align-items:center;gap:14px;margin-top:40px;padding:16px 26px;border-radius:999px;background:var(--cream);color:var(--olive);text-decoration:none;font-size:18px;transition:transform .3s}
 .mail:hover{transform:translateY(-3px)}
-.mail:focus-visible,a:focus-visible{outline:2px solid #E7DFB8;outline-offset:4px}
-footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(60px,10vh,120px);font-size:13px;color:#D6D0AE}
+.ct a:focus-visible{outline:2px solid #E7DFB8;outline-offset:4px}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(60px,10vh,120px);font-size:13px;color:#ECE7CF}
 .ct .big-logo{width:min(380px,60vw);margin:clamp(50px,8vh,90px) 0 0 auto;opacity:.9}
 </style>
 <section class="ct curve" id="contact" data-curve>
   <div class="ct-in">
-    <div data-io><h2 class="serif" data-split>Let’s create something</h2><h2><span class="script">Beautiful</span></h2></div>
+    <div data-io><h2><span data-split>Let’s create something</span> <span class="script">Beautiful</span></h2></div>
     <a class="mail" href="mailto:munirasampalwala20@gmail.com">Write to me <span aria-hidden="true">→</span></a>
     <div class="ct-grid">
       <div><p class="lab">Email</p><a href="mailto:munirasampalwala20@gmail.com">munirasampalwala20@gmail.com</a></div>
       <div><p class="lab">Phone</p><a href="tel:+918878721953">+91 88787 21953</a></div>
       <div><p class="lab">Portfolio</p><a href="https://www.behance.net/munirasamp26f4" target="_blank" rel="noopener">Behance ↗</a></div>
     </div>
-    <img class="big-logo" src="img/logo-white.png" alt="The Social Edit by Munira" loading="lazy">
+    <img class="big-logo" src="img/logo-white.png" width="814" height="602" alt="The Social Edit by Munira" loading="lazy">
     <footer><span>Munira Sampalwala · The Social Edit</span><a href="#top" data-go>Back to top ↑</a></footer>
   </div>
 </section>
+</main>
+
+<style>
+.lb{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--cream)}
+.lb::backdrop{background:rgba(42,41,20,.94)}
+.lb-in{position:absolute;inset:0;display:grid;place-items:center;padding:64px 70px 24px}
+.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:100%}
+.lb img{max-width:min(100%,1100px);max-height:calc(100dvh - 150px);width:auto;height:auto;object-fit:contain;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);touch-action:pan-y}
+.lb figcaption{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;justify-content:center;text-align:center}
+.lb figcaption b{font:400 22px/1.2 var(--f-display)}
+.lb figcaption span{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#ECE7CF}
+.lb button{all:unset;cursor:pointer;position:absolute;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:rgba(244,240,221,.12);color:var(--cream);font-size:22px;line-height:1;transition:background .3s}
+.lb button:hover{background:rgba(244,240,221,.25)}
+.lb button:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+.lb .lb-x{top:12px;right:12px}
+.lb .lb-p{left:12px;top:50%;translate:0 -50%}
+.lb .lb-n{right:12px;top:50%;translate:0 -50%}
+.lb button[hidden]{display:none}
+@media (max-width:600px){.lb-in{padding:64px 12px 84px}.lb .lb-p,.lb .lb-n{top:auto;bottom:16px;translate:none}.lb .lb-p{left:calc(50% - 60px)}.lb .lb-n{right:calc(50% - 60px)}}
+</style>
+<dialog class="lb" id="lb" aria-label="Image viewer" data-lenis-prevent>
+  <div class="lb-in">
+    <figure><img id="lbImg" alt=""><figcaption><b id="lbT"></b><span id="lbS"></span><span id="lbC"></span></figcaption></figure>
+    <button type="button" class="lb-x" id="lbX" aria-label="Close">✕</button>
+    <button type="button" class="lb-p" id="lbP" aria-label="Previous image">←</button>
+    <button type="button" class="lb-n" id="lbN" aria-label="Next image">→</button>
+  </div>
+</dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
@@ -329,13 +479,15 @@ const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelecto
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const IG=h=>'https://www.instagram.com/'+h+'/';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
 
-/* ---------- data ---------- */
+/* ================= content ================= */
+/* marquee */
 const accounts=[['Finesse Decor','finessedecor'],['Butterfly Bridals','butterflybridalofficial'],['Jet Set Go','jetsetgo.travels'],['Jet Set Go Egypt','jetsetgo.egypt'],['The Shades 53','the.shades.53'],["Lily’s Boutique",'lilys.boutique_in'],['Smash Dock','thesmashdock'],['Ummehani','ummehani_adnan_yamani'],['A.M. Hasanali','am_hasanali52']];
 const agency=[['Parina International','parinainternational'],['Seefah','seefah_hillroad'],['Double Dragon','doubledragon_mumbai'],['Khao Man Gai',''],['Jamjar Diner','jamjardiner'],['Amazing Thailand Food Festival','amazingthailandfoodfestival'],['Mariyam Tandiwala Jewellery','mariyamtandiwalajewellery']];
-const grids=[['parina-2',960,960,'Parina International','Jewellery'],['seefah-1',610,780,'Seefah','Restaurant'],['dd-1',800,1000,'Double Dragon','Restaurant'],['parina-1',784,1000,'Parina International','Jewellery'],['jamjar-1',695,903,'Jamjar Diner','Bar & diner'],['thai-poster',800,1000,'Amazing Thailand Food Festival','Launch poster'],['dd-3',800,1000,'Double Dragon','Restaurant'],['mariyam-1',588,772,'Mariyam Tandiwala','Jewellery'],['seefah-2',623,773,'Seefah','Restaurant'],['parina-3',750,1000,'Parina International','Jewellery'],['jamjar-2',693,898,'Jamjar Diner','Bar & diner'],['thai-1',610,775,'Amazing Thailand','Food festival'],['dd-2',800,1000,'Double Dragon','Restaurant'],['mariyam-2',638,775,'Mariyam Tandiwala','Jewellery']];
+/* folder 1, Social media: ['Name','Category','instagram_handle',['screen-1','screen-2'],'#bgColour'] */
 const brands=[
- ['Khao Man Gai','Thai street food, by Seefah','',['kmg'],'#5a2f2a'],
  ['Finesse Decor','Interiors & décor','finessedecor',['finesse-1','finesse-2'],'#2f3b2e'],
  ['Butterfly Bridals','Bridal wear','butterflybridalofficial',['bb-1','bb-2','bb-3'],'#5b3443'],
  ['A.M. Hasanali','FMCG & safety supplies','am_hasanali52',['amh-1','amh-2'],'#2a3550'],
@@ -344,22 +496,96 @@ const brands=[
  ["Lily’s Boutique",'Ethnic fashion','lilys.boutique_in',['lilys-1','lilys-2'],'#5a2a3c'],
  ['Jet Set Go Travels','Travel','jetsetgo.travels',['jsg-1','jsg-2'],'#28405a'],
  ['Ummehani Adnan Yamani','Event décor & invitations','ummehani_adnan_yamani',['umm-1','umm-2'],'#3a3060']];
+/* folder 2, Previous work. Grid: ['file-stem',width,height,'Brand','Category'] */
+const grids=[['parina-2',960,960,'Parina International','Jewellery'],['seefah-1',610,780,'Seefah','Restaurant'],['dd-1',800,1000,'Double Dragon','Restaurant'],['parina-1',784,1000,'Parina International','Jewellery'],['jamjar-1',695,903,'Jamjar Diner','Bar & diner'],['thai-poster',800,1000,'Amazing Thailand Food Festival','Launch poster'],['dd-3',800,1000,'Double Dragon','Restaurant'],['mariyam-1',588,772,'Mariyam Tandiwala','Jewellery'],['seefah-2',623,773,'Seefah','Restaurant'],['parina-3',750,1000,'Parina International','Jewellery'],['jamjar-2',693,898,'Jamjar Diner','Bar & diner'],['thai-1',610,775,'Amazing Thailand','Food festival'],['dd-2',800,1000,'Double Dragon','Restaurant'],['mariyam-2',638,775,'Mariyam Tandiwala','Jewellery']];
+/* Creatives (9:16 stories): ['file-stem','Brand']. Grouped by brand in the order brands first appear. */
 const stories=[['s-parina-1','Parina'],['s-parina-2','Parina'],['s-parina-3','Parina'],['s-parina-4','Parina'],['s-parina-5','Parina'],['s-seefah-1','Seefah'],['s-seefah-2','Seefah'],['s-seefah-3','Seefah'],['s-seefah-4','Seefah'],['s-seefah-5','Seefah'],['s-dd-1','Double Dragon'],['s-dd-2','Double Dragon'],['s-dd-3','Double Dragon'],['s-mariyam-1','Mariyam Tandiwala'],['s-mariyam-2','Mariyam Tandiwala']];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* folder 3, Design: ['file-stem',width,height,'Client','Type','alt text'] */
+const design=[['thai-poster',800,1000,'Amazing Thailand Food Festival','Launch poster','Amazing Thailand Food Festival launch poster']];
+/* folder 4, Branding: same shape as design. Put the files in img/branding/ and add one entry per project,
+   e.g. ['branding/brand-logo',1200,1200,'Brand name','Brand identity','Alt text']. While empty, the folder shows a note. */
+const branding=[];
+/* folder 5, Print: ['file-stem',width,height,'Title','Type','group','alt text']. group is menus, invitations or catalogues. */
+const print=[
+ ['gin-menu',573,741,'Jamjar Diner · Gin Festival','Menu card','menus','Gin Seekers menu for Jamjar Diner’s Gin Festival'],
+ ['print/invite-01',576,1024,'Wedding invitations','Invitation suite','invitations','Black and gold acrylic wedding invitation with a green envelope and wax seals'],
+ ['print/invite-02',768,1024,'Wedding invitations','Invitation suite','invitations','Green envelopes with a gold monogram, wax seals and a sealing stamp'],
+ ['print/invite-03',768,1024,'Wedding invitations','Invitation suite','invitations','Floral wedding invitation with a fan of coloured scalloped insert cards'],
+ ['print/invite-04',768,1024,'Wedding invitations','Invitation suite','invitations','Gold acrylic invitation with a green envelope and gold wax seals'],
+ ['print/invite-05',768,1024,'Wedding invitations','Invitation suite','invitations','White invitations with deep red floral corners, laid out in rows'],
+ ['print/invite-06',768,1024,'Wedding invitations','Insert cards','invitations','Teal scalloped insert cards with gold lettering'],
+ ['print/invite-07',768,1024,'Wedding invitations','Insert cards','invitations','Royal blue scalloped insert cards with gold lettering'],
+ ['print/invite-08',768,1024,'Wedding invitations','Invitation suite','invitations','White floral invitation cards laid out in rows'],
+ ['print/invite-09',768,1024,'Wedding invitations','Reception cards','invitations','Deep red scalloped reception cards with floral borders'],
+ ['print/invite-10',576,1024,'Wedding invitations','Invitation suite','invitations','A hand holding a fan of coloured insert cards over a floral invitation'],
+ ['print/invite-11',768,1024,'Wedding invitations','Insert cards','invitations','Olive green scalloped insert cards with floral detail'],
+ ['print/invite-12',768,1024,'Wedding invitations','Invitation suite','invitations','Ivory invitations with a floral monogram, laid out in rows'],
+ ['print/invite-13',768,1024,'Wedding invitations','Event cards','invitations','Arched event cards in ivory, burgundy, blue and olive'],
+ ['print/finesse-catalogue-1',768,1024,'Finesse Decor','Product catalogue','catalogues','Finesse Decor catalogue spread showing fabric collections'],
+ ['print/finesse-catalogue-2',768,1024,'Finesse Decor','Product catalogue','catalogues','Cover of the Finesse Decor product catalogue']];
+const pGroups={menus:'Menu cards',invitations:'Wedding invitations',catalogues:'Finesse Decor · Product catalogue'};
 
-/* ---------- render ---------- */
+/* the five folders: [id,'Label','#body','#text','description',bullets,preview] */
+const CR='#F4F0DD',INK='#2a2914';
+const folders=[
+ ['social','Social media','#4c4b1d',CR,'Accounts I manage',['Social media management','Content curation','Photoshoots & videoshoots'],{f:'finesse-1',op:'50% 0%',cap:'finesse decor',alt:'Finesse Decor Instagram profile'}],
+ ['previous','Previous work','#67662A',CR,'Grids and creatives made with my previous agency, Detales Brand Communications.',['Grid layouts','Creatives'],{f:'parina-2',cap:'parina',alt:'Parina International Instagram grid'}],
+ ['design','Design','#858448',CR,'Posters and campaign visuals.',design.map(d=>d[3]+' · '+d[4]),{f:'thai-poster',cap:'thai food fest',alt:'Amazing Thailand Food Festival launch poster'}],
+ ['branding','Branding','#EAE3C8',INK,'Brand identity work',[],null],
+ ['print','Print','#D9CFA8',INK,'Menus, wedding invitations and catalogues, designed for print.',Object.values(pGroups).map(g=>g.replace(/^Finesse Decor · /,'')),{f:'print/invite-02',cap:'invitations',alt:'Green wedding envelopes with wax seals'}]];
+
+/* ================= render ================= */
+const fvars=(f,k)=>`--k:${k};--fc:${f[2]};--ft:${f[3]}`;
+const lbl=t=>`<span class="lbl">${esc(t)}</span>`;
+$('#hPile').innerHTML=folders.map((f,k)=>`<a class="pf" href="#f-${f[0]}" data-go style="${fvars(f,k)}"><span class="pt">${lbl(f[1])}</span></a>`).join('');
+$('#cPile').innerHTML=folders.map((f,k)=>`<a class="pf" href="#f-${f[0]}" data-go style="${fvars(f,k)}"><span class="pt">${lbl(f[1])}</span><span class="pd">${esc(f[4])}</span></a>`).join('');
+$('#rail').innerHTML=folders.map((f,k)=>`<a class="rt" href="#f-${f[0]}" data-go style="${fvars(f,k)}">${lbl(f[1])}</a>`).join('');
+const arrow=`<svg class="f-arrow draw" viewBox="0 0 110 56" aria-hidden="true"><path pathLength="1" d="M4 44C26 14 62 6 100 22"/><path pathLength="1" d="M86 10L101 23L84 32"/></svg>`;
+const clipSvg=`<svg class="clip" aria-hidden="true"><use href="#clipS"/></svg>`;
+folders.forEach((f,k)=>{
+  const sec=$('#f-'+f[0]);sec.setAttribute('style',fvars(f,k));sec.dataset.k=k;
+  sec.insertAdjacentHTML('afterbegin',`<div class="f-tab" aria-hidden="true">${lbl(f[1])}</div>`);
+  const p=f[6];
+  const right=p?`${arrow}<figure class="cpol" data-tilt style="--r:${k%2?-4:4}deg;--op:${p.op||'50% 50%'}">${clipSvg}<div class="pi"><img src="img/${p.f}.jpg" alt="${esc(p.alt)}" loading="lazy"></div><figcaption class="script">${esc(p.cap)}</figcaption></figure>`
+    :(f[0]==='branding'&&!branding.length?`<div class="note" data-tilt>${clipSvg}New branding projects coming soon.</div>`:'');
+  $('.f-head',sec).innerHTML=`<div class="f-intro"><h2 class="f-name script" id="h-${f[0]}">${esc(f[1])}</h2><p class="f-desc">${esc(f[4])}</p>${f[5].length?`<ul class="f-list">${f[5].map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`:''}</div><div class="f-prev">${right}</div>`;
+});
+
+/* marquee */
 const mqHTML=l=>l.map(([n,h])=>h?`<a href="${IG(h)}" target="_blank" rel="noopener">${esc(n)}</a>`:`<a href="#work" data-go>${esc(n)}</a>`).join('');
 $('#mq1').innerHTML=mqHTML(accounts).repeat(3);$('#mq2').innerHTML=mqHTML(agency).repeat(3);
-const card=([f,w,h,n,c],k)=>`<figure class="card" data-io data-k="${k}" data-view><div class="im"><img src="img/${f}.jpg" width="${w}" height="${h}" alt="${esc(n)} Instagram grid" loading="lazy"><div class="strips">${'<i></i>'.repeat(8).replace(/<i>/g,(m,o)=>`<i style="--k:${o/7}">`)}</div></div><figcaption><b style="font-weight:400">${esc(n)}</b><span>${esc(c)}</span></figcaption></figure>`;
-$('#c1').innerHTML=grids.filter((_,i)=>i%2==0).map((g)=>card(g,grids.indexOf(g))).join('');
-$('#c2').innerHTML=grids.filter((_,i)=>i%2==1).map((g)=>card(g,grids.indexOf(g))).join('');
-$('#glT').textContent=String(grids.length).padStart(2,'0');
-$('#scr').innerHTML=brands.map((b,i)=>`<img src="img/${b[3][0]}.jpg" alt="${esc(b[0])} Instagram profile" style="z-index:${i}">`).join('');
-$('#ghost').innerHTML=brands.map((b,i)=>`<img src="img/${b[3][1]||b[3][0]}.jpg" alt="" style="opacity:${i?0:1}">`).join('');
+/* only the first copy of each marquee row is reachable by keyboard and screen readers */
+[['#mq1',accounts],['#mq2',agency]].forEach(([s,l])=>$$(s+' a').forEach((a,i)=>{if(i>=l.length){a.tabIndex=-1;a.setAttribute('aria-hidden','true')}}));
+
+/* lightbox sets */
+const sets={
+  grids:grids.map(g=>({f:g[0],w:g[1],h:g[2],t:g[3],s:'Grid layout',alt:g[3]+' Instagram grid'})),
+  creatives:stories.map(s=>({f:s[0],t:s[1],s:'Creative',alt:s[1]+' Instagram story'})),
+  design:design.map(d=>({f:d[0],w:d[1],h:d[2],t:d[3],s:d[4],alt:d[5]})),
+  branding:branding.map(d=>({f:d[0],w:d[1],h:d[2],t:d[3],s:d[4],alt:d[5]})),
+  print:print.map(d=>({f:d[0],w:d[1],h:d[2],t:d[3],s:d[4],alt:d[6]}))};
+const strips=()=>'<span class="strips" aria-hidden="true">'+Array.from({length:8},(_,o)=>`<i style="--k:${o/7}"></i>`).join('')+'</span>';
+const card=(set,i,label)=>{const d=sets[set][i];return `<figure class="card" data-io data-k="${i}" data-view><button class="vw" type="button" data-set="${set}" data-i="${i}" aria-label="${esc(label)}"><span class="im"><img src="img/${d.f}.jpg" width="${d.w}" height="${d.h}" alt="${esc(d.alt)}" loading="lazy">${strips()}</span></button><figcaption><b style="font-weight:400">${esc(d.t)}</b><span>${esc(d.s)}</span></figcaption></figure>`};
+$('#c1').innerHTML=grids.map((g,i)=>i%2?'':card('grids',i,`View ${g[3]} grid`)).join('');
+$('#c2').innerHTML=grids.map((g,i)=>i%2?card('grids',i,`View ${g[3]} grid`):'').join('');
+$('#glT').textContent=pad(grids.length);
+{const order=[...new Set(stories.map(s=>s[1]))];
+ $('#cre').innerHTML=order.map(b=>{const items=stories.map((s,i)=>[s,i]).filter(([s])=>s[1]===b);return `<div><h3>${esc(b)}</h3><div class="reel">${items.map(([s,i],j)=>`<button class="vw cr" type="button" data-view data-set="creatives" data-i="${i}" aria-label="View ${esc(b)} creative ${j+1} of ${items.length}"><img src="img/${s[0]}.jpg" alt="${esc(b)} Instagram story" loading="lazy"></button>`).join('')}</div></div>`}).join('')}
+$('#dgrid').innerHTML=design.map((d,i)=>card('design',i,`View ${d[3]} ${d[4].toLowerCase()}`)).join('');
+$('#bgrid').innerHTML=branding.map((d,i)=>card('branding',i,`View ${d[3]} ${d[4].toLowerCase()}`)).join('');
+{const gi=print.findIndex(p=>p[5]==='menus');const g=print[gi];
+ $('#menuPol').innerHTML=`<figure class="cpol menu-pol" data-tilt data-view style="--r:3deg">${clipSvg}<button class="vw" type="button" data-set="print" data-i="${gi}" aria-label="View Gin Seekers menu for Jamjar Diner"><span class="pi" style="display:block"><img src="img/${g[0]}.jpg" width="${g[1]}" height="${g[2]}" alt="${esc(g[6])}" loading="lazy"></span></button><figcaption class="script">gin seekers</figcaption></figure>`;
+ $('#pgroups').innerHTML=['invitations','catalogues'].map(key=>{const items=print.map((p,i)=>[p,i]).filter(([p])=>p[5]===key);if(!items.length)return '';return `<div class="pgroup"><h3>${esc(pGroups[key])}</h3><div class="pgrid">${items.map(([p,i],j)=>`<figure class="pc" data-view><button class="vw" type="button" data-set="print" data-i="${i}" aria-label="View ${esc(pGroups[key])}, image ${j+1} of ${items.length}"><span class="im"><img src="img/${p[0]}.jpg" width="${p[1]}" height="${p[2]}" alt="${esc(p[6])}" loading="lazy"></span></button></figure>`).join('')}</div></div>`}).join('')}
+
+/* phone */
+$('#scr').innerHTML=brands.map((b,i)=>`<img src="img/${b[3][0]}.jpg" alt="${esc(b[0])} Instagram profile" style="z-index:${i}" ${i>1?'loading="lazy"':''}>`).join('');
+$('#ghost').innerHTML=brands.map((b,i)=>`<img src="img/${b[3][1]||b[3][0]}.jpg" alt="" style="opacity:${i?0:1}" loading="lazy">`).join('');
 $('#phName').innerHTML=brands.map((b,i)=>`<h3 class="${i?'':'on'}">${esc(b[0])}</h3>`).join('');
 $('#dots').innerHTML=brands.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
-$('#phT').textContent=String(brands.length).padStart(2,'0');
-$('#stTrack').insertAdjacentHTML('beforeend',stories.map(([f,n],i)=>`<figure class="story${i?'':' first'}" data-view><div class="im"><img src="img/${f}.jpg" alt="${esc(n)} Instagram story"></div><figcaption>${esc(n)}</figcaption></figure>`).join(''));
+$('#phT').textContent=pad(brands.length);
+
+/* the photo of Munira: show a marked empty frame until img/munira.jpg is added */
+{const im=$('#mePol img'),miss=()=>$('#mePol').classList.add('missing');im.addEventListener('error',miss);if(im.complete&&!im.naturalWidth)miss()}
 
 /* split headings into words */
 $$('[data-split]').forEach(h=>{let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const o=document.createElement('span');o.className='w';const s=document.createElement('span');s.textContent=t;s.style.setProperty('--i',i++);o.append(s);f.append(o)});c.replaceWith(f)}else walk(c)})};walk(h)});
@@ -368,60 +594,91 @@ $$('[data-split]').forEach(h=>{let i=0;const walk=n=>{[...n.childNodes].forEach(
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});
 const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px 4% 0px'});
 $$('[data-io]').forEach(el=>(el.classList.contains('card')?io2:io).observe(el));
+$$('.folder').forEach(f=>io2.observe(f));
 
-/* ---------- loader ---------- */
-const heroImgs=$$('.hero img'),pct=$('#pct');let done=0;
+/* ---------- loader: the hero logo plus the web fonts ---------- */
+const heroImgs=$$('.hero img'),pct=$('#pct'),total=heroImgs.length+1;let done=0;
 const ready=()=>{if(document.body.classList.contains('ready'))return;pct.textContent='100';setTimeout(()=>document.body.classList.add('ready'),250)};
-const tick=()=>{done++;pct.textContent=Math.round(done/heroImgs.length*100);if(done>=heroImgs.length)setTimeout(ready,600)};
+const tick=()=>{done++;pct.textContent=Math.round(done/total*100);if(done>=total)setTimeout(ready,600)};
 heroImgs.forEach(im=>im.complete?tick():(im.addEventListener('load',tick),im.addEventListener('error',tick)));
+(document.fonts?document.fonts.ready:Promise.resolve()).then(tick,tick);
 setTimeout(ready,RM?0:3000);
 
-/* ---------- smooth scroll ---------- */
+/* ---------- smooth scroll + in-page links ---------- */
 let lenis=null;
 if(window.Lenis&&!RM){try{lenis=new Lenis({lerp:.09,smoothWheel:true});document.documentElement.classList.add('lenis')}catch(e){lenis=null}}
-$$('[data-go]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();lenis?lenis.scrollTo(t,{duration:1.6}):t.scrollIntoView({behavior:RM?'auto':'smooth'})}));
+const go=t=>{const sm=parseFloat(getComputedStyle(t).scrollMarginTop)||0;if(lenis)lenis.scrollTo(t,{offset:-sm,duration:1.6});else t.scrollIntoView({behavior:RM?'auto':'smooth'});if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');t.focus({preventScroll:true})};
 
-/* ---------- cursor + service preview ---------- */
-const cur=$('.cur'),prev=$('.prev'),pImg=$('#prevImg');let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my,px=mx,py=my;
-addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;cur.style.opacity=1});document.documentElement.addEventListener('pointerleave',()=>cur.style.opacity=0);let fc=0;
+/* ---------- lightbox ---------- */
+const lb=$('#lb'),lbImg=$('#lbImg');let lbSet=null,lbI=0,lbFrom=null;
+const lbShow=()=>{const s=sets[lbSet],d=s[lbI];lbImg.src=`img/${d.f}.jpg`;lbImg.alt=d.alt;if(d.w){lbImg.width=d.w;lbImg.height=d.h}else{lbImg.removeAttribute('width');lbImg.removeAttribute('height')}$('#lbT').textContent=d.t;$('#lbS').textContent=d.s;$('#lbC').textContent=`${lbI+1} / ${s.length}`;const one=s.length<2;$('#lbP').hidden=one;$('#lbN').hidden=one};
+const lbMove=n=>{const l=sets[lbSet].length;lbI=(lbI+n+l)%l;lbShow()};
+const lbOpen=(set,i,from)=>{lbSet=set;lbI=i;lbFrom=from;lbShow();lb.showModal();document.documentElement.classList.add('lb-open');if(lenis)lenis.stop();$('#lbX').focus()};
+lb.addEventListener('close',()=>{document.documentElement.classList.remove('lb-open');if(lenis)lenis.start();if(lbFrom)lbFrom.focus({preventScroll:true})});
+$('#lbX').addEventListener('click',()=>lb.close());$('#lbP').addEventListener('click',()=>lbMove(-1));$('#lbN').addEventListener('click',()=>lbMove(1));
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();lbMove(-1)}else if(e.key==='ArrowRight'){e.preventDefault();lbMove(1)}});
+let sx=null,swiped=false;
+lb.addEventListener('pointerdown',e=>{sx=e.clientX;swiped=false});
+lb.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50&&sets[lbSet].length>1){swiped=true;lbMove(dx<0?1:-1)}});
+lb.addEventListener('click',e=>{if(swiped){swiped=false;return}if(!e.target.closest('img,button,figcaption'))lb.close()});
+
+/* one click handler for in-page links and anything that opens in the lightbox */
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[data-go]');
+  if(a){const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();go(t)}return}
+  const b=e.target.closest('[data-set]');if(b)lbOpen(b.dataset.set,+b.dataset.i,b);
+});
+
+/* previous-work sub tabs */
+{const tabs=$$('.subtabs [role=tab]');const sel=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$('#'+x.getAttribute('aria-controls')).hidden=!on});if(lenis)lenis.resize()};
+ tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];sel(n);n.focus()}})})}
+
+/* ---------- cursor ---------- */
+const cur=$('.cur');let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my,fc=0;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;cur.style.opacity=1});document.documentElement.addEventListener('pointerleave',()=>cur.style.opacity=0);
 document.addEventListener('pointerover',e=>{cur.classList.toggle('big',!!e.target.closest('[data-view]'))});
-$$('.svc li').forEach(li=>{li.addEventListener('pointerenter',()=>{pImg.src=li.dataset.img;prev.classList.add('on')});li.addEventListener('pointerleave',()=>prev.classList.remove('on'))});
 
 /* ---------- scroll engine ---------- */
-const hIn=$('#hIn'),tiles=$$('.tile'),curves=$$('[data-curve]'),pols=$$('[data-pol]');
-const ph=$('#phone'),scrImgs=$$('#scr img'),ghosts=$$('#ghost img'),names=$$('#phName h3'),dots=$$('#dots i'),phN=$('#phN'),phCat=$('#phCat'),phLink=$('#phLink');
-const st=$('#stories'),stTrack=$('#stTrack'),stBar=$('#stBar'),storyEls=$$('.story');
-const c2=$('#c2'),gl=$('#work'),glNow=$('#glNow'),glN=$('#glN'),cards=$$('.card');
+const hIn=$('#hIn'),curves=$$('[data-curve]'),pols=$$('[data-pol]'),tilts=$$('[data-tilt]');
+const ph=$('#ph'),scrImgs=$$('#scr img'),ghosts=$$('#ghost img'),names=$$('#phName h3'),dots=$$('#dots i'),phN=$('#phN'),phCat=$('#phCat'),phLink=$('#phLink');
+const c2=$('#c2'),gl=$('#gl'),glNow=$('#glNow'),glN=$('#glN'),cards=$$('#gl .card');
 const mq=[$('#mq1'),$('#mq2')],mqX=[0,0];
+const folEls=$$('.folder'),rail=$('#rail'),rts=$$('.rt');let curF=-2;
 let vh=innerHeight,vw=innerWidth,lastY=scrollY,vel=0,cur_b=-1;
-const sizeUp=()=>{vh=innerHeight;vw=innerWidth;ph.style.height=(brands.length*85+15)+'vh';const tw=stTrack.scrollWidth;st.style.height=(tw-vw+vh)+'px'};
+const navH=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navh'))||64;
+const sizeUp=()=>{vh=innerHeight;vw=innerWidth;ph.style.height=(brands.length*85+15)+'vh'};
 addEventListener('resize',sizeUp);addEventListener('load',sizeUp);sizeUp();
 const stickP=el=>{const r=el.getBoundingClientRect();return cl(-r.top/Math.max(1,r.height-vh))};
-const setBrand=i=>{if(i===cur_b)return;const b=brands[i];names.forEach((n,k)=>{n.classList.toggle('on',k===i);n.classList.toggle('gone',k<i)});dots.forEach((d,k)=>d.classList.toggle('on',k<=i));ghosts.forEach((g,k)=>g.style.opacity=k===i?1:0);phN.textContent=String(i+1).padStart(2,'0');phCat.textContent=b[1];if(b[2]){phLink.href=IG(b[2]);phLink.textContent='@'+b[2]+' ↗';phLink.style.visibility='visible'}else phLink.style.visibility='hidden';ph.style.backgroundColor=b[4];cur_b=i};
+const setBrand=i=>{if(i===cur_b)return;const b=brands[i];names.forEach((n,k)=>{n.classList.toggle('on',k===i);n.classList.toggle('gone',k<i)});dots.forEach((d,k)=>d.classList.toggle('on',k<=i));ghosts.forEach((g,k)=>g.style.opacity=k===i?1:0);phN.textContent=pad(i+1);phCat.textContent=b[1];if(b[2]){phLink.href=IG(b[2]);phLink.textContent='@'+b[2]+' ↗';phLink.style.visibility='visible'}else phLink.style.visibility='hidden';ph.style.backgroundColor=b[4];cur_b=i};
 setBrand(0);
+/* which folder are we in: desktop shows a tab for every folder reached, mobile highlights one */
+const railUpdate=()=>{const m=vw<=760,nh=navH(),step=10;let c=-1;
+  folEls.forEach((f,k)=>{const top=f.getBoundingClientRect().top;if(top<=(m?nh+60:nh+k*step+2))c=k;if(!m)rts[k].classList.toggle('on',top<=nh+k*step+2)});
+  const last=folEls[folEls.length-1].getBoundingClientRect();if(last.bottom<nh+60)c=-1;
+  if(c!==curF){curF=c;rts.forEach((t,k)=>{t.classList.toggle('cur',k===c);if(k===c)t.setAttribute('aria-current','location');else t.removeAttribute('aria-current')});
+    if(m&&c>=0){const t=rts[c];rail.scrollTo({left:t.offsetLeft-rail.clientWidth/2+t.offsetWidth/2,behavior:RM?'auto':'smooth'})}}};
 
 function frame(t){
   if(lenis)lenis.raf(t);
   const y=scrollY;vel+=((y-lastY)-vel)*.15;lastY=y;
   cx+=(mx-cx)*.2;cy+=(my-cy)*.2;if(++fc%10===0&&Math.abs(vel)>.5){const el=document.elementFromPoint(mx,my);cur.classList.toggle('big',!!(el&&el.closest('[data-view]')))}cur.style.transform=`translate(${cx}px,${cy}px)`;
-  px+=(mx-px)*.1;py+=(my-py)*.1;prev.style.transform=`translate(${px+24}px,${py-140}px) rotate(${cl(vel*.0+ (mx-px)*.05,-10,10)}deg)`;
+  railUpdate();
   if(!RM){
     /* hero */
-    if(y<vh*1.3){const h=cl(y/vh);hIn.style.transform=`translateY(${h*28}vh) scale(${1-h*.12})`;hIn.style.opacity=1-h*.7;
-      const ox=(cx/vw-.5),oy=(cy/vh-.5);tiles.forEach(tl=>{const d=+tl.dataset.depth;tl.firstElementChild.style.transform=`translate(${-ox*d*60}px,${-oy*d*50 - y*d*.6}px)`})}
+    if(y<vh*1.3){const h=cl(y/vh);hIn.style.transform=`translateY(${h*24}vh) scale(${1-h*.1})`;hIn.style.opacity=1-h*.8}
     /* curved section tops */
-    curves.forEach(s=>{const r=s.getBoundingClientRect();if(r.top>vh||r.bottom<0){return}const e=cl(1-r.top/vh);s.style.setProperty('--cry',((1-e)*Math.min(vw*.16,190)).toFixed(1)+'px')});
-    /* polaroids tumble */
-    pols.forEach(p=>{const r=p.getBoundingClientRect();if(r.top>vh*1.4||r.bottom<-200)return;const s=+p.dataset.pol;const e=ease(cl((vh-r.top)/(vh*.85)));p.style.transform=`translate(${(1-e)*s*18}vw,${(1-e)*45}vh) rotate(${s*(5+(1-e)*30)}deg)`});
+    curves.forEach(s=>{const r=s.getBoundingClientRect();if(r.top>vh||r.bottom<0)return;const e=cl(1-r.top/vh);s.style.setProperty('--cry',((1-e)*Math.min(vw*.16,190)).toFixed(1)+'px')});
+    /* about polaroid tumbles in */
+    pols.forEach(p=>{const r=p.getBoundingClientRect();if(r.top>vh*1.4||r.bottom<-200)return;const s=+p.dataset.pol;const e=ease(cl((vh-r.top)/(vh*.85)));p.style.transform=`translate(${(1-e)*s*14}vw,${(1-e)*40}vh) rotate(${s*(4+(1-e)*28)}deg)`});
+    /* folder polaroids and notes tilt a little with scroll */
+    tilts.forEach(p=>{const r=p.getBoundingClientRect();if(r.top>vh||r.bottom<0)return;const d=(r.top+r.height/2-vh/2)/vh;p.style.transform=`rotate(${(d*6).toFixed(2)}deg)`;const c=p.querySelector('.clip');if(c)c.style.transform=`rotate(${(-d*10).toFixed(2)}deg)`});
     /* grid parallax + counter */
-    {const r=gl.getBoundingClientRect();if(r.top<vh&&r.bottom>0){const p=cl((vh-r.top)/(r.height+vh));if(vw>520)c2.style.transform=`translateY(${(.5-p)*vh*.35}px)`;let best=0,bd=1e9;cards.forEach((c,k)=>{const cr=c.getBoundingClientRect(),d=Math.abs(cr.top+cr.height/2-vh/2);if(d<bd){bd=d;best=+c.dataset.k}});const g=grids[best];if(glNow.textContent!==g[3])glNow.textContent=g[3];glN.textContent=String(best+1).padStart(2,'0')}}
+    {const r=gl.getBoundingClientRect();if(r.height&&r.top<vh&&r.bottom>0){const p=cl((vh-r.top)/(r.height+vh));if(vw>520)c2.style.transform=`translateY(${(.5-p)*vh*.35}px)`;let best=0,bd=1e9;cards.forEach(c=>{const cr=c.getBoundingClientRect(),d=Math.abs(cr.top+cr.height/2-vh/2);if(d<bd){bd=d;best=+c.dataset.k}});const g=grids[best];if(glNow.textContent!==g[3])glNow.textContent=g[3];glN.textContent=pad(best+1)}}
     /* marquee */
     const sp=1+Math.min(Math.abs(vel)*.12,14);mq.forEach((m,i)=>{const w=m.scrollWidth/3;mqX[i]-=(i?-1:1)*sp*.6;if(mqX[i]<-w)mqX[i]+=w;if(mqX[i]>0)mqX[i]-=w;m.style.transform=`translateX(${mqX[i]}px)`});
   }
   /* phone: one screen slides up per brand */
   {const r=ph.getBoundingClientRect();if(r.top<vh&&r.bottom>0){const n=brands.length,f=stickP(ph)*(n-1),fl=Math.floor(f),fr=f-fl,g=fl+ease(cl((fr-.45)/.5));scrImgs.forEach((im,i)=>{im.style.transform=`translateY(${cl(i-g)*100}%)`});setBrand(Math.min(n-1,Math.round(g)))}}
-  /* stories: vertical scroll drives the horizontal track */
-  {const r=st.getBoundingClientRect();if(r.top<vh&&r.bottom>0){const p=stickP(st),tw=stTrack.scrollWidth;stTrack.style.transform=`translateX(${-p*Math.max(0,tw-vw)}px)`;stBar.style.transform=`scaleX(${p})`;if(!RM){const sk=cl(vel*.12,-5,5);storyEls.forEach((s,i)=>{s.style.transform=`rotate(${sk*(i%2?1:-.6)*.5}deg) translateY(${Math.sin(i*1.3)*14}px)`})}}}
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
