@@ -5,8 +5,8 @@ Portfolio for Munira Sampalwala, a graphic designer and social media manager. Br
 ## Links
 
 - GitHub repo: https://github.com/hahatim21-ops/Munira-
-- Vercel project: <!-- ADD VERCEL PROJECT URL -->
-- Live site: <!-- ADD PRODUCTION URL -->
+- Vercel project: https://vercel.com/hahatim21-ops-projects/the-social-edit
+- Live site: https://the-social-edit-flame.vercel.app
 - Reference build (approved design): https://claude.ai/artifact/EcyYvfRju1vjqrpxXsbT1p
 
 ## Stack
