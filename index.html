@@ -9,16 +9,16 @@
 /* VOICE  warm, editorial, a little playful: a designer with a coffee in hand
    IDEA   her work kept like paper file folders on a graph-paper desk
    COLOUR her palette: Mahogany Jam #4C0000, Olive Grove #6F6C43, Meadow Mist #ACB090, Almond Cream #F0EAD8, Coconut Milk #F1EEE6
-   TYPE   Perandory (display, uppercase headings), Century Gothic (body), Amoresa (script) */
+   TYPE   Perandory (display, uppercase headings), Century Gothic (body), Aston Script (script) */
 @font-face{font-family:"Perandory";src:url(fonts/Perandory-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"CenturyGothicWeb";src:url(fonts/CenturyGothic.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"CenturyGothicWeb";src:url(fonts/CenturyGothic-Italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:"CenturyGothicWeb";src:url(fonts/CenturyGothic-Bold.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:"Amoresa";src:url(fonts/Amoresa.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Aston Script";src:local("Aston Script"),local("AstonScript"),local("AstonScript-Regular"),url(fonts/AstonScript.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 :root{--olive:#6F6C43;--olive-d:#4f4d2f;--mahogany:#4C0000;--meadow:#ACB090;--cream:#F0EAD8;--milk:#F1EEE6;--paper:#F1EEE6;--ink:#2a2914;--soft:#5d5a40;
   --f-display:"Perandory",Didot,"Bodoni 72",Georgia,serif;
   --f-body:"CenturyGothicWeb","Century Gothic","Questrial","Avenir Next",system-ui,sans-serif;
-  --f-script:"Amoresa","Snell Roundhand",cursive;
+  --f-script:"Aston Script","Snell Roundhand",cursive;
   --navh:64px;--step:10px;--tabh:44px;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
@@ -112,54 +112,54 @@ section,header{scroll-margin-top:var(--navh)}
       <p class="h-tag">Your story, <em>our edit.</em></p>
     </div>
   </div>
-  <div class="h-note" aria-hidden="true"><span>open a folder</span><svg class="draw" viewBox="0 0 70 62"><path pathLength="1" d="M4 6C26 4 46 14 44 32C43 42 40 48 46 56"/><path pathLength="1" d="M36 48L46 57L52 45"/></svg></div>
+  <div class="h-note" aria-hidden="true"><span>Open a Folder</span><svg class="draw" viewBox="0 0 70 62"><path pathLength="1" d="M4 6C26 4 46 14 44 32C43 42 40 48 46 56"/><path pathLength="1" d="M36 48L46 57L52 45"/></svg></div>
   <nav class="pile h-pile" id="hPile" aria-label="Work folders"></nav>
 </header>
 
 <style>
 .curve{position:relative;z-index:2;margin-top:-6vh;border-radius:50% 50% 0 0/var(--cry,0px) var(--cry,0px) 0 0}
-.about{background:var(--olive);color:var(--milk);padding:clamp(90px,16vh,180px) max(6vw,16px) clamp(80px,14vh,160px)}
+.about{background:var(--olive);color:var(--milk);padding:clamp(80px,12vh,140px) max(6vw,16px) clamp(56px,9vh,110px)}
 .ab{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center}
 .ab h2{font-size:clamp(40px,5.4vw,80px);margin:0 0 .4em}
 .ab h2 em{display:block;font-family:var(--f-script);font-style:normal;text-transform:none;letter-spacing:0;font-size:.95em;line-height:1.25;color:var(--milk);margin-top:.1em}
 .ab p{font-size:clamp(16px,1.4vw,19px);max-width:52ch;color:var(--milk)}
 .ab .lab{color:var(--milk)}
-.pol-stage{position:relative;height:clamp(440px,46vw,620px);display:grid;place-items:center}
+.pol-stage{position:relative;height:clamp(420px,42vw,560px);display:grid;place-items:center}
 .pol{position:relative;margin:0;background:var(--paper);padding:14px 14px 64px;box-shadow:0 30px 60px -25px rgba(0,0,0,.55);width:clamp(230px,26vw,340px);will-change:transform}
 .pimg{position:relative;aspect-ratio:4/5;background:#ddd5b6;overflow:hidden}
 .pimg img{width:100%;height:100%;object-fit:cover}
 .pol.missing img{visibility:hidden}
 .pol.missing .pimg::after{content:"photo: img/munira.jpg";position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);font-size:13px;letter-spacing:.06em}
 .pol{container-type:inline-size}
-.pol figcaption{position:absolute;left:0;right:0;bottom:6px;text-align:center;color:var(--ink);font-size:min(32px,8.5cqw);line-height:1.6;white-space:nowrap}
+.pol figcaption{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:center;padding:0 10px 2px;text-align:center;color:var(--ink);font-size:min(30px,8cqw);line-height:1.2;white-space:nowrap}
 .pol .clip{top:-38px;left:22%;rotate:-6deg}
 .ring{position:absolute;left:8%;top:6%;width:170px;opacity:.5;pointer-events:none}
-@media (max-width:760px){.ab{grid-template-columns:1fr}.pol-stage{height:500px}}
+@media (max-width:760px){.ab{grid-template-columns:1fr}.pol-stage{height:400px}}
 </style>
 <main id="main">
 <section class="about curve" id="about" data-curve>
   <div class="ab">
     <div data-io>
       <p class="lab">About me</p>
-      <h2 data-split>From pencils to pixels: <em>my creative journey</em></h2>
+      <h2 data-split>From Pencils to Pixels: <em>My Creative Journey</em></h2>
       <p>A graphic designer and social media enthusiast. I blend aesthetic vision with strategic content. Whether it’s crafting a dreamy grid layout or sketching ideas on Procreate with a coffee in hand, design is my language.</p>
       <p>Inspired by travel, textures and storytelling, I turn ideas into visuals, and visuals into impact.</p>
     </div>
     <div class="pol-stage">
       <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><filter id="rough"><feTurbulence baseFrequency=".05" numOctaves="2"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter><g filter="url(#rough)" fill="none" stroke="#3f3e17"><circle cx="50" cy="50" r="40" stroke-width="5" opacity=".5"/><circle cx="50" cy="50" r="35" stroke-width="1.5" opacity=".35"/></g></svg>
-      <figure class="pol" id="mePol" data-pol="1"><svg class="clip" aria-hidden="true"><use href="#clipS"/></svg><div class="pimg"><img src="img/munira.jpg" width="958" height="1092" alt="Munira Sampalwala"></div><figcaption class="script">from pencils to pixels</figcaption></figure>
+      <figure class="pol" id="mePol" data-pol="1"><svg class="clip" aria-hidden="true"><use href="#clipS"/></svg><div class="pimg"><img src="img/munira.jpg" width="958" height="1092" alt="Munira Sampalwala"></div><figcaption class="script">From Pencils to Pixels</figcaption></figure>
     </div>
   </div>
 </section>
 
 <style>
-.svc{padding:clamp(90px,16vh,170px) max(6vw,16px) clamp(60px,10vh,120px)}
+.svc{padding:clamp(70px,11vh,130px) max(6vw,16px) clamp(40px,7vh,80px)}
 .svc-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(24px,5vw,80px)}
 .svc h2{font-size:clamp(40px,5.4vw,80px);margin:0;color:var(--olive)}
 .svc ol{list-style:none;margin:0;padding:0;counter-reset:s}
 .svc li{counter-increment:s;position:relative}
-.svc li a{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:22px;align-items:baseline;padding:22px 0;text-decoration:none;transition:color .4s,padding .5s cubic-bezier(.2,.8,.2,1)}
-.svc li a .serif{font-size:clamp(26px,3.4vw,48px);line-height:1.1}
+.svc li a{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:22px;align-items:baseline;padding:18px 0;text-decoration:none;transition:color .4s,padding .5s cubic-bezier(.2,.8,.2,1)}
+.svc li a .serif{font-size:clamp(24px,3vw,42px);line-height:1.1}
 .sv-d{grid-column:2;margin-top:8px;font-size:clamp(15px,1.2vw,17px);line-height:1.5;color:var(--soft);max-width:56ch}
 .svc-sub{font-size:clamp(17px,1.4vw,20px);margin:18px 0 0;max-width:26ch}
 .svc li a::before{content:"0" counter(s);font:13px var(--f-body);color:var(--soft);grid-row:1/3}
@@ -172,79 +172,75 @@ section,header{scroll-margin-top:var(--navh)}
   <div class="svc-in">
     <div data-io><p class="lab">My services</p><h2 data-split>What I bring to the table</h2><p class="svc-sub">A little bit of everything, a lot of intention.</p></div>
     <ol data-io>
-      <li style="--i:0"><a href="#f-social" data-go><span class="serif">Social media</span><span class="sv-d">Strategy, monthly content calendars, account management, grid planning and feed curation</span></a></li>
-      <li style="--i:1"><a href="#f-previous" data-go><span class="serif">Content &amp; creative direction</span><span class="sv-d">Content ideas and curation, campaign concepts, reels, photoshoot and videoshoot direction, moodboards</span></a></li>
-      <li style="--i:2"><a href="#f-branding" data-go><span class="serif">Branding &amp; identity</span><span class="sv-d">Logo design, brand identity, brand guidelines, colour and typography systems, brand collaterals</span></a></li>
-      <li style="--i:3"><a href="#f-print" data-go><span class="serif">Graphic design &amp; print</span><span class="sv-d">Digital creatives, posters, invitations and stationery, brochures, packaging and menu cards</span></a></li>
+      <li style="--i:0"><a href="#f-social" data-go><span class="serif">Social Media</span><span class="sv-d">Strategy, monthly content calendars, account management, grid planning and feed curation</span></a></li>
+      <li style="--i:1"><a href="#f-previous" data-go><span class="serif">Content &amp; Creative Direction</span><span class="sv-d">Content ideas and curation, campaign concepts, reels, photoshoot and videoshoot direction, moodboards</span></a></li>
+      <li style="--i:2"><a href="#f-branding" data-go><span class="serif">Branding &amp; Identity</span><span class="sv-d">Logo design, brand identity, brand guidelines, colour and typography systems, brand collaterals</span></a></li>
+      <li style="--i:3"><a href="#f-print" data-go><span class="serif">Graphic Design &amp; Print</span><span class="sv-d">Digital creatives, posters, invitations and stationery, brochures, packaging and menu cards</span></a></li>
+      <li style="--i:4"><a href="#contact" data-go><span class="serif">SEO &amp; Performance Marketing</span><span class="sv-d">Search engine optimisation, Google Ads and Meta Ads campaigns, audience targeting, tracking and reporting</span></a></li>
     </ol>
   </div>
 </section>
 
 <style>
-/* how I work: four index cards */
-.proc{padding:clamp(20px,4vh,40px) max(6vw,16px) clamp(60px,10vh,110px)}
+/* how I work: four index cards, each with a green line icon */
+.proc{padding:clamp(20px,4vh,40px) max(6vw,16px) clamp(50px,8vh,90px)}
 .proc-in,.lw-in{max-width:1240px;margin:0 auto}
-.proc h2,.lw-in h2{font-size:clamp(34px,4.4vw,64px);margin:0 0 clamp(28px,5vh,50px);color:var(--olive)}
+.proc h2,.lw-in h2{font-size:clamp(34px,4.4vw,64px);margin:0 0 clamp(24px,4vh,44px);color:var(--olive)}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
-.steps li{background:var(--paper);padding:24px 22px 28px;box-shadow:0 22px 36px -24px rgba(42,41,20,.55);rotate:var(--r);transform:translateY(30px);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--i)*120ms),opacity .9s calc(var(--i)*120ms)}
+.steps li{background:var(--paper);padding:22px 22px 26px;box-shadow:0 22px 36px -24px rgba(42,41,20,.55);rotate:var(--r);transform:translateY(30px);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--i)*120ms),opacity .9s calc(var(--i)*120ms)}
 .steps.in li{transform:none;opacity:1}
-.steps .serif{font-size:44px;line-height:1;color:var(--olive)}
-.steps h3{font-size:clamp(20px,1.8vw,26px);margin:14px 0 8px}
+.st-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.st-ic{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:rgba(172,176,144,.32);color:var(--olive)}
+.st-ic svg,.f-ic svg,.lbl svg{width:55%;height:55%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.steps .serif{font-size:30px;line-height:1;color:var(--soft)}
+.steps h3{font-size:clamp(20px,1.8vw,26px);margin:16px 0 8px}
 .steps p{margin:0;font-size:16px}
 @media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:520px){.steps{grid-template-columns:1fr}}
-/* brands I've collaborated with: logo wall */
-.lw-s{padding:clamp(30px,6vh,70px) max(6vw,16px) clamp(70px,12vh,130px)}
-.lw{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,40vw),1fr));gap:clamp(12px,2vw,24px)}
-.lw a{display:flex;flex-direction:column;gap:10px;text-decoration:none}
-.lt{display:block;aspect-ratio:1;border-radius:6px;overflow:hidden;box-shadow:0 20px 34px -22px rgba(42,41,20,.55);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.lt img{width:100%;height:100%;object-fit:contain}
-.lw a:hover .lt,.lw a:focus-visible .lt{transform:translateY(-4px) rotate(-1.5deg)}
-.ln{font-size:14px;letter-spacing:.06em}
-</style>
-
-<style>
-.mq{background:var(--olive);color:var(--milk);padding:26px 0;overflow:hidden;position:relative;z-index:3}
-.mq-row{display:flex;white-space:nowrap;will-change:transform}
-.mq-row a{flex:none;font-size:clamp(30px,4.4vw,64px);text-decoration:none;padding:0 .45em;display:inline-flex;align-items:center;gap:.9em;transition:color .3s}
-.mq-row a::after{content:"";width:.18em;height:.18em;border-radius:50%;background:var(--meadow)}
-.mq-row a:hover{color:var(--milk);font-style:italic}
-.mq-row.r2 a{font-size:clamp(22px,2.6vw,36px);color:var(--milk)}
-.mq p{margin:0 0 10px max(6vw,16px);color:var(--milk)}
+@media (max-width:520px){.steps{gap:12px}.steps li{padding:14px 14px 16px}.st-ic{width:42px;height:42px}.steps .serif{font-size:22px}.steps h3{font-size:16px;margin:12px 0 6px}.steps p{font-size:14px;line-height:1.5}}
+@media (max-width:340px){.steps{grid-template-columns:1fr}}
+/* brands I've collaborated with: cut-out logos on paper cards, each with a line about the brand */
+.lw-s{padding:clamp(20px,4vh,50px) max(6vw,16px) clamp(60px,10vh,110px)}
+.lw{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:clamp(14px,2vw,24px)}
+.lw a{display:flex;flex-direction:column;height:100%;background:var(--paper);padding:14px 14px 18px;text-decoration:none;box-shadow:0 20px 34px -24px rgba(42,41,20,.55),inset 0 0 0 1px rgba(111,108,67,.12);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.lw a:hover,.lw a:focus-visible{transform:translateY(-4px) rotate(-.8deg)}
+.lt{display:grid;place-items:center;aspect-ratio:16/10;padding:10px 14px;margin-bottom:14px;border-bottom:1px dashed rgba(111,108,67,.35)}
+.lt img{width:100%;height:100%;object-fit:contain;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.lw a:hover .lt img{transform:scale(1.05)}
+.ln{font:400 clamp(19px,1.6vw,22px)/1.15 var(--f-display)}
+.lcat{margin-top:5px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--olive)}
+.ld{margin-top:8px;font-size:14px;line-height:1.5;color:var(--soft)}
+@media (max-width:600px){
+  .lw{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:4px 2px 22px;margin:0 calc(-1*max(6vw,16px));padding-inline:max(6vw,16px);scroll-padding-inline:max(6vw,16px);scrollbar-width:thin;scrollbar-color:rgba(111,108,67,.4) transparent}
+  .lw li{flex:none;width:min(62vw,250px);scroll-snap-align:start}
+}
 </style>
 <section class="proc paper" id="process" aria-labelledby="h-proc">
   <div class="proc-in">
-    <div data-io><p class="lab">How I work</p><h2 id="h-proc" data-split>The making of a good edit</h2></div>
+    <div data-io><p class="lab">How I Work</p><h2 id="h-proc" data-split>The Making of a Good Edit</h2></div>
     <ol class="steps" data-io>
-      <li style="--i:0;--r:-1.2deg"><span class="serif" aria-hidden="true">01</span><h3>The conversation</h3><p>Understanding your brand, your audience and your vision.</p></li>
-      <li style="--i:1;--r:.8deg"><span class="serif" aria-hidden="true">02</span><h3>The brainstorm</h3><p>Ideas, research, references and a little creative chaos.</p></li>
-      <li style="--i:2;--r:-.6deg"><span class="serif" aria-hidden="true">03</span><h3>The creation</h3><p>Turning the ideas into something tangible.</p></li>
-      <li style="--i:3;--r:1.1deg"><span class="serif" aria-hidden="true">04</span><h3>The final edit</h3><p>Refining, perfecting and bringing everything together.</p></li>
+      <li style="--i:0;--r:-1.2deg"><div class="st-top"><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4.5h10.5a2 2 0 0 1 2 2V12a2 2 0 0 1-2 2H9l-3.5 3v-3H4a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2z"/><path d="M19.5 9H20a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1.5v3L15 18h-3.5a2 2 0 0 1-1.7-1"/></svg></span><span class="serif" aria-hidden="true">01</span></div><h3>The Conversation</h3><p>Understanding your brand, your audience and your vision.</p></li>
+      <li style="--i:1;--r:.8deg"><div class="st-top"><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.5 18h5M10.5 21h3"/><path d="M12 3.5a5.8 5.8 0 0 0-3.5 10.4c.7.6 1 1.3 1 2.1h5c0-.8.3-1.5 1-2.1A5.8 5.8 0 0 0 12 3.5z"/><path d="M12 1v1M3.5 9.3h-1M21.5 9.3h-1M5.6 3.3l.7.7M18.4 3.3l-.7.7"/></svg></span><span class="serif" aria-hidden="true">02</span></div><h3>The Brainstorm</h3><p>Ideas, research, references and a little creative chaos.</p></li>
+      <li style="--i:2;--r:-.6deg"><div class="st-top"><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.4L15.8 5a2.1 2.1 0 0 1 3 3L8.4 18.8z"/><path d="M14 6.8l3.2 3.2"/><path d="M14 20h6"/></svg></span><span class="serif" aria-hidden="true">03</span></div><h3>The Creation</h3><p>Turning the ideas into something tangible.</p></li>
+      <li style="--i:3;--r:1.1deg"><div class="st-top"><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 3l1.9 4.9L18 9.8l-5.1 1.9L11 16.6l-1.9-4.9L4 9.8l5.1-1.9z"/><path d="M18.5 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg></span><span class="serif" aria-hidden="true">04</span></div><h3>The Final Edit</h3><p>Refining, perfecting and bringing everything together.</p></li>
     </ol>
   </div>
 </section>
 
 <section class="lw-s paper" id="brands" aria-labelledby="h-brands">
   <div class="lw-in">
-    <div data-io><p class="lab">Clients</p><h2 id="h-brands" data-split>Brands I’ve collaborated with</h2></div>
+    <div data-io><p class="lab">Clients</p><h2 id="h-brands" data-split>Brands I’ve Collaborated With</h2></div>
     <ul class="lw" id="logoWall"></ul>
   </div>
 </section>
 
-<section class="mq" aria-label="Accounts I have worked on">
-  <p class="lab">Accounts I have worked on</p>
-  <div class="mq-row r1 serif" id="mq1"></div>
-  <div class="mq-row r2 serif" id="mq2"></div>
-</section>
-
 <style>
-.cover{padding:clamp(90px,15vh,160px) max(3vw,10px) clamp(10px,3vh,30px);position:relative;z-index:1}
-.cover-head{max-width:1240px;margin:0 auto clamp(40px,7vh,80px);padding:0 max(3vw,6px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 40px}
+.cover{padding:clamp(60px,10vh,110px) max(3vw,10px) clamp(10px,2vh,20px);position:relative;z-index:1}
+.cover-head{max-width:1240px;margin:0 auto clamp(30px,5vh,56px);padding:0 max(3vw,6px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 40px}
 .cover-head h2{font-size:clamp(48px,7vw,110px);margin:0;color:var(--olive)}
 .cover-head .script{font-size:clamp(34px,4vw,56px);color:var(--olive);margin:0;line-height:1.4}
 </style>
 <section class="cover" id="work" aria-labelledby="h-work">
-  <div class="cover-head" data-io><div><p class="lab">Portfolio</p><h2 id="h-work" data-split>The work</h2></div><p class="script">a little less talk, a lot more work</p></div>
+  <div class="cover-head" data-io><div><p class="lab">Portfolio</p><h2 id="h-work" data-split>The Work</h2></div><p class="script">A Little Less Talk, A Lot More Work</p></div>
 </section>
 
 <style>
@@ -253,130 +249,112 @@ section,header{scroll-margin-top:var(--navh)}
 .rail{position:sticky;top:var(--navh);height:0;z-index:30}
 .rt{position:absolute;top:calc(var(--k)*var(--step));left:calc(2% + var(--k)*19.2%);height:var(--tabh);min-width:clamp(104px,17.5%,250px);padding:0 10px;display:flex;align-items:center;justify-content:center;background:var(--fc);border-radius:12px 12px 6px 6px;box-shadow:0 10px 20px -12px rgba(42,41,20,.6);text-decoration:none;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .25s,visibility .25s}
 .rt.on{opacity:1;visibility:visible;transform:none}
-.rt.cur .lbl{box-shadow:inset 0 -2px 0 var(--olive),inset 0 0 0 1px rgba(42,41,20,.14)}
+.rt.is-cur .lbl{box-shadow:inset 0 -2px 0 var(--olive),inset 0 0 0 1px rgba(42,41,20,.14)}
+.lbl{display:inline-flex;align-items:center;gap:6px}
+.lbl svg{flex:none;width:14px;height:14px;stroke-width:1.8;color:var(--olive)}
 .folder{position:relative;z-index:calc(var(--k) + 1);padding-top:var(--tabh);scroll-margin-top:calc(var(--navh) + var(--k)*var(--step))}
 .folder+.folder{margin-top:-26px}
 .f-tab{position:absolute;top:0;left:calc(2% + var(--k)*19.2%);height:calc(var(--tabh) + 1px);min-width:clamp(104px,17.5%,250px);padding:0 10px;display:flex;align-items:center;justify-content:center;background:var(--fc);border-radius:12px 12px 0 0}
-.f-body{background:var(--fc);color:var(--ft);border-radius:18px 18px 0 0;box-shadow:0 -14px 30px -18px rgba(42,41,20,.5);padding-bottom:clamp(60px,10vh,110px)}
-.folder:last-of-type .f-body{padding-bottom:clamp(120px,18vh,200px)}
+.f-body{background:var(--fc);color:var(--ft);border-radius:18px 18px 0 0;box-shadow:0 -14px 30px -18px rgba(42,41,20,.5);padding-bottom:clamp(50px,8vh,90px)}
+.folder:last-of-type .f-body{padding-bottom:clamp(90px,14vh,150px)}
 .f-tab,.f-head{transform:translateY(70px);transition:transform 1.1s cubic-bezier(.34,1.5,.6,1)}
 .folder.in .f-tab,.folder.in .f-head{transform:none}
-.f-head{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,80px);align-items:center;padding:clamp(60px,10vh,110px) max(5vw,20px) clamp(40px,7vh,80px)}
-.f-name{font-size:clamp(64px,9vw,140px);line-height:1.15;margin:0 0 .05em;padding:.05em .1em .1em 0}
-.f-desc{font-size:24px;line-height:1.35;margin:0 0 .9em;max-width:30ch}
-.f-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:clamp(19px,1.6vw,22px)}
-.f-list li{display:flex;align-items:baseline;gap:14px}
-.f-list li::before{content:"";flex:none;width:9px;height:9px;border:1.5px solid currentColor;border-radius:50%;transform:translateY(-2px)}
-.f-prev{position:relative;display:flex;justify-content:center;padding:40px 0 20px}
-.f-arrow{position:absolute;left:-40px;top:38%;width:110px;height:56px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
-.folder.in .f-arrow path{stroke-dashoffset:0;transition-delay:.7s}
-.cpol{position:relative;margin:0;background:var(--paper);padding:12px 12px 58px;width:clamp(210px,24vw,320px);box-shadow:0 30px 50px -24px rgba(0,0,0,.55);rotate:var(--r,4deg);will-change:transform}
-.cpol .pi{aspect-ratio:4/5;overflow:hidden}
-.cpol img{width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%)}
-.cpol figcaption{position:absolute;left:0;right:0;bottom:4px;text-align:center;color:var(--ink);font-size:clamp(24px,2.2vw,30px);line-height:1.6;white-space:nowrap}
-.cpol .clip{top:-36px;right:20%}
-.note{position:relative;background:var(--paper);color:var(--ink);padding:36px 30px;width:min(340px,100%);box-shadow:0 30px 50px -24px rgba(0,0,0,.45);rotate:-2deg;font-size:19px;line-height:1.5}
-.note .clip{top:-38px;left:24px}
+/* folder head: an icon, the name in script and one line */
+.f-head{max-width:1280px;margin:0 auto;padding:clamp(40px,7vh,76px) max(5vw,20px) clamp(24px,4vh,44px)}
+.f-intro{display:flex;align-items:center;gap:clamp(14px,2vw,26px)}
+.f-ic{flex:none;width:clamp(52px,5.6vw,76px);height:clamp(52px,5.6vw,76px);border-radius:50%;display:grid;place-items:center;border:1.5px solid currentColor;opacity:.9}
+.f-name{font-size:clamp(46px,6.2vw,96px);line-height:1.2;margin:0;padding:.05em .12em .12em 0}
+.f-desc{font-size:clamp(17px,1.5vw,21px);line-height:1.4;margin:.1em 0 0;max-width:46ch}
 .f-sec{max-width:1280px;margin:0 auto;padding:0 max(5vw,20px)}
-.f-sub{font-size:clamp(30px,3.6vw,52px);margin:0 0 .6em}
 @media (prefers-reduced-motion:reduce){.f-tab,.f-head{transform:none}}
 @media (max-width:760px){
   .rail{height:auto;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px max(1.5vw,8px);margin:0 calc(-1*max(1.5vw,8px));background:rgba(241,238,230,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 14px -10px rgba(42,41,20,.4)}
   .rail::-webkit-scrollbar{display:none}
   .rt{position:static;flex:none;opacity:1;visibility:visible;transform:none;height:36px;min-width:0;padding:0 5px;border-radius:8px;box-shadow:none;background:transparent;border:1px solid rgba(111,108,67,.35)}
-  .rt.cur{background:var(--fc);border-color:var(--fc)}
-  .rt.cur .lbl{box-shadow:inset 0 0 0 1px rgba(42,41,20,.14)}
+  .rt.is-cur{background:var(--fc);border-color:var(--fc)}
+  .rt.is-cur .lbl{box-shadow:inset 0 0 0 1px rgba(42,41,20,.14)}
   .folder{--tabh:36px;scroll-margin-top:calc(var(--navh) + 52px)}
   .f-tab{left:calc(3% + var(--k)*13%);min-width:0;padding:0 8px}
-  .f-head{grid-template-columns:1fr;padding-top:44px}
-  .f-desc{font-size:20px}
-  .f-arrow{left:2%;top:-6px;rotate:70deg;width:80px}
+  .f-head{padding-top:36px}
 }
-</style>
 
-<style>
-/* folder 1: the Instagram pages, a compact strip of phones */
-#f-social .f-head{grid-template-columns:1fr;padding-bottom:clamp(24px,4vh,44px)}
-#f-social .f-prev{display:none}
-#f-social .f-list{display:flex;flex-wrap:wrap;gap:8px 28px}
-#f-social .f-name{font-size:clamp(56px,7vw,110px)}
-.feeds-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
-.feeds-bar .lab{color:var(--milk);margin:0}
-.feeds-nav{display:flex;gap:8px;flex:none}
-.feeds-nav button{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(241,238,230,.5);font-size:18px;transition:background .3s}
-.feeds-nav button:hover{background:rgba(241,238,230,.15)}
-.feeds-nav button:focus-visible{outline:2px solid var(--milk);outline-offset:3px}
-.feeds{list-style:none;margin:0;padding:6px 2px 26px;display:grid;grid-auto-flow:column;grid-auto-columns:clamp(190px,21vw,240px);gap:clamp(14px,2vw,26px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:rgba(241,238,230,.45) transparent}
-.fd{scroll-snap-align:start;display:flex;flex-direction:column;gap:12px}
-.fd-top{display:flex;align-items:center;gap:12px;min-height:56px}
-.fd-logo{flex:none;width:50px;height:50px;border-radius:50%;object-fit:contain;box-shadow:0 0 0 2px rgba(241,238,230,.7)}
-.fd-ini{display:grid;place-items:center;background:var(--milk);color:var(--ink);font:400 17px var(--f-display)}
-.fd h3{margin:0;font-size:19px;line-height:1.15}
-.fd p{margin:3px 0 0;font-size:13px;color:var(--milk)}
-.fd .fd-ph{position:relative;border-radius:30px;padding:7px;background:#141410;box-shadow:0 0 0 2px #3a3a2a,0 30px 50px -24px rgba(0,0,0,.7)}
-.fd-scr{display:block;border-radius:24px;overflow:hidden;aspect-ratio:640/1387}
-.fd-scr img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.fd-ph:hover img{transform:scale(1.03)}
-.fd a{font-size:14px;color:var(--milk);text-underline-offset:4px;overflow-wrap:anywhere}
+/* folder 1, Social Media: one phone that changes brand as the list scrolls past it */
+.soc{--pw:clamp(200px,19vw,260px);--pw:min(clamp(200px,19vw,260px),calc((100svh - 240px)*.44));--ph:calc(var(--pw)*2.167 + 14px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,5vw,80px);align-items:start}
+.sl{list-style:none;margin:0;padding:calc(var(--ph)/2 - 38px) 0;counter-reset:b}
+.sr{display:flex;align-items:center;gap:10px 18px;min-height:76px;border-top:1px solid rgba(241,238,230,.22);transition:opacity .35s}
+.sr:last-child{border-bottom:1px solid rgba(241,238,230,.22)}
+.sr-b{all:unset;cursor:pointer;flex:1;display:flex;align-items:center;gap:14px;padding:10px 0;opacity:.55;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.sr-b:focus-visible{outline:2px solid var(--milk);outline-offset:4px}
+.sr.on .sr-b{opacity:1;transform:translateX(8px)}
+.sr-lg{flex:none;width:48px;height:48px;border-radius:50%;background:var(--milk);display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 2px rgba(241,238,230,.35)}
+.sr-lg img{width:82%;height:82%;object-fit:contain}
+.sr-lg.ini{color:var(--ink);font:400 17px var(--f-display)}
+.sr-t{display:flex;flex-direction:column;min-width:0}
+.sr-t b{font:400 clamp(18px,1.7vw,23px)/1.15 var(--f-display)}
+.sr-t span{margin-top:3px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--milk)}
+.sr-ig{flex:none;display:inline-flex;align-items:center;min-height:32px;font-size:14px;color:var(--milk);text-underline-offset:4px;opacity:.55;transition:opacity .35s}
+.sr.on .sr-ig,.sr-ig:hover,.sr-ig:focus-visible{opacity:1}
+.sr-m{display:none}
+.sp{position:sticky;top:calc(var(--navh) + 5*var(--step) + var(--tabh) + 16px);width:var(--pw)}
+.sp-ph{position:relative;display:block;border-radius:32px;padding:7px;background:#141410;box-shadow:0 0 0 2px #3a3a2a,0 40px 60px -28px rgba(0,0,0,.75)}
+.sp-ph::before{content:"";position:absolute;top:13px;left:50%;width:30%;height:14px;margin-left:-15%;border-radius:10px;background:#141410;z-index:2}
+.sp-scr{position:relative;display:block;border-radius:26px;overflow:hidden;aspect-ratio:640/1387;background:#1d1d18}
+.sp-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.04);transition:opacity .5s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.sp-scr img.on{opacity:1;transform:none}
+.sl-w{position:relative}
+.sl-hint{position:absolute;top:0;left:0;margin:0;max-width:34ch;font-size:12px;letter-spacing:.12em;text-transform:uppercase;line-height:1.7;color:var(--milk)}
+@media (max-width:760px){
+  .soc{--pw:min(40vw,190px);gap:14px}
+  .sp{top:calc(var(--navh) + 62px)}
+  .sp-ph{border-radius:22px;padding:5px}.sp-scr{border-radius:18px}.sp-ph::before{top:9px;height:9px}
+  .sr{flex-direction:column;align-items:flex-start;gap:0;min-height:76px;justify-content:center}
+  .sr-b{gap:10px;padding:8px 0 2px}.sr.on .sr-b{transform:translateX(4px)}
+  .sr-lg{width:34px;height:34px}
+  .sr-t b{font-size:16px}.sr-t span{font-size:10px;letter-spacing:.06em}
+  .sr-ig{display:inline-flex;align-items:center;min-height:28px;padding:0 6px 0 0;font-size:12px;margin:0 0 6px 44px}.sr-h{display:none}.sr-m{display:inline}
+  .sl-hint{font-size:10px;letter-spacing:.06em}
+}
 
-/* folder 2: previous work */
-.subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 auto clamp(30px,5vh,50px);max-width:1280px;padding:0 max(5vw,20px)}
-.subtabs button{all:unset;cursor:pointer;padding:10px 18px;border-radius:999px;border:1px solid rgba(241,238,230,.5);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
-.subtabs button[aria-selected="true"]{background:var(--cream);color:var(--olive);border-color:var(--milk)}
-.subtabs button:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
-.gl{padding:0 max(3vw,12px)}
-.gl-in{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,2fr);gap:clamp(20px,4vw,60px)}
-.gl-side{position:sticky;top:calc(var(--navh) + 4*var(--step) + var(--tabh) + 16px);align-self:start;background:var(--paper);color:var(--ink);padding:clamp(20px,2.4vw,34px);display:flex;flex-direction:column;gap:16px;min-height:calc(100svh - 200px)}
-.gl-side{container-type:inline-size}
-.gl-side h3{font-size:min(60px,13cqw);margin:0;color:var(--olive)}
-.gl-side .cnt{margin-top:auto;font-size:clamp(56px,7vw,110px);line-height:1;color:var(--olive)}
-.gl-side .cnt small{font-size:.3em;color:var(--soft)}
-.gl-side .now{font-size:22px;min-height:1.6em;margin:0}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
-.col{display:flex;flex-direction:column;gap:18px;will-change:transform}
-.col.c2{padding-top:22vh}
-.card{position:relative;margin:0;background:var(--paper);color:var(--ink);padding:12px}
-.card .im{position:relative;display:block;overflow:hidden}
-.card img{width:100%;height:auto;transform:scale(1.15);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
-.card.in img{transform:scale(1)}
-.card:hover img{transform:scale(1.04)}
-.strips{position:absolute;inset:0;display:flex;flex-direction:column;pointer-events:none}
-.strips i{flex:1;background:var(--paper);transform-origin:top;transition:transform .75s cubic-bezier(.7,0,.2,1) calc(var(--k)*45ms)}
-.card.in .strips i{transform:scaleY(0)}
-.card figcaption{display:flex;justify-content:space-between;gap:10px;padding-top:10px;font-size:14px}
-.card figcaption span{color:var(--soft)}
-.cre{max-width:1280px;margin:0 auto;padding:0 max(5vw,20px);display:grid;gap:clamp(36px,6vh,60px)}
-.cre h3{font-size:clamp(28px,3vw,44px);margin:0 0 16px}
-.reel{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
-.cr{position:relative;aspect-ratio:9/16;overflow:hidden;box-shadow:0 26px 40px -24px rgba(0,0,0,.6)}
-.cr img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.cr:hover img{transform:scale(1.04)}
-@media (max-width:860px){.gl-in{grid-template-columns:1fr}.gl-side{position:relative;top:0;min-height:0}.gl-side .cnt{display:none}}
-@media (max-width:520px){.cols{grid-template-columns:1fr}.col.c2{padding-top:0}.reel{grid-template-columns:repeat(2,1fr)}}
-
-/* folder 3 to 5 */
-.menu-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center;margin-bottom:clamp(60px,10vh,110px)}
-.menu-in h3{font-size:clamp(44px,6vw,96px);margin:0 0 .3em;color:var(--olive)}
-.menu-in ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
-.menu-in ul a{font-size:20px;text-underline-offset:5px}
-.menu-pol{width:min(380px,100%);margin:0 auto;padding-bottom:62px}
-.menu-pol .pi{aspect-ratio:573/741}
-.pgroup{margin-bottom:clamp(50px,8vh,80px)}
-.pgroup h3{font-size:clamp(28px,3.4vw,48px);margin:0;flex-basis:100%}
-.pg-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;margin:0 0 22px}
-.pg-head p{margin:0;font-size:17px;max-width:62ch}
-.pg-head a{font-size:15px;text-underline-offset:4px}
-.pgroup:not(.open) .pc.more{display:none}
-.pg-more{all:unset;cursor:pointer;display:inline-block;margin-top:4px;padding:12px 22px;border-radius:999px;border:1px solid currentColor;font-size:13px;letter-spacing:.1em;text-transform:uppercase;transition:background .3s}
-.pg-more:hover{background:rgba(42,41,20,.08)}
-.pg-more:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/* folders 2 to 5: a little paper folder per brand; opening one shows all of its work below */
+.bf-kicker{font-size:clamp(34px,4vw,56px);line-height:1.3;margin:0 0 clamp(16px,3vh,30px)}
+.bfs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:clamp(26px,3.6vw,40px) clamp(14px,2vw,26px)}
+.bf{all:unset;cursor:pointer;position:relative;display:block;width:100%;aspect-ratio:5/4;perspective:700px;color:var(--mt)}
+.bf:focus-visible{outline:2px solid currentColor;outline-offset:6px;border-radius:10px}
+.bf-back{position:absolute;inset:14px 0 0;background:var(--mf);border-radius:0 10px 10px 10px;filter:brightness(.9)}
+.bf-back::before{content:"";position:absolute;left:0;bottom:calc(100% - 1px);width:42%;height:15px;background:inherit;border-radius:8px 8px 0 0}
+.bf-peek{position:absolute;inset:4px 9% 34%;pointer-events:none}
+.bf-peek img{position:absolute;top:0;width:62%;height:100%;object-fit:cover;object-position:50% 18%;background:var(--paper);padding:4px;box-shadow:0 8px 16px -8px rgba(0,0,0,.5);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.bf-peek img:first-child{left:2%;rotate:-6deg}
+.bf-peek img:nth-child(2){right:2%;rotate:5deg;top:6%}
+.bf:hover .bf-peek img:first-child,.bf[aria-expanded="true"] .bf-peek img:first-child{transform:translate(-4px,-12px)}
+.bf:hover .bf-peek img:nth-child(2),.bf[aria-expanded="true"] .bf-peek img:nth-child(2){transform:translate(4px,-16px)}
+.bf-front{position:absolute;left:0;right:0;bottom:0;min-height:58%;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:12px 14px 13px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.06)),var(--mf);border-radius:8px 8px 10px 10px;box-shadow:0 -8px 16px -10px rgba(0,0,0,.45);transform-origin:50% 100%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.bf:hover .bf-front{transform:rotateX(-12deg)}
+.bf[aria-expanded="true"] .bf-front{transform:rotateX(-18deg);box-shadow:0 -8px 16px -10px rgba(0,0,0,.45),inset 0 -3px 0 currentColor}
+.bf-n{font:400 clamp(16px,1.45vw,20px)/1.15 var(--f-display)}
+.bf-c{font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.bp{margin-top:clamp(30px,5vh,50px);padding-top:clamp(24px,4vh,36px);border-top:1px solid currentColor;scroll-margin-top:calc(var(--navh) + 5*var(--step) + var(--tabh) + 12px);animation:bpIn .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes bpIn{from{opacity:0;transform:translateY(18px)}}
+.bp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:22px}
+.bp-head .lab{margin:0 0 4px;color:inherit}
+.bp-head h3{font-size:clamp(28px,3.4vw,48px);margin:0}
+.bp-head p{margin:8px 0 0;font-size:17px;max-width:62ch}
+.bp-head a{display:inline-block;margin-top:8px;font-size:15px;text-underline-offset:4px}
+.bp-x{all:unset;cursor:pointer;flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid currentColor;font-size:16px;transition:background .3s}
+.bp-x:hover{background:rgba(42,41,20,.1)}
+.bp-x:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .pgrid{columns:3 240px;column-gap:16px}
 .pc{position:relative;break-inside:avoid;margin:0 0 16px;background:var(--paper);padding:8px;box-shadow:0 20px 34px -22px rgba(42,41,20,.55)}
 .pc img{width:100%;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .pc .im{display:block;overflow:hidden}
 .pc:hover img{transform:scale(1.03)}
-@media (max-width:760px){.menu-in{grid-template-columns:1fr}}
-@media (max-width:520px){.pgrid{columns:2;column-gap:10px}.pc{padding:5px;margin-bottom:10px}.pg-head p{font-size:16px}}
+.pc figcaption{padding:8px 2px 2px;font-size:13px;color:var(--soft);display:flex;justify-content:space-between;gap:10px}
+.pc figcaption b{font-weight:400;color:var(--ink)}
+@media (max-width:520px){
+  .bfs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bf-front{padding:9px 10px 10px}.bf-n{font-size:15px}.bf-c{font-size:10px;letter-spacing:.05em}
+  .pgrid{columns:2;column-gap:10px}.pc{padding:5px;margin-bottom:10px}.pc figcaption{display:none}.bp-head p{font-size:16px}
+}
 </style>
 
 <div class="folders" id="folders">
@@ -385,76 +363,49 @@ section,header{scroll-margin-top:var(--navh)}
   <section class="folder" id="f-social" aria-labelledby="h-social">
     <div class="f-body">
       <div class="f-head"></div>
-      <div class="f-sec" role="region" aria-label="Instagram pages I manage">
-        <div class="feeds-bar"><p class="lab">Instagram pages · tap a phone to see the feed</p><div class="feeds-nav"><button type="button" id="fdP" aria-label="Scroll the pages back">←</button><button type="button" id="fdN" aria-label="Scroll the pages forward">→</button></div></div>
-        <ul class="feeds" id="feeds"></ul>
+      <div class="f-sec soc" role="region" aria-label="Instagram pages I manage">
+        <div class="sl-w"><p class="sl-hint">Scroll to Flip Through the Pages · Tap the Phone to See the Feed</p><ol class="sl" id="sl"></ol></div>
+        <div class="sp"><button class="vw sp-ph" type="button" id="sp" data-view data-set="feed:0" data-i="0" aria-label="View the Instagram page"><span class="sp-scr" id="spScr"></span></button></div>
       </div>
-    </div>
-  </section>
-
-  <section class="folder" id="f-previous" aria-labelledby="h-previous">
-    <div class="f-body">
-      <div class="f-head"></div>
-      <div class="subtabs" role="tablist" aria-label="Previous work">
-        <button type="button" role="tab" id="tb-grids" aria-controls="pn-grids" aria-selected="true">Grid layouts</button>
-        <button type="button" role="tab" id="tb-cre" aria-controls="pn-cre" aria-selected="false" tabindex="-1">Creatives</button>
-      </div>
-      <div id="pn-grids" role="tabpanel" aria-labelledby="tb-grids">
-        <div class="gl" id="gl">
-          <div class="gl-in">
-            <aside class="gl-side" data-io>
-              <p class="lab" style="margin:0">Grid layouts</p>
-              <h3 data-split>Aesthetic feed flow</h3>
-              <p style="margin:0">Grids planned as one picture: colour, rhythm and texture across every tile. Most of these were made with my previous agency, Detales Brand Communications.</p>
-              <p class="now serif" id="glNow">Parina International</p>
-              <div class="cnt serif"><span id="glN">01</span><small> / <span id="glT">14</span></small></div>
-            </aside>
-            <div class="cols"><div class="col c1" id="c1"></div><div class="col c2" id="c2"></div></div>
-          </div>
-        </div>
-      </div>
-      <div id="pn-cre" role="tabpanel" aria-labelledby="tb-cre" hidden><div class="cre" id="cre"></div></div>
     </div>
   </section>
 
   <section class="folder" id="f-design" aria-labelledby="h-design">
     <div class="f-body">
       <div class="f-head"></div>
-      <div class="f-sec" id="dgroups"></div>
+      <div class="f-sec" data-bf="design"></div>
     </div>
   </section>
 
   <section class="folder" id="f-branding" aria-labelledby="h-branding">
     <div class="f-body">
       <div class="f-head"></div>
-      <div class="f-sec" id="bgroups"></div>
+      <div class="f-sec" data-bf="branding"></div>
     </div>
   </section>
 
   <section class="folder" id="f-print" aria-labelledby="h-print">
     <div class="f-body">
       <div class="f-head"></div>
-      <div class="f-sec">
-        <div class="menu-in">
-          <div data-io><p class="lab" style="color:var(--ink)">Menu cards</p><h3 data-split>Sip. Savor. Scroll.</h3>
-            <p>Menus designed for Jamjar Diner’s festivals, so the table looks as good as the feed.</p>
-            <ul><li><a href="https://www.behance.net/gallery/205163649/Jamjar-Diner-Menu-Design" target="_blank" rel="noopener">Jamjar Diner · Menu design</a></li><li><a href="https://www.behance.net/gallery/205339979/Invite-for-Sandwich-Soda-Festival-for-Jamjar-Diner" target="_blank" rel="noopener">Jamjar Diner · Sandwich &amp; Soda Fest invite</a></li><li><a href="https://drive.google.com/file/d/11ipQuDEUrbBksCKjTFXvwqCeYdCQu47i/view?usp=sharing" target="_blank" rel="noopener">Jamjar Diner · Gin Festival</a></li></ul>
-          </div>
-          <div id="menuPol"></div>
-        </div>
-        <div id="pgroups"></div>
-      </div>
+      <div class="f-sec" data-bf="print"></div>
+    </div>
+  </section>
+
+  <section class="folder" id="f-previous" aria-labelledby="h-previous">
+    <div class="f-body">
+      <div class="f-head"></div>
+      <div class="f-sec" data-bf="previous"><p class="script bf-kicker">Aesthetic Feed Flow</p></div>
     </div>
   </section>
 </div>
 
 <style>
-.ct{position:relative;z-index:8;background:var(--mahogany);color:var(--milk);padding:clamp(100px,18vh,200px) max(6vw,16px) 40px;overflow:hidden}
+.ct{position:relative;z-index:8;background:var(--mahogany);color:var(--milk);padding:clamp(80px,13vh,150px) max(6vw,16px) 36px;overflow:hidden}
 .ct-in{max-width:1240px;margin:0 auto}
-.ct h2{font-size:clamp(48px,8vw,130px);line-height:1;margin:0}
+.ct h2{font-size:clamp(44px,6.4vw,100px);line-height:1;margin:0}
 .ct h2 .script{display:block;font-size:1.25em;line-height:1.3;color:var(--milk);padding:0 .3em .15em .5em;clip-path:inset(-25% 100% -40% -25%);transition:clip-path 2s cubic-bezier(.65,0,.2,1) .5s}
 .ct .in .script{clip-path:inset(-25% -25% -40% -25%)}
-.ct-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),auto));gap:30px;margin-top:clamp(50px,8vh,90px);padding-top:30px;border-top:1px solid rgba(241,238,230,.3)}
+.ct-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),auto));gap:30px;margin-top:clamp(40px,6vh,70px);padding-top:30px;border-top:1px solid rgba(241,238,230,.3)}
 .ct-grid .lab{color:var(--milk);margin:0 0 6px}
 .ct-grid a{font-size:clamp(18px,1.8vw,24px);text-decoration:none;overflow-wrap:anywhere}
 .ct-grid a:hover{text-decoration:underline;text-underline-offset:5px}
@@ -462,21 +413,20 @@ section,header{scroll-margin-top:var(--navh)}
 .ct-note{font-size:clamp(17px,1.5vw,21px);max-width:46ch;margin:clamp(30px,5vh,50px) 0 0;color:var(--milk)}
 .mail:hover{transform:translateY(-3px)}
 .ct a:focus-visible{outline:2px solid var(--cream);outline-offset:4px}
-footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(60px,10vh,120px);font-size:13px;color:var(--milk)}
-.ct .big-logo{width:min(380px,60vw);margin:clamp(50px,8vh,90px) 0 0 auto;opacity:.9}
+footer{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-top:clamp(40px,7vh,80px);font-size:13px;color:var(--milk)}
+.ct .big-logo{width:min(150px,34vw);opacity:.9}
 </style>
 <section class="ct curve" id="contact" data-curve>
   <div class="ct-in">
-    <div data-io><h2><span data-split>Let’s create something</span> <span class="script">Beautiful</span></h2></div>
-    <p class="ct-note">Have something in mind? Let’s make it happen. I’m available for ongoing social media retainers and for individual creative projects.</p>
+    <div data-io><h2><span data-split>Let’s Create Something</span> <span class="script">Beautiful</span></h2></div>
+    <p class="ct-note">Have something in mind? Let’s make it happen.</p>
     <a class="mail" href="mailto:thesocialedit.bymunira@gmail.com">Write to me <span aria-hidden="true">→</span></a>
     <div class="ct-grid">
       <div><p class="lab">Email</p><a href="mailto:thesocialedit.bymunira@gmail.com">thesocialedit.bymunira@gmail.com</a></div>
       <div><p class="lab">Phone &amp; WhatsApp</p><a href="tel:+918878721953">+91 88787 21953</a><br><a href="https://wa.me/918878721953" target="_blank" rel="noopener">Message on WhatsApp ↗</a></div>
       <div><p class="lab">Portfolio</p><a href="https://www.behance.net/munirasamp26f4" target="_blank" rel="noopener">Behance ↗</a><br><a href="https://www.instagram.com/designedbymunira/" target="_blank" rel="noopener">@designedbymunira ↗</a></div>
     </div>
-    <img class="big-logo" src="img/logo-white.png" width="814" height="602" alt="The Social Edit by Munira" loading="lazy">
-    <footer><span>Munira Sampalwala · The Social Edit</span><a href="#top" data-go>Back to top ↑</a></footer>
+    <footer><img class="big-logo" src="img/logo-white.png" width="814" height="602" alt="The Social Edit by Munira" loading="lazy"><span>Munira Sampalwala · The Social Edit</span><a href="#top" data-go>Back to Top ↑</a></footer>
   </div>
 </section>
 </main>
@@ -519,216 +469,271 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const pad=n=>String(n).padStart(2,'0');
 
 /* ================= content ================= */
-/* marquee */
-const accounts=[['Finesse Decor','finessedecor'],['Butterfly Bridals','butterflybridalofficial'],['Jet Set Go','jetsetgo.travels'],['Jet Set Go Egypt','jetsetgo.egypt'],['The Shades 53','the.shades.53'],["Lily’s Boutique",'lilys.boutique_in'],['Smash Dock','thesmashdock'],['Ummehani','ummehani_adnan_yamani'],['A.M. Hasanali','am_hasanali52']];
-const agency=[['Parina International','parinainternational'],['Seefah','seefah_hillroad'],['Double Dragon','doubledragon_mumbai'],['Khao Man Gai',''],['Jamjar Diner','jamjardiner'],['Amazing Thailand Food Festival','amazingthailandfoodfestival'],['Mariyam Tandiwala Jewellery','mariyamtandiwalajewellery']];
-/* folder 1, Social media: ['Name','Category','instagram_handle',['screen-1','screen-2'],'logo file stem in img/logos/ or empty'] */
+/* folder 1, Social Media (one phone, the list beside it):
+   ['Name','Category','instagram_handle',['screen-1','screen-2'],'logo stem in img/logos/cut/ or empty'] */
 const brands=[
- ['Finesse Decor','Interiors & décor','finessedecor',['finesse-1','finesse-2'],'finesse-decor'],
- ['Butterfly Bridals','Bridal wear','butterflybridalofficial',['bb-1','bb-2','bb-3'],'butterfly-bridals'],
- ['A.M. Hasanali','FMCG & safety supplies','am_hasanali52',['amh-1','amh-2'],''],
+ ['Finesse Decor','Bespoke Furniture','finessedecor',['finesse-1','finesse-2'],'finesse-decor'],
+ ['Butterfly Bridals','Bridal Wear','butterflybridalofficial',['bb-1','bb-2','bb-3'],'butterfly-bridals'],
+ ['A.M. Hasanali','FMCG & Safety Supplies','am_hasanali52',['amh-1','amh-2'],'am-hasanali'],
  ['Smash Dock','Pickleball','thesmashdock',['smash'],'smash-dock'],
- ['The Shades 53','Fabrics & textiles','the.shades.53',['shades-1','shades-2'],'the-shades'],
- ["Lily’s Boutique",'Ethnic fashion','lilys.boutique_in',['lilys-1','lilys-2'],''],
- ['Jet Set Go Travels','Travel','jetsetgo.travels',['jsg-1','jsg-2'],'jet-set-go-travels'],
- ['Ummehani Adnan Yamani','Event décor & invitations','ummehani_adnan_yamani',['umm-1','umm-2'],'']];
-/* logo wall (img/logos/): ['file-stem','Brand','instagram_handle','#tile background'] */
-const logos=[['butterfly-bridals','Butterfly Bridals','butterflybridalofficial','#000000'],['finesse-decor','Finesse Decor','finessedecor','#11472f'],['the-shades','The Shades','the.shades.53','#000000'],['jet-set-go-travels','Jet Set Go Travels','jetsetgo.travels','#ffffff'],['jet-set-go-egypt','Jet Set Go Egypt','jetsetgo.egypt','#ffffff'],['smash-dock','Smash Dock','thesmashdock','#3b3b3d']];
-const logoBg=Object.fromEntries(logos.map(l=>[l[0],l[3]]));
-/* folder 2, Previous work. Grid: ['file-stem',width,height,'Brand','Category'] */
-const grids=[['parina-2',960,960,'Parina International','Jewellery'],['seefah-1',610,780,'Seefah','Restaurant'],['dd-1',800,1000,'Double Dragon','Restaurant'],['parina-1',784,1000,'Parina International','Jewellery'],['jamjar-1',695,903,'Jamjar Diner','Bar & diner'],['thai-poster',800,1000,'Amazing Thailand Food Festival','Launch poster'],['dd-3',800,1000,'Double Dragon','Restaurant'],['mariyam-1',588,772,'Mariyam Tandiwala','Jewellery'],['seefah-2',623,773,'Seefah','Restaurant'],['parina-3',750,1000,'Parina International','Jewellery'],['jamjar-2',693,898,'Jamjar Diner','Bar & diner'],['thai-1',610,775,'Amazing Thailand','Food festival'],['dd-2',800,1000,'Double Dragon','Restaurant'],['mariyam-2',638,775,'Mariyam Tandiwala','Jewellery']];
-/* Creatives (9:16 stories): ['file-stem','Brand']. Grouped by brand in the order brands first appear. */
-const stories=[['s-parina-1','Parina'],['s-parina-2','Parina'],['s-parina-3','Parina'],['s-parina-4','Parina'],['s-parina-5','Parina'],['s-seefah-1','Seefah'],['s-seefah-2','Seefah'],['s-seefah-3','Seefah'],['s-seefah-4','Seefah'],['s-seefah-5','Seefah'],['s-dd-1','Double Dragon'],['s-dd-2','Double Dragon'],['s-dd-3','Double Dragon'],['s-mariyam-1','Mariyam Tandiwala'],['s-mariyam-2','Mariyam Tandiwala']];
-/* folders 3 to 5 share one shape: ['file-stem',width,height,'Title','Type','group','alt text'].
-   group is a key in that folder's groups table: key:['Heading','One line about it','link or empty'].
-   Each group shows its first 6 pieces and a "Show all" button; the lightbox always has every piece. */
-/* folder 3, Design */
+ ['The Shades 53','Ethnic Women’s Wear','the.shades.53',['shades-1','shades-2'],'the-shades'],
+ ['Lily’s Boutique','Ethnic Women’s Wear','lilys.boutique_in',['lilys-1','lilys-2'],'lilys-boutique'],
+ ['Jet Set Go Travels','Travel Agency','jetsetgo.travels',['jsg-1','jsg-2'],'jet-set-go-travels'],
+ ['Jet Set Go Egypt','Travel Agency','jetsetgo.egypt',['jsge-1'],'jet-set-go-egypt'],
+ ['Ummehani Adnan Yamani','Event Décor','ummehani_adnan_yamani',['umm-1','umm-2'],''],
+ ['Mariyam Tandiwala','Fine Jewellery','mariyamtandiwalajewellery',['mtj-1'],'mariyams'],
+ ['Designers’ Escape','Laser-Cut Décor','designers.escape',['de-1'],'designers-escape']];
+/* logo wall: ['logo stem in img/logos/cut/','Brand','Category','One line about the brand','instagram_handle'] */
+const logos=[
+ ['finesse-decor','Finesse Decor','Bespoke Furniture','Bespoke furniture, fabrics, wallcoverings and flooring.','finessedecor'],
+ ['butterfly-bridals','Butterfly Bridals','Bridal Wear','Bridal wear and lehengas for the big day.','butterflybridalofficial'],
+ ['am-hasanali','A.M. Hasanali','FMCG & Safety Supplies','Food products and FMCG brands, since 1965.','am_hasanali52'],
+ ['the-shades','The Shades','Ethnic Women’s Wear','Ethnic wear for women, by Rashida & Jumana.','the.shades.53'],
+ ['lilys-boutique','Lily’s Boutique','Ethnic Women’s Wear','Ethnic wear for women, from festive favourites to statement florals.','lilys.boutique_in'],
+ ['jet-set-go-travels','Jet Set Go Travels','Travel Agency','Travels and vacations to Bali, Egypt, the Andamans and more.','jetsetgo.travels'],
+ ['jet-set-go-egypt','Jet Set Go Egypt','Travel Agency','Holidays across Egypt: Cairo, Sharm El Sheikh, Hurghada, Luxor and Aswan.','jetsetgo.egypt'],
+ ['mariyams','Mariyam Tandiwala','Fine Jewellery','14kt and 18kt gold and diamond jewellery.','mariyamtandiwalajewellery'],
+ ['designers-escape','Designers’ Escape','Laser-Cut Décor','Laser cutting and CNC design: stands, magnets, keychains and engravings.','designers.escape'],
+ ['smash-dock','Smash Dock','Pickleball','A pickleball venue and community.','thesmashdock']];
+
+/* folders 2 to 5 hold one paper folder per brand.
+   Pieces: ['file-stem',width,height,'Title','Type','brand key','alt text'].
+   Brand tables: key:['Brand','What is inside','One line about it','link or empty'], in the order they show. */
+/* folder 2, Design */
 const design=[
- ['design/novotel-1',1120,1400,'Novotel Mumbai Juhu Beach','Brunch poster','novotel','Sunny Side Up brunch poster for Novotel Mumbai Juhu Beach'],
- ['design/novotel-2',1034,1400,'Novotel Mumbai Juhu Beach','Food festival poster','novotel','Chaat Ka Chaska street food festival poster'],
- ['design/novotel-3',933,1400,'Novotel Mumbai Juhu Beach','High tea poster','novotel','The Royal-Tea Sundowner poster with a teapot by the sea'],
- ['design/novotel-4',868,1084,'Novotel Mumbai Juhu Beach','Menu launch poster','novotel','Destination Dakshin South Indian menu poster'],
- ['design/novotel-5',933,1400,'Novotel Mumbai Juhu Beach','Summer menu poster','novotel','Under the Mango Tree summer menu poster with illustrated mangoes'],
- ['design/novotel-6',868,1084,'Novotel Mumbai Juhu Beach','Event poster','novotel','Monsoon Malts and Grills poster'],
- ['design/hosa-1',950,950,'Hosa','Live music poster','hosa','Hosa Live poster for The Latin Monk, with collaged flowers and a guitarist'],
- ['design/hosa-2',1080,1080,'Hosa','Pop-up poster','hosa','Hosa comes to Galle pop-up dinner poster with an illustrated lighthouse'],
- ['design/hosa-3',1080,1080,'Hosa','Bar takeover poster','hosa','Hosa x Lair bar takeover poster with two bartenders'],
- ['design/hosa-4',1080,1080,'Hosa','Menu poster','hosa','Hosa x Eekh Goan summer specials poster with cocktails'],
- ['design/hosa-5',1080,1080,'Hosa','Live music poster','hosa','Hosa Live jazz night poster for Alyse'],
- ['design/hosa-6',1080,1080,'Hosa','Live music poster','hosa','Hosa Live Sunday poster for Anika'],
- ['thai-poster',800,1000,'Amazing Thailand Food Festival','Launch poster','events','Amazing Thailand Food Festival launch poster'],
- ['design/anggels-1',1080,1350,'Anggel’s Share','Takeover poster','events','Mezcal Mania takeover poster in bright blue'],
- ['design/anggels-2',1080,1350,'Anggel’s Share','Takeover poster','events','Código co Hoots takeover poster in orange'],
- ['design/anggels-3',1080,1350,'Anggel’s Share','Takeover poster','events','Mezcal Magic double bonanza takeover poster in lime green'],
- ['design/bonobo-1',1080,1080,'Bonobo','Artist gig poster','events','Farhan Rehman and Sushi gig poster with a disco ball and a dancer'],
- ['design/bonobo-2',1200,1146,'Bonobo','Artist gig poster','events','Live Is Everything poster for International Jazz Day with a guitarist'],
- ['design/little-food-co-poster',836,1045,'Little Food Co.','Launch poster','events','Hot Pot Drop launch poster for Little Food Co.'],
- ['design/cream-centre-1',1080,1080,'Cream Centre','Launch post','events','Around the World in 7 Sizzlers launch post for Cream Centre'],
- ['design/cream-centre-2',1080,1080,'Cream Centre','Launch post','events','Mumbai ka India Chaat Festival launch post for Cream Centre'],
- ['design/nesco-1',1200,848,'Nesco','Pitch deck','decks','Pitch deck cover: Exploring collaborations with Nesco'],
- ['design/nesco-2',1200,848,'Nesco','Pitch deck','decks','About Us slide from the Nesco pitch deck'],
- ['design/drifters-1',1200,848,'Drifters Brewery','Pitch deck','decks','Drifters Brewery pitch deck slide with the brewery logo'],
- ['design/drifters-2',1200,848,'Drifters Brewery','Pitch deck','decks','The Brews slide listing Drifters Brewery beers'],
- ['design/book-cover-1',1080,1054,'The Inhibited Pen','Book cover','book','Front and back cover of The Inhibited Pen, a poetry collection'],
- ['design/book-cover-2',1200,800,'The Inhibited Pen','Book cover','book','The Inhibited Pen book standing on a pink background']];
-const dGroups={novotel:['Novotel Mumbai Juhu Beach','Food and beverage campaign posters for the hotel.','https://www.behance.net/gallery/155594167/Novotel-Mumbai-Juhu-Beach-Poster-Designs'],hosa:['Hosa','Live music nights, pop-ups and bar takeovers.','https://www.behance.net/gallery/188188501/Hosa'],events:['Event posters','Takeovers, gigs, launches and food festivals.',''],decks:['Pitch decks','Presentation design for brand collaborations.','https://www.behance.net/gallery/173541451/Pitch-Deck-for-Nesco'],book:['Book cover','Cover design for The Inhibited Pen, a collection of poems.','https://www.behance.net/gallery/157139605/Book-Cover']};
-/* folder 4, Branding (files in img/branding/) */
+ ['design/novotel-1',1120,1400,'Novotel Mumbai Juhu Beach','Brunch Poster','novotel','Sunny Side Up brunch poster for Novotel Mumbai Juhu Beach'],
+ ['design/novotel-2',1034,1400,'Novotel Mumbai Juhu Beach','Food Festival Poster','novotel','Chaat Ka Chaska street food festival poster'],
+ ['design/novotel-3',933,1400,'Novotel Mumbai Juhu Beach','High Tea Poster','novotel','The Royal-Tea Sundowner poster with a teapot by the sea'],
+ ['design/novotel-4',868,1084,'Novotel Mumbai Juhu Beach','Menu Launch Poster','novotel','Destination Dakshin South Indian menu poster'],
+ ['design/novotel-5',933,1400,'Novotel Mumbai Juhu Beach','Summer Menu Poster','novotel','Under the Mango Tree summer menu poster with illustrated mangoes'],
+ ['design/novotel-6',868,1084,'Novotel Mumbai Juhu Beach','Event Poster','novotel','Monsoon Malts and Grills poster'],
+ ['design/hosa-1',950,950,'Hosa','Live Music Poster','hosa','Hosa Live poster for The Latin Monk, with collaged flowers and a guitarist'],
+ ['design/hosa-2',1080,1080,'Hosa','Pop-Up Poster','hosa','Hosa comes to Galle pop-up dinner poster with an illustrated lighthouse'],
+ ['design/hosa-3',1080,1080,'Hosa','Bar Takeover Poster','hosa','Hosa x Lair bar takeover poster with two bartenders'],
+ ['design/hosa-4',1080,1080,'Hosa','Menu Poster','hosa','Hosa x Eekh Goan summer specials poster with cocktails'],
+ ['design/hosa-5',1080,1080,'Hosa','Live Music Poster','hosa','Hosa Live jazz night poster for Alyse'],
+ ['design/hosa-6',1080,1080,'Hosa','Live Music Poster','hosa','Hosa Live Sunday poster for Anika'],
+ ['thai-poster',800,1000,'Amazing Thailand','Launch Poster','thailand','Amazing Thailand Food Festival launch poster'],
+ ['thai-1',610,775,'Amazing Thailand','Instagram Grid','thailand','Amazing Thailand Food Festival Instagram grid'],
+ ['design/anggels-1',1080,1350,'Anggel’s Share','Takeover Poster','anggels','Mezcal Mania takeover poster in bright blue'],
+ ['design/anggels-2',1080,1350,'Anggel’s Share','Takeover Poster','anggels','Código co Hoots takeover poster in orange'],
+ ['design/anggels-3',1080,1350,'Anggel’s Share','Takeover Poster','anggels','Mezcal Magic double bonanza takeover poster in lime green'],
+ ['design/bonobo-1',1080,1080,'Bonobo','Artist Gig Poster','bonobo','Farhan Rehman and Sushi gig poster with a disco ball and a dancer'],
+ ['design/bonobo-2',1200,1146,'Bonobo','Artist Gig Poster','bonobo','Live Is Everything poster for International Jazz Day with a guitarist'],
+ ['design/little-food-co-poster',836,1045,'Little Food Co.','Launch Poster','lfc','Hot Pot Drop launch poster for Little Food Co.'],
+ ['design/cream-centre-1',1080,1080,'Cream Centre','Launch Post','cream','Around the World in 7 Sizzlers launch post for Cream Centre'],
+ ['design/cream-centre-2',1080,1080,'Cream Centre','Launch Post','cream','Mumbai ka India Chaat Festival launch post for Cream Centre'],
+ ['design/nesco-1',1200,848,'Nesco','Pitch Deck','nesco','Pitch deck cover: Exploring collaborations with Nesco'],
+ ['design/nesco-2',1200,848,'Nesco','Pitch Deck','nesco','About Us slide from the Nesco pitch deck'],
+ ['design/drifters-1',1200,848,'Drifters Brewery','Pitch Deck','drifters','Drifters Brewery pitch deck slide with the brewery logo'],
+ ['design/drifters-2',1200,848,'Drifters Brewery','Pitch Deck','drifters','The Brews slide listing Drifters Brewery beers'],
+ ['design/book-cover-1',1080,1054,'The Inhibited Pen','Book Cover','book','Front and back cover of The Inhibited Pen, a poetry collection'],
+ ['design/book-cover-2',1200,800,'The Inhibited Pen','Book Cover','book','The Inhibited Pen book standing on a pink background']];
+const dBrands={
+ novotel:['Novotel Mumbai Juhu Beach','Campaign Posters','Food and beverage campaign posters for the hotel.','https://www.behance.net/gallery/155594167/Novotel-Mumbai-Juhu-Beach-Poster-Designs'],
+ hosa:['Hosa','Event Posters','Live music nights, pop-ups and bar takeovers.','https://www.behance.net/gallery/188188501/Hosa'],
+ thailand:['Amazing Thailand','Food Festival','The launch poster and Instagram grid for the Amazing Thailand Food Festival.','https://www.instagram.com/amazingthailandfoodfestival/'],
+ anggels:['Anggel’s Share','Takeover Posters','Posters for mezcal and tequila takeover nights.',''],
+ bonobo:['Bonobo','Gig Posters','Artist gig posters, including one for International Jazz Day.',''],
+ cream:['Cream Centre','Launch Posts','Launch posts for a sizzler menu and a chaat festival.',''],
+ lfc:['Little Food Co.','Launch Poster','The Hot Pot Drop launch poster.',''],
+ nesco:['Nesco','Pitch Deck','Presentation design for brand collaborations with Nesco.','https://www.behance.net/gallery/173541451/Pitch-Deck-for-Nesco'],
+ drifters:['Drifters Brewery','Pitch Deck','A pitch deck introducing the brewery and its beers.',''],
+ book:['The Inhibited Pen','Book Cover','Cover design for The Inhibited Pen, a collection of poems.','https://www.behance.net/gallery/157139605/Book-Cover']};
+/* folder 3, Branding (files in img/branding/) */
 const branding=[
- ['branding/nuvia-1',1400,990,'Nuvia Hospitalities','Brand guidelines','nuvia','Cover of the Nuvia Hospitalities brand guidelines'],
- ['branding/nuvia-2',1200,848,'Nuvia Hospitalities','Logo family','nuvia','Nuvia logos for the parent company, Boutique Stays and Event Banquets'],
- ['branding/nuvia-3',1200,848,'Nuvia Hospitalities','Logo concept','nuvia','Nuvia logo concept: a leaf, a pathway and a growth symbol'],
- ['branding/nuvia-4',1200,848,'Nuvia Hospitalities','Logo variations','nuvia','Nuvia logo variations on light and dark backgrounds'],
- ['branding/nuvia-5',1200,849,'Nuvia Hospitalities','Logo colours','nuvia','Nuvia logo colours: tranquil teal, luminous yellow and sand beige'],
- ['branding/nuvia-6',1200,849,'Nuvia Hospitalities','Brand elements','nuvia','Nuvia brand elements: leaf marks and a monogram pattern'],
- ['branding/nuvia-7',1200,849,'Nuvia Hospitalities','Visiting card','nuvia','Nuvia visiting card, front and back'],
+ ['branding/nuvia-1',1400,990,'Nuvia Hospitalities','Brand Guidelines','nuvia','Cover of the Nuvia Hospitalities brand guidelines'],
+ ['branding/nuvia-2',1200,848,'Nuvia Hospitalities','Logo Family','nuvia','Nuvia logos for the parent company, Boutique Stays and Event Banquets'],
+ ['branding/nuvia-3',1200,848,'Nuvia Hospitalities','Logo Concept','nuvia','Nuvia logo concept: a leaf, a pathway and a growth symbol'],
+ ['branding/nuvia-4',1200,848,'Nuvia Hospitalities','Logo Variations','nuvia','Nuvia logo variations on light and dark backgrounds'],
+ ['branding/nuvia-5',1200,849,'Nuvia Hospitalities','Logo Colours','nuvia','Nuvia logo colours: tranquil teal, luminous yellow and sand beige'],
+ ['branding/nuvia-6',1200,849,'Nuvia Hospitalities','Brand Elements','nuvia','Nuvia brand elements: leaf marks and a monogram pattern'],
+ ['branding/nuvia-7',1200,849,'Nuvia Hospitalities','Visiting Card','nuvia','Nuvia visiting card, front and back'],
  ['branding/nuvia-8',1200,849,'Nuvia Hospitalities','Letterhead','nuvia','Nuvia letterhead on a desk'],
- ['branding/finesse-1',1400,987,'Finesse Decor','Brand guidelines','finesse','Cover of the Finesse Decor brand guidelines in deep green and gold'],
+ ['branding/finesse-1',1400,987,'Finesse Decor','Brand Guidelines','finesse','Cover of the Finesse Decor brand guidelines in deep green and gold'],
  ['branding/finesse-2',1400,987,'Finesse Decor','Logo','finesse','Finesse logo: an F monogram in a circle above the wordmark'],
- ['branding/finesse-3',1400,987,'Finesse Decor','Logo colours','finesse','Finesse logo on white, green, gold and black'],
+ ['branding/finesse-3',1400,987,'Finesse Decor','Logo Colours','finesse','Finesse logo on white, green, gold and black'],
  ['branding/finesse-4',1400,987,'Finesse Decor','Brandmark','finesse','The Finesse brandmark in four colourways'],
- ['branding/finesse-5',1400,987,'Finesse Decor','Colour palette','finesse','Finesse colour palette with green and gold brand patterns'],
+ ['branding/finesse-5',1400,987,'Finesse Decor','Colour Palette','finesse','Finesse colour palette with green and gold brand patterns'],
  ['branding/finesse-6',1400,987,'Finesse Decor','Typography','finesse','Finesse typography: primary, secondary and tertiary typefaces'],
- ['branding/finesse-7',1400,987,'Finesse Decor','Visiting card','finesse','Finesse visiting cards in green and white'],
+ ['branding/finesse-7',1400,987,'Finesse Decor','Visiting Card','finesse','Finesse visiting cards in green and white'],
  ['branding/finesse-8',1400,987,'Finesse Decor','Letterhead','finesse','Finesse letterhead held in two hands'],
- ['branding/eterna-1',1132,1600,'Eterna','Brand identity','eterna','Eterna brand board: logo, colour palette, logo colourways, star pattern and fonts'],
+ ['branding/eterna-1',1132,1600,'Eterna','Brand Identity','eterna','Eterna brand board: logo, colour palette, logo colourways, star pattern and fonts'],
+ ['branding/amafhh-1',614,455,'Amafhh Herbarium','Labels','amafhh','24K gold gel masque and skincare jars with Amafhh Herbarium labels'],
+ ['branding/amafhh-2',609,452,'Amafhh Herbarium','Labels','amafhh','Amafhh Herbarium body polish scrub jar'],
+ ['branding/amafhh-3',623,415,'Amafhh Herbarium','Labels','amafhh','Amafhh Herbarium exotic face wash bottles'],
+ ['branding/amafhh-4',615,456,'Amafhh Herbarium','Labels','amafhh','Amafhh Herbarium baby range: hair oil and creams'],
  ['branding/logo-1',1200,960,'Speed Cycles','Logo','logos','Speed Cycles logo on a card'],
  ['branding/logo-2',1200,1050,'Pristine Tourism LLC','Logo','logos','Pristine Tourism LLC logo on a card'],
  ['branding/logo-3',1200,749,'Radiant Dental Clinic','Logo','logos','Radiant Dental Clinic logo on a round sign'],
  ['branding/logo-4',1200,801,'Roohani Guidance','Logo','logos','Roohani Guidance logo on a round hanging sign'],
  ['branding/logo-5',1200,800,'Games Knight','Logo','logos','Games Knight logo, personalised games'],
  ['branding/logo-6',1200,800,'Sarrah','Logo','logos','Sarrah make-up and hair logo'],
- ['branding/logo-7',1200,849,'Flying Bird Furnishing','Logo','logos','Flying Bird Furnishing logo on a card'],
- ['branding/amafhh-1',614,455,'Amafhh Herbarium','Labels','amafhh','24K gold gel masque and skincare jars with Amafhh Herbarium labels'],
- ['branding/amafhh-2',609,452,'Amafhh Herbarium','Labels','amafhh','Amafhh Herbarium body polish scrub jar'],
- ['branding/amafhh-3',623,415,'Amafhh Herbarium','Labels','amafhh','Amafhh Herbarium exotic face wash bottles'],
- ['branding/amafhh-4',615,456,'Amafhh Herbarium','Labels','amafhh','Amafhh Herbarium baby range: hair oil and creams']];
-const bGroups={nuvia:['Nuvia Hospitalities','Logo and brand identity conceptualised for Nuvia Hospitalities: the logo family, colours, brand pattern and stationery.','https://www.behance.net/gallery/213892071/Nuvia-Hospitalities-Brand-Guidelines'],finesse:['Finesse Decor','Brand guidelines for a home décor brand: logo, colours, patterns, typography and stationery.',''],eterna:['Eterna','Brand identity for “Forever reimagined”: logo, colour palette, pattern and fonts.',''],logos:['Logo designs','Logos for brands across travel, healthcare, retail and wellness.','https://www.behance.net/gallery/154897687/Logo-Designs'],amafhh:['Amafhh Herbarium','Branding labels for a skincare and herbal products range.','https://www.behance.net/gallery/155666889/Branding-Labels-Amafhh-Herbarium']};
-/* folder 5, Print (files in img/print/). The first menus entry is the Gin Seekers polaroid. */
+ ['branding/logo-7',1200,849,'Flying Bird Furnishing','Logo','logos','Flying Bird Furnishing logo on a card']];
+const bBrands={
+ nuvia:['Nuvia Hospitalities','Brand Guidelines','Logo and brand identity conceptualised for Nuvia Hospitalities: the logo family, colours, brand pattern and stationery.','https://www.behance.net/gallery/213892071/Nuvia-Hospitalities-Brand-Guidelines'],
+ finesse:['Finesse Decor','Brand Guidelines','Brand guidelines for a bespoke furniture brand: logo, colours, patterns, typography and stationery.',''],
+ eterna:['Eterna','Brand Identity','Brand identity for “Forever reimagined”: logo, colour palette, pattern and fonts.',''],
+ amafhh:['Amafhh Herbarium','Labels','Branding labels for a skincare and herbal products range.','https://www.behance.net/gallery/155666889/Branding-Labels-Amafhh-Herbarium'],
+ logos:['Logo Designs','Seven Logos','Logos for brands across travel, healthcare, retail and wellness.','https://www.behance.net/gallery/154897687/Logo-Designs']};
+/* folder 4, Print (files in img/print/) */
 const print=[
- ['gin-menu',573,741,'Jamjar Diner · Gin Festival','Menu card','menus','Gin Seekers menu for Jamjar Diner’s Gin Festival'],
- ['print/jamjar-menu-1',986,1400,'Jamjar Diner','Menu cover','menus','Jamjar Diner menu cover with a round logo'],
- ['print/jamjar-menu-2',986,1400,'Jamjar Diner','Menu cover','menus','JJ’s Sandwich & Soda Club menu cover'],
- ['print/jamjar-menu-3',986,1400,'Jamjar Diner','Menu page','menus','Sandwiches menu page with prices'],
- ['print/jamjar-menu-4',986,1400,'Jamjar Diner','Menu page','menus','The Double Smash burger menu page in yellow and blue'],
- ['print/jamjar-menu-5',986,1400,'Jamjar Diner','Menu page','menus','Sodas menu page with a red soda'],
- ['print/jamjar-menu-6',986,1400,'Jamjar Diner','Menu page','menus','Snacks menu page with fried oyster mushrooms and calamari'],
- ['print/little-food-co-menu-1',987,1400,'Little Food Co.','Menu cover','menus','Breakfast with Little Food Co. menu cover in orange'],
- ['print/little-food-co-menu-2',987,1400,'Little Food Co.','Menu page','menus','Breakfast for Two menu page'],
- ['print/little-food-co-menu-3',987,1400,'Little Food Co.','Menu page','menus','Language of Love menu page'],
- ['print/shalimar-menu-1',987,1400,'The Shalimar Hotel','Menu card','menus','World Chocolate Week menu card for the Shalimar Hotel bakery'],
- ['print/shalimar-menu-2',987,1400,'The Shalimar Hotel','Menu card','menus','Second World Chocolate Week menu card with cakes and pastries'],
- ['print/invite-01',576,1024,'Wedding invitations','Invitation suite','invitations','Black and gold acrylic wedding invitation with a green envelope and wax seals'],
- ['print/invite-02',768,1024,'Wedding invitations','Invitation suite','invitations','Green envelopes with a gold monogram, wax seals and a sealing stamp'],
- ['print/invite-03',768,1024,'Wedding invitations','Invitation suite','invitations','Floral wedding invitation with a fan of coloured scalloped insert cards'],
- ['print/invite-04',768,1024,'Wedding invitations','Invitation suite','invitations','Gold acrylic invitation with a green envelope and gold wax seals'],
- ['print/invite-05',768,1024,'Wedding invitations','Invitation suite','invitations','White invitations with deep red floral corners, laid out in rows'],
- ['print/invite-06',768,1024,'Wedding invitations','Insert cards','invitations','Teal scalloped insert cards with gold lettering'],
- ['print/invite-07',768,1024,'Wedding invitations','Insert cards','invitations','Royal blue scalloped insert cards with gold lettering'],
- ['print/invite-08',768,1024,'Wedding invitations','Invitation suite','invitations','White floral invitation cards laid out in rows'],
- ['print/invite-09',768,1024,'Wedding invitations','Reception cards','invitations','Deep red scalloped reception cards with floral borders'],
- ['print/invite-10',576,1024,'Wedding invitations','Invitation suite','invitations','A hand holding a fan of coloured insert cards over a floral invitation'],
- ['print/invite-11',768,1024,'Wedding invitations','Insert cards','invitations','Olive green scalloped insert cards with floral detail'],
- ['print/invite-12',768,1024,'Wedding invitations','Invitation suite','invitations','Ivory invitations with a floral monogram, laid out in rows'],
- ['print/invite-13',768,1024,'Wedding invitations','Event cards','invitations','Arched event cards in ivory, burgundy, blue and olive'],
- ['print/wedding-1',1056,1056,'Wedding invitations','Invitation suite','invitations','White invitations with pink watercolour borders laid out diagonally'],
- ['print/wedding-2',1200,900,'Wedding invitations','Invitation suite','invitations','Deep green invitation with gold florals on a wooden table'],
- ['print/wedding-3',1200,805,'Wedding invitations','Event cards','invitations','Four pastel event cards for the mehendi, majlis and reception'],
- ['print/wedding-4',1056,1056,'Wedding invitations','Invitation suite','invitations','Green and gold monogram invitations laid in rows'],
- ['print/wedding-5',1200,1200,'Wedding invitations','Envelopes','invitations','Deep pink envelopes with gold foil names'],
- ['print/wedding-6',1200,800,'Wedding invitations','Invitation suite','invitations','White invitations with green leaf borders'],
- ['print/sandwich-soda-invite',1080,1350,'Jamjar Diner','Event invite','invitations','Sandwich & Soda Showdown invite for Jamjar Diner'],
- ['print/envelope-1',1087,1400,'Personalised envelopes','Envelopes','envelopes','Pink floral envelopes personalised with names'],
- ['print/envelope-2',1050,1400,'Personalised envelopes','Envelopes','envelopes','Pink floral envelopes fanned out on a fur rug'],
- ['print/envelope-3',1050,1400,'Personalised envelopes','Envelopes','envelopes','Navy envelopes with gold foil names and borders'],
- ['print/envelope-4',1050,1400,'Personalised envelopes','Envelopes','envelopes','Ivory envelopes with gold borders and script names'],
- ['print/envelope-5',1050,1400,'Personalised envelopes','Envelopes','envelopes','Lilac watercolour envelopes with purple roses'],
- ['print/envelope-6',1050,1400,'Personalised envelopes','Envelopes','envelopes','Lilac watercolour envelopes laid in a row'],
- ['print/diary-1',1056,1056,'Personalised diaries','Recipe diaries','stationery','A stack of personalised recipe diaries'],
- ['print/diary-2',1200,1200,'Personalised diaries','Planner','stationery','Floral 2022 planner with a deer illustration'],
- ['print/diary-3',1056,1056,'Personalised diaries','Diary','stationery','Personalised diary with a marble cover'],
- ['print/diary-4',1056,1056,'Personalised diaries','Planner page','stationery','Floral monthly planner page for March'],
- ['print/diary-5',1200,1200,'Personalised diaries','Recipe diary','stationery','Salads divider page in a recipe diary'],
- ['print/diary-6',1200,1200,'Personalised diaries','Recipe diary','stationery','Personalised favourite recipes diary cover'],
- ['print/visiting-card-1',1200,800,'Visiting cards','Visiting cards','stationery','Pastel marble visiting cards for Sarrah'],
- ['print/visiting-card-2',1200,800,'Visiting cards','Visiting card','stationery','Floral visiting card on a wooden board'],
- ['print/visiting-card-3',1200,800,'Visiting cards','Visiting cards','stationery','Black and white visiting cards for IM Associates'],
- ['print/visiting-card-4',1200,800,'Visiting cards','Visiting card','stationery','Blue and gold visiting card on a stone'],
- ['print/visiting-card-5',1200,781,'Visiting cards','Visiting card','stationery','Pristine Tourism LLC visiting card with ferns'],
- ['print/roohani-1',1200,801,'Roohani Guidance','Bottle label','packaging','Essential oil bottle with a Roohani Guidance label'],
- ['print/roohani-2',1200,801,'Roohani Guidance','Pouch labels','packaging','Bath salt pouches with fruit labels'],
- ['print/roohani-3',1200,801,'Roohani Guidance','Pouch labels','packaging','A row of Roohani Guidance bath salt pouches'],
- ['print/roohani-4',1200,801,'Roohani Guidance','Pouch labels','packaging','Bath salt pouches in blue and white tones'],
- ['print/roohani-5',1200,801,'Roohani Guidance','Bottle label','packaging','Essential oil bottle with a green label'],
- ['print/finesse-catalogue-1',768,1024,'Finesse Decor','Product catalogue','catalogues','Finesse Decor catalogue spread showing fabric collections'],
- ['print/finesse-catalogue-2',768,1024,'Finesse Decor','Product catalogue','catalogues','Cover of the Finesse Decor product catalogue'],
- ['print/travel-flyer-1',871,1232,'Global Voyages','Travel flyer','catalogues','Travel flyer for a Kuwait and Saudi package via Dubai'],
- ['print/travel-flyer-2',871,1232,'Global Voyages','Travel flyer','catalogues','Maldives package flyer'],
- ['print/travel-flyer-3',871,1232,'Global Voyages','Travel flyer','catalogues','Charter flight flyer for travel back to the UAE']];
-const pGroups={menus:['Menu cards','Jamjar Diner, Little Food Co. and The Shalimar Hotel.','https://www.behance.net/gallery/205163649/Jamjar-Diner-Menu-Design'],invitations:['Invitations','Wedding invitation suites, event cards and invites.','https://www.behance.net/gallery/156989079/Wedding-Invitations'],envelopes:['Personalised envelopes','Envelopes personalised with names, from soft florals to gold foil.','https://www.instagram.com/designedbymunira/'],stationery:['Planners, diaries & visiting cards','Personalised planners, recipe diaries and business cards.','https://www.behance.net/gallery/155995507/Personalised-Diaries'],packaging:['Packaging & labels','Product labels for Roohani Guidance.','https://www.behance.net/gallery/155677235/Packaging-Labels-Roohani-Guidance'],catalogues:['Catalogues & flyers','The Finesse Decor product catalogue and travel flyers for Global Voyages.','https://www.behance.net/gallery/163136689/Travel-Flyers']};
+ ['gin-menu',573,741,'Jamjar Diner','Gin Festival Menu','jamjar','Gin Seekers menu for Jamjar Diner’s Gin Festival'],
+ ['print/jamjar-menu-1',986,1400,'Jamjar Diner','Menu Cover','jamjar','Jamjar Diner menu cover with a round logo'],
+ ['print/jamjar-menu-2',986,1400,'Jamjar Diner','Menu Cover','jamjar','JJ’s Sandwich & Soda Club menu cover'],
+ ['print/jamjar-menu-3',986,1400,'Jamjar Diner','Menu Page','jamjar','Sandwiches menu page with prices'],
+ ['print/jamjar-menu-4',986,1400,'Jamjar Diner','Menu Page','jamjar','The Double Smash burger menu page in yellow and blue'],
+ ['print/jamjar-menu-5',986,1400,'Jamjar Diner','Menu Page','jamjar','Sodas menu page with a red soda'],
+ ['print/jamjar-menu-6',986,1400,'Jamjar Diner','Menu Page','jamjar','Snacks menu page with fried oyster mushrooms and calamari'],
+ ['print/sandwich-soda-invite',1080,1350,'Jamjar Diner','Event Invite','jamjar','Sandwich & Soda Showdown invite for Jamjar Diner'],
+ ['print/little-food-co-menu-1',987,1400,'Little Food Co.','Menu Cover','lfc','Breakfast with Little Food Co. menu cover in orange'],
+ ['print/little-food-co-menu-2',987,1400,'Little Food Co.','Menu Page','lfc','Breakfast for Two menu page'],
+ ['print/little-food-co-menu-3',987,1400,'Little Food Co.','Menu Page','lfc','Language of Love menu page'],
+ ['print/shalimar-menu-1',987,1400,'The Shalimar Hotel','Menu Card','shalimar','World Chocolate Week menu card for the Shalimar Hotel bakery'],
+ ['print/shalimar-menu-2',987,1400,'The Shalimar Hotel','Menu Card','shalimar','Second World Chocolate Week menu card with cakes and pastries'],
+ ['print/invite-01',576,1024,'Wedding Invitations','Invitation Suite','wedding','Black and gold acrylic wedding invitation with a green envelope and wax seals'],
+ ['print/invite-02',768,1024,'Wedding Invitations','Invitation Suite','wedding','Green envelopes with a gold monogram, wax seals and a sealing stamp'],
+ ['print/invite-03',768,1024,'Wedding Invitations','Invitation Suite','wedding','Floral wedding invitation with a fan of coloured scalloped insert cards'],
+ ['print/invite-04',768,1024,'Wedding Invitations','Invitation Suite','wedding','Gold acrylic invitation with a green envelope and gold wax seals'],
+ ['print/invite-05',768,1024,'Wedding Invitations','Invitation Suite','wedding','White invitations with deep red floral corners, laid out in rows'],
+ ['print/invite-06',768,1024,'Wedding Invitations','Insert Cards','wedding','Teal scalloped insert cards with gold lettering'],
+ ['print/invite-07',768,1024,'Wedding Invitations','Insert Cards','wedding','Royal blue scalloped insert cards with gold lettering'],
+ ['print/invite-08',768,1024,'Wedding Invitations','Invitation Suite','wedding','White floral invitation cards laid out in rows'],
+ ['print/invite-09',768,1024,'Wedding Invitations','Reception Cards','wedding','Deep red scalloped reception cards with floral borders'],
+ ['print/invite-10',576,1024,'Wedding Invitations','Invitation Suite','wedding','A hand holding a fan of coloured insert cards over a floral invitation'],
+ ['print/invite-11',768,1024,'Wedding Invitations','Insert Cards','wedding','Olive green scalloped insert cards with floral detail'],
+ ['print/invite-12',768,1024,'Wedding Invitations','Invitation Suite','wedding','Ivory invitations with a floral monogram, laid out in rows'],
+ ['print/invite-13',768,1024,'Wedding Invitations','Event Cards','wedding','Arched event cards in ivory, burgundy, blue and olive'],
+ ['print/wedding-1',1056,1056,'Wedding Invitations','Invitation Suite','wedding','White invitations with pink watercolour borders laid out diagonally'],
+ ['print/wedding-2',1200,900,'Wedding Invitations','Invitation Suite','wedding','Deep green invitation with gold florals on a wooden table'],
+ ['print/wedding-3',1200,805,'Wedding Invitations','Event Cards','wedding','Four pastel event cards for the mehendi, majlis and reception'],
+ ['print/wedding-4',1056,1056,'Wedding Invitations','Invitation Suite','wedding','Green and gold monogram invitations laid in rows'],
+ ['print/wedding-5',1200,1200,'Wedding Invitations','Envelopes','wedding','Deep pink envelopes with gold foil names'],
+ ['print/wedding-6',1200,800,'Wedding Invitations','Invitation Suite','wedding','White invitations with green leaf borders'],
+ ['print/envelope-1',1087,1400,'Personalised Envelopes','Envelopes','envelopes','Pink floral envelopes personalised with names'],
+ ['print/envelope-2',1050,1400,'Personalised Envelopes','Envelopes','envelopes','Pink floral envelopes fanned out on a fur rug'],
+ ['print/envelope-3',1050,1400,'Personalised Envelopes','Envelopes','envelopes','Navy envelopes with gold foil names and borders'],
+ ['print/envelope-4',1050,1400,'Personalised Envelopes','Envelopes','envelopes','Ivory envelopes with gold borders and script names'],
+ ['print/envelope-5',1050,1400,'Personalised Envelopes','Envelopes','envelopes','Lilac watercolour envelopes with purple roses'],
+ ['print/envelope-6',1050,1400,'Personalised Envelopes','Envelopes','envelopes','Lilac watercolour envelopes laid in a row'],
+ ['print/diary-1',1056,1056,'Personalised Diaries','Recipe Diaries','diaries','A stack of personalised recipe diaries'],
+ ['print/diary-2',1200,1200,'Personalised Diaries','Planner','diaries','Floral 2022 planner with a deer illustration'],
+ ['print/diary-3',1056,1056,'Personalised Diaries','Diary','diaries','Personalised diary with a marble cover'],
+ ['print/diary-4',1056,1056,'Personalised Diaries','Planner Page','diaries','Floral monthly planner page for March'],
+ ['print/diary-5',1200,1200,'Personalised Diaries','Recipe Diary','diaries','Salads divider page in a recipe diary'],
+ ['print/diary-6',1200,1200,'Personalised Diaries','Recipe Diary','diaries','Personalised favourite recipes diary cover'],
+ ['print/visiting-card-1',1200,800,'Sarrah','Visiting Cards','cards','Pastel marble visiting cards for Sarrah'],
+ ['print/visiting-card-2',1200,800,'Visiting Cards','Visiting Card','cards','Floral visiting card on a wooden board'],
+ ['print/visiting-card-3',1200,800,'IM Associates','Visiting Cards','cards','Black and white visiting cards for IM Associates'],
+ ['print/visiting-card-4',1200,800,'Visiting Cards','Visiting Card','cards','Blue and gold visiting card on a stone'],
+ ['print/visiting-card-5',1200,781,'Pristine Tourism LLC','Visiting Card','cards','Pristine Tourism LLC visiting card with ferns'],
+ ['print/roohani-1',1200,801,'Roohani Guidance','Bottle Label','roohani','Essential oil bottle with a Roohani Guidance label'],
+ ['print/roohani-2',1200,801,'Roohani Guidance','Pouch Labels','roohani','Bath salt pouches with fruit labels'],
+ ['print/roohani-3',1200,801,'Roohani Guidance','Pouch Labels','roohani','A row of Roohani Guidance bath salt pouches'],
+ ['print/roohani-4',1200,801,'Roohani Guidance','Pouch Labels','roohani','Bath salt pouches in blue and white tones'],
+ ['print/roohani-5',1200,801,'Roohani Guidance','Bottle Label','roohani','Essential oil bottle with a green label'],
+ ['print/finesse-catalogue-1',768,1024,'Finesse Decor','Product Catalogue','finesse','Finesse Decor catalogue spread showing fabric collections'],
+ ['print/finesse-catalogue-2',768,1024,'Finesse Decor','Product Catalogue','finesse','Cover of the Finesse Decor product catalogue']];
+const pBrands={
+ jamjar:['Jamjar Diner','Menus & Invites','Menus and invites for Jamjar Diner’s festivals, from the Gin Festival to the Sandwich & Soda Club.','https://www.behance.net/gallery/205163649/Jamjar-Diner-Menu-Design'],
+ lfc:['Little Food Co.','Menu Cards','A breakfast menu, from the cover to the pages.',''],
+ shalimar:['The Shalimar Hotel','Menu Cards','World Chocolate Week menu cards for the hotel’s bakery.',''],
+ wedding:['Wedding Invitations','Invitation Suites','Wedding invitation suites, insert cards and event cards.','https://www.behance.net/gallery/156989079/Wedding-Invitations'],
+ envelopes:['Personalised Envelopes','Envelopes','Envelopes personalised with names, from soft florals to gold foil.','https://www.instagram.com/designedbymunira/'],
+ diaries:['Personalised Diaries','Planners & Diaries','Personalised planners and recipe diaries.','https://www.behance.net/gallery/155995507/Personalised-Diaries'],
+ cards:['Visiting Cards','Business Cards','Visiting cards for small businesses.',''],
+ roohani:['Roohani Guidance','Packaging & Labels','Labels for essential oils and bath salt pouches.','https://www.behance.net/gallery/155677235/Packaging-Labels-Roohani-Guidance'],
+ finesse:['Finesse Decor','Catalogue','The Finesse Decor product catalogue.','']};
+/* folder 5, Previous Work: grids and stories made at Detales Brand Communications */
+const previous=[
+ ['parina-2',960,960,'Parina International','Grid Layout','parina','Parina International Instagram grid'],
+ ['parina-1',784,1000,'Parina International','Grid Layout','parina','Parina International Instagram grid'],
+ ['parina-3',750,1000,'Parina International','Grid Layout','parina','Parina International Instagram grid'],
+ ...[1,2,3,4,5].map(n=>['s-parina-'+n,540,960,'Parina International','Story','parina','Parina International Instagram story']),
+ ['seefah-1',610,780,'Seefah','Grid Layout','seefah','Seefah Instagram grid'],
+ ['seefah-2',623,773,'Seefah','Grid Layout','seefah','Seefah Instagram grid'],
+ ...[1,2,3,4,5].map(n=>['s-seefah-'+n,540,960,'Seefah','Story','seefah','Seefah Instagram story']),
+ ['dd-1',800,1000,'Double Dragon','Grid Layout','dd','Double Dragon Instagram grid'],
+ ['dd-3',800,1000,'Double Dragon','Grid Layout','dd','Double Dragon Instagram grid'],
+ ['dd-2',800,1000,'Double Dragon','Grid Layout','dd','Double Dragon Instagram grid'],
+ ['s-dd-1',540,960,'Double Dragon','Story','dd','Double Dragon Instagram story'],
+ ['s-dd-2',406,720,'Double Dragon','Story','dd','Double Dragon Instagram story'],
+ ['s-dd-3',540,960,'Double Dragon','Story','dd','Double Dragon Instagram story'],
+ ['mariyam-1',588,772,'Mariyam Tandiwala','Grid Layout','mariyam','Mariyam Tandiwala Instagram grid'],
+ ['mariyam-2',638,775,'Mariyam Tandiwala','Grid Layout','mariyam','Mariyam Tandiwala Instagram grid'],
+ ['s-mariyam-1',540,960,'Mariyam Tandiwala','Story','mariyam','Mariyam Tandiwala Instagram story'],
+ ['s-mariyam-2',406,720,'Mariyam Tandiwala','Story','mariyam','Mariyam Tandiwala Instagram story'],
+ ['jamjar-1',695,903,'Jamjar Diner','Grid Layout','jamjar','Jamjar Diner Instagram grid'],
+ ['jamjar-2',693,898,'Jamjar Diner','Grid Layout','jamjar','Jamjar Diner Instagram grid']];
+const wBrands={
+ parina:['Parina International','Jewellery','Instagram grids and stories.','https://www.instagram.com/parinainternational/'],
+ seefah:['Seefah','Restaurant','Instagram grids and stories.','https://www.instagram.com/seefah_hillroad/'],
+ dd:['Double Dragon','Restaurant','Instagram grids and stories.','https://www.instagram.com/doubledragon_mumbai/'],
+ mariyam:['Mariyam Tandiwala','Jewellery','Instagram grids and stories.','https://www.instagram.com/mariyamtandiwalajewellery/'],
+ jamjar:['Jamjar Diner','Bar & Diner','Instagram grids.','https://www.instagram.com/jamjardiner/']};
 
-/* the five folders: [id,'Label','#body','#text','description',bullets,preview] */
-const CR='#F1EEE6',INK='#2a2914',heads=G=>Object.values(G).map(g=>g[0]);
+/* the five folders, in page order: [id,'Label','#body','#text','description',['mini folder colour/its text', ...]] */
+const CR='#F1EEE6',INK='#2a2914';
 const folders=[
- ['social','Social media','#4C0000',CR,'Accounts I manage',['Social media management','Content curation','Photoshoots & videoshoots'],{f:'finesse-1',op:'50% 0%',cap:'finesse decor',alt:'Finesse Decor Instagram profile'}],
- ['previous','Previous work','#6F6C43',CR,'Grids and creatives made with my previous agency, Detales Brand Communications.',['Grid layouts','Creatives'],{f:'parina-2',cap:'parina',alt:'Parina International Instagram grid'}],
- ['design','Design','#ACB090',INK,'Posters, campaigns and presentation design.',heads(dGroups),{f:'design/novotel-5',op:'50% 40%',cap:'novotel',alt:'Under the Mango Tree poster for Novotel'}],
- ['branding','Branding','#F1EEE6',INK,'Logos, identities and brand guidelines.',heads(bGroups),{f:'branding/eterna-1',op:'50% 6%',cap:'eterna',alt:'The Eterna logo and colour palette'}],
- ['print','Print','#E8E0CA',INK,'Menus, invitations, stationery, packaging and catalogues, designed for print.',heads(pGroups),{f:'print/invite-02',cap:'invitations',alt:'Green wedding envelopes with wax seals'}]];
+ ['social','Social Media','#4C0000',CR,'Accounts I manage',[]],
+ ['design','Design','#ACB090',INK,'Posters, campaigns and presentation design.',['#6F6C43/'+CR,'#4C0000/'+CR]],
+ ['branding','Branding','#F1EEE6',INK,'Logos, identities and brand guidelines.',['#ACB090/'+INK,'#6F6C43/'+CR]],
+ ['print','Print','#E8E0CA',INK,'Menus, invitations, stationery, packaging and catalogues, designed for print.',['#6F6C43/'+CR,'#ACB090/'+INK]],
+ ['previous','Previous Work','#6F6C43',CR,'Grids and creatives made with my previous agency, Detales Brand Communications.',['#ACB090/'+INK,'#F0EAD8/'+INK]]];
+const work={design:[design,dBrands],branding:[branding,bBrands],print:[print,pBrands],previous:[previous,wBrands]};
+/* line icons for the folder heads and tabs (24px grid, drawn with currentColor) */
+const ICON={
+ social:'<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 5.5h3"/><path d="M12 16.4l-2.4-2.3a1.6 1.6 0 0 1 2.4-2 1.6 1.6 0 0 1 2.4 2z"/>',
+ design:'<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2.1-.5-1.3.3-2.4 1.7-2.4H18a3 3 0 0 0 3-3C21 8 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>',
+ branding:'<path d="M6 3.5h12l3.5 5.5L12 20.5 2.5 9z"/><path d="M2.5 9h19M9 3.5l3 17 3-17"/>',
+ print:'<path d="M7 8V3.5h10V8"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 13.5h10V21H7z"/><path d="M17.5 11h.01"/>',
+ previous:'<rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/>'};
+const ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
 
 /* ================= render ================= */
 const fvars=(f,k)=>`--k:${k};--fc:${f[2]};--ft:${f[3]}`;
-const lbl=t=>`<span class="lbl">${esc(t)}</span>`;
-$('#hPile').innerHTML=folders.map((f,k)=>`<a class="pf" href="#f-${f[0]}" data-go style="${fvars(f,k)}"><span class="pt">${lbl(f[1])}</span></a>`).join('');
-$('#rail').innerHTML=folders.map((f,k)=>`<a class="rt" href="#f-${f[0]}" data-go style="${fvars(f,k)}">${lbl(f[1])}</a>`).join('');
-const arrow=`<svg class="f-arrow draw" viewBox="0 0 110 56" aria-hidden="true"><path pathLength="1" d="M4 44C26 14 62 6 100 22"/><path pathLength="1" d="M86 10L101 23L84 32"/></svg>`;
-const clipSvg=`<svg class="clip" aria-hidden="true"><use href="#clipS"/></svg>`;
+const lbl=f=>`<span class="lbl">${ico(f[0])}${esc(f[1])}</span>`;
+$('#hPile').innerHTML=folders.map((f,k)=>`<a class="pf" href="#f-${f[0]}" data-go style="${fvars(f,k)}"><span class="pt">${lbl(f)}</span></a>`).join('');
+$('#rail').innerHTML=folders.map((f,k)=>`<a class="rt" href="#f-${f[0]}" data-go style="${fvars(f,k)}">${lbl(f)}</a>`).join('');
 folders.forEach((f,k)=>{
   const sec=$('#f-'+f[0]);sec.setAttribute('style',fvars(f,k));sec.dataset.k=k;
-  sec.insertAdjacentHTML('afterbegin',`<div class="f-tab" aria-hidden="true">${lbl(f[1])}</div>`);
-  const p=f[6];
-  const right=p?`${arrow}<figure class="cpol" data-tilt style="--r:${k%2?-4:4}deg;--op:${p.op||'50% 50%'}">${clipSvg}<div class="pi"><img src="img/${p.f}.jpg" alt="${esc(p.alt)}" loading="lazy"></div><figcaption class="script">${esc(p.cap)}</figcaption></figure>`:'';
-  $('.f-head',sec).innerHTML=`<div class="f-intro"><h2 class="f-name script" id="h-${f[0]}">${esc(f[1])}</h2><p class="f-desc">${esc(f[4])}</p>${f[5].length?`<ul class="f-list">${f[5].map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`:''}</div><div class="f-prev">${right}</div>`;
+  sec.insertAdjacentHTML('afterbegin',`<div class="f-tab" aria-hidden="true">${lbl(f)}</div>`);
+  $('.f-head',sec).innerHTML=`<div class="f-intro"><span class="f-ic" aria-hidden="true">${ico(f[0])}</span><div><h2 class="f-name script" id="h-${f[0]}">${esc(f[1])}</h2><p class="f-desc">${esc(f[4])}</p></div></div>`;
 });
 
-/* marquee */
-const mqHTML=l=>l.map(([n,h])=>h?`<a href="${IG(h)}" target="_blank" rel="noopener">${esc(n)}</a>`:`<a href="#work" data-go>${esc(n)}</a>`).join('');
-$('#mq1').innerHTML=mqHTML(accounts).repeat(3);$('#mq2').innerHTML=mqHTML(agency).repeat(3);
-/* only the first copy of each marquee row is reachable by keyboard and screen readers */
-[['#mq1',accounts],['#mq2',agency]].forEach(([s,l])=>$$(s+' a').forEach((a,i)=>{if(i>=l.length){a.tabIndex=-1;a.setAttribute('aria-hidden','true')}}));
+/* lightbox sets: one per Instagram page and one per brand folder */
+const sets={};
+brands.forEach((b,i)=>{sets['feed:'+i]=b[3].map((s,j)=>({f:s,t:b[0],s:b[1]+(b[3].length>1?' · Screen '+(j+1):''),alt:b[0]+' Instagram profile'}))});
+Object.entries(work).forEach(([f,[arr,G]])=>Object.keys(G).forEach(key=>{sets[f+':'+key]=arr.filter(p=>p[5]===key).map(p=>({f:p[0],w:p[1],h:p[2],t:p[3],s:p[4],alt:p[6]}))}));
 
-/* lightbox sets */
-const sets={
-  grids:grids.map(g=>({f:g[0],w:g[1],h:g[2],t:g[3],s:'Grid layout',alt:g[3]+' Instagram grid'})),
-  creatives:stories.map(s=>({f:s[0],t:s[1],s:'Creative',alt:s[1]+' Instagram story'})),
-  feeds:brands.flatMap(b=>b[3].map((s,j)=>({f:s,t:b[0],s:b[1]+(b[3].length>1?' · screen '+(j+1):''),alt:b[0]+' Instagram profile'}))),
-  design:design.map(d=>({f:d[0],w:d[1],h:d[2],t:d[3],s:d[4],alt:d[6]})),
-  branding:branding.map(d=>({f:d[0],w:d[1],h:d[2],t:d[3],s:d[4],alt:d[6]})),
-  print:print.map(d=>({f:d[0],w:d[1],h:d[2],t:d[3],s:d[4],alt:d[6]}))};
-const strips=()=>'<span class="strips" aria-hidden="true">'+Array.from({length:8},(_,o)=>`<i style="--k:${o/7}"></i>`).join('')+'</span>';
-const card=(set,i,label)=>{const d=sets[set][i];return `<figure class="card" data-io data-k="${i}" data-view><button class="vw" type="button" data-set="${set}" data-i="${i}" aria-label="${esc(label)}"><span class="im"><img src="img/${d.f}.jpg" width="${d.w}" height="${d.h}" alt="${esc(d.alt)}" loading="lazy">${strips()}</span></button><figcaption><b style="font-weight:400">${esc(d.t)}</b><span>${esc(d.s)}</span></figcaption></figure>`};
-$('#c1').innerHTML=grids.map((g,i)=>i%2?'':card('grids',i,`View ${g[3]} grid`)).join('');
-$('#c2').innerHTML=grids.map((g,i)=>i%2?card('grids',i,`View ${g[3]} grid`):'').join('');
-$('#glT').textContent=pad(grids.length);
-{const order=[...new Set(stories.map(s=>s[1]))];
- $('#cre').innerHTML=order.map(b=>{const items=stories.map((s,i)=>[s,i]).filter(([s])=>s[1]===b);return `<div><h3>${esc(b)}</h3><div class="reel">${items.map(([s,i],j)=>`<button class="vw cr" type="button" data-view data-set="creatives" data-i="${i}" aria-label="View ${esc(b)} creative ${j+1} of ${items.length}"><img src="img/${s[0]}.jpg" alt="${esc(b)} Instagram story" loading="lazy"></button>`).join('')}</div></div>`}).join('')}
-/* grouped projects: first 6 of each group show, the rest wait behind "Show all" */
-const groupsHTML=(set,arr,G,skip=-1)=>Object.keys(G).map(key=>{const items=arr.map((p,i)=>[p,i]).filter(([p,i])=>p[5]===key&&i!==skip);if(!items.length)return '';
-  const [hd,desc,link]=G[key],more=items.length>6;
-  return `<div class="pgroup${more?'':' open'}"><div class="pg-head"><h3>${esc(hd)}</h3>${desc?`<p>${esc(desc)}</p>`:''}${link?`<a href="${link}" target="_blank" rel="noopener">${link.includes('instagram')?'More on Instagram':'See the project on Behance'} ↗</a>`:''}</div><div class="pgrid">${items.map(([p,i],j)=>`<figure class="pc${j>=6?' more':''}" data-view><button class="vw" type="button" data-set="${set}" data-i="${i}" aria-label="View ${esc(hd)}, image ${j+1} of ${items.length}"><span class="im"><img src="img/${p[0]}.jpg" width="${p[1]}" height="${p[2]}" alt="${esc(p[6])}" loading="lazy"></span></button></figure>`).join('')}</div>${more?`<button class="pg-more" type="button" aria-expanded="false" data-n="${items.length}">Show all ${items.length}</button>`:''}</div>`}).join('');
-$('#dgroups').innerHTML=groupsHTML('design',design,dGroups);
-$('#bgroups').innerHTML=groupsHTML('branding',branding,bGroups);
-{const gi=print.findIndex(p=>p[5]==='menus');const g=print[gi];
- $('#menuPol').innerHTML=`<figure class="cpol menu-pol" data-tilt data-view style="--r:3deg">${clipSvg}<button class="vw" type="button" data-set="print" data-i="${gi}" aria-label="View Gin Seekers menu for Jamjar Diner"><span class="pi" style="display:block"><img src="img/${g[0]}.jpg" width="${g[1]}" height="${g[2]}" alt="${esc(g[6])}" loading="lazy"></span></button><figcaption class="script">gin seekers</figcaption></figure>`;
- $('#pgroups').innerHTML=groupsHTML('print',print,pGroups,gi)}
+/* folders 2 to 5: the little brand folders; the open one's work shows in .bp below them */
+folders.forEach(f=>{const W=work[f[0]];if(!W)return;const G=W[1],cols=f[5];
+  $(`[data-bf="${f[0]}"]`).insertAdjacentHTML('beforeend',`<ul class="bfs">${Object.keys(G).map((key,j)=>{const it=sets[f[0]+':'+key];if(!it.length)return '';const [mf,mt]=cols[j%cols.length].split('/');
+    return `<li><button class="bf" type="button" aria-expanded="false" aria-controls="bp-${f[0]}" data-f="${f[0]}" data-g="${key}" style="--mf:${mf};--mt:${mt}"><span class="bf-back"></span><span class="bf-peek" aria-hidden="true">${it.slice(0,2).map(d=>`<img src="img/${d.f}.jpg" alt="" loading="lazy">`).join('')}</span><span class="bf-front"><span class="bf-n">${esc(G[key][0])}</span><span class="bf-c">${esc(G[key][1])} · ${it.length}</span></span></button></li>`}).join('')}</ul><div class="bp" id="bp-${f[0]}" role="region" aria-label="${esc(f[1])}: open folder" hidden></div>`)});
+const bpToggle=btn=>{const f=btn.dataset.f,key=btn.dataset.g,[hd,kind,desc,link]=work[f][1][key],p=$('#bp-'+f),set=f+':'+key,it=sets[set];
+  const was=btn.getAttribute('aria-expanded')==='true';
+  $$(`.bf[data-f="${f}"]`).forEach(b=>b.setAttribute('aria-expanded','false'));
+  if(was){p.hidden=true;p.innerHTML='';if(lenis)lenis.resize();return false}
+  btn.setAttribute('aria-expanded','true');
+  p.innerHTML=`<div class="bp-head"><div><p class="lab">${esc(kind)}</p><h3>${esc(hd)}</h3>${desc?`<p>${esc(desc)}</p>`:''}${link?`<a href="${link}" target="_blank" rel="noopener">${link.includes('instagram')?'More on Instagram':'See the Project on Behance'} ↗</a>`:''}</div><button class="bp-x" type="button" data-close="${f}" aria-label="Close the ${esc(hd)} folder">✕</button></div><div class="pgrid">${it.map((d,j)=>`<figure class="pc" data-view><button class="vw" type="button" data-set="${set}" data-i="${j}" aria-label="View ${esc(hd)}: ${esc(d.s)}, ${j+1} of ${it.length}"><span class="im"><img src="img/${d.f}.jpg" width="${d.w}" height="${d.h}" alt="${esc(d.alt)}" loading="lazy"></span></button><figcaption>${d.t!==hd?`<b>${esc(d.t)}</b>`:''}<span>${esc(d.s)}</span></figcaption></figure>`).join('')}</div>`;
+  p.setAttribute('aria-label',`${hd}, ${it.length} pieces`);
+  p.hidden=false;if(lenis)lenis.resize();return true};
 
-/* folder 1: one phone per Instagram page; a click opens that page's screens in the lightbox */
-{let start=0;const ini=n=>n.replace(/[^A-Za-z ]/g,'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('');
- $('#feeds').innerHTML=brands.map(b=>{const i=start;start+=b[3].length;
-  const logo=b[4]?`<img class="fd-logo" src="img/logos/${b[4]}.jpg" alt="" width="50" height="50" loading="lazy" style="background:${logoBg[b[4]]||'#fff'}">`:`<span class="fd-logo fd-ini" aria-hidden="true">${esc(ini(b[0]))}</span>`;
-  return `<li class="fd"><div class="fd-top">${logo}<div><h3 class="serif">${esc(b[0])}</h3><p>${esc(b[1])}</p></div></div><button class="vw fd-ph" type="button" data-view data-set="feeds" data-i="${i}" aria-label="View the ${esc(b[0])} Instagram page"><span class="fd-scr"><img src="img/${b[3][0]}.jpg" alt="${esc(b[0])} Instagram profile" loading="lazy"></span></button><a href="${IG(b[2])}" target="_blank" rel="noopener">@${esc(b[2])} ↗</a></li>`}).join('')}
-{const fd=$('#feeds'),by=d=>{const c=fd.querySelector('.fd');fd.scrollBy({left:d*((c?c.offsetWidth:220)+20)*2,behavior:RM?'auto':'smooth'})};$('#fdP').addEventListener('click',()=>by(-1));$('#fdN').addEventListener('click',()=>by(1))}
+/* folder 1: one phone; the brand in the list nearest the phone's middle is the one it shows */
+const ini=n=>n.replace(/[^A-Za-z ]/g,'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('');
+$('#sl').innerHTML=brands.map((b,i)=>`<li class="sr${i?'':' on'}"><button class="sr-b" type="button" aria-pressed="${!i}"><span class="sr-lg${b[4]?'':' ini'}" aria-hidden="true">${b[4]?`<img src="img/logos/cut/${b[4]}.webp" alt="">`:esc(ini(b[0]))}</span><span class="sr-t"><b>${esc(b[0])}</b><span>${esc(b[1])}</span></span></button><a class="sr-ig" href="${IG(b[2])}" target="_blank" rel="noopener"><span class="sr-h">@${esc(b[2])}</span><span class="sr-m">Instagram</span> ↗</a></li>`).join('');
+$('#spScr').innerHTML=brands.map((b,i)=>`<img src="img/${b[3][0]}.jpg" alt=""${i?'':' class="on"'} width="640" height="1387" loading="lazy">`).join('');
+const sp=$('#sp'),spImgs=$$('#spScr img'),srs=$$('.sr'),socEl=$('.soc');let socI=0,socY=-1;
+const setBrand=i=>{socI=i;spImgs.forEach((m,k)=>m.classList.toggle('on',k===i));srs.forEach((r,k)=>{r.classList.toggle('on',k===i);$('.sr-b',r).setAttribute('aria-pressed',k===i)});sp.dataset.set='feed:'+i;sp.setAttribute('aria-label',`View the ${brands[i][0]} Instagram page`)};
+setBrand(0);
+/* a click brings that brand to the phone's middle, so scrolling and clicking agree */
+srs.forEach((r,i)=>$('.sr-b',r).addEventListener('click',()=>{setBrand(i);const q=r.getBoundingClientRect(),pr=sp.getBoundingClientRect(),d=(q.top+q.height/2)-(pr.top+pr.height/2);if(Math.abs(d)<4)return;if(lenis)lenis.scrollTo(scrollY+d,{duration:.9});else scrollBy({top:d,behavior:RM?'auto':'smooth'})}));
+const socUpdate=y=>{if(y===socY)return;socY=y;const r=socEl.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  const pr=sp.getBoundingClientRect(),mid=pr.top+pr.height/2;let best=0,bd=1e9;
+  srs.forEach((s,k)=>{const q=s.getBoundingClientRect(),d=Math.abs(q.top+q.height/2-mid);if(d<bd){bd=d;best=k}});if(best!==socI)setBrand(best)};
+
 /* logo wall */
-$('#logoWall').innerHTML=logos.map(([f,n,hd,bg])=>`<li><a href="${IG(hd)}" target="_blank" rel="noopener"><span class="lt" style="background:${bg}"><img src="img/logos/${f}.jpg" alt="${esc(n)} logo" loading="lazy"></span><span class="ln">${esc(n)}</span></a></li>`).join('');
+$('#logoWall').innerHTML=logos.map(([f,n,cat,d,hd])=>`<li><a href="${IG(hd)}" target="_blank" rel="noopener"><span class="lt"><img src="img/logos/cut/${f}.webp" alt="${esc(n)} logo" loading="lazy"></span><span class="ln">${esc(n)}</span><span class="lcat">${esc(cat)}</span><span class="ld">${esc(d)}</span></a></li>`).join('');
 
 /* the photo of Munira: show a marked empty frame until img/munira.jpg is added */
 {const im=$('#mePol img'),miss=()=>$('#mePol').classList.add('missing');im.addEventListener('error',miss);if(im.complete&&!im.naturalWidth)miss()}
@@ -775,12 +780,13 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-set]');if(b)lbOpen(b.dataset.set,+b.dataset.i,b);
 });
 
-/* "Show all" in grouped folders */
-document.addEventListener('click',e=>{const b=e.target.closest('.pg-more');if(!b)return;const g=b.closest('.pgroup'),open=g.classList.toggle('open');b.setAttribute('aria-expanded',open);b.textContent=open?'Show fewer':'Show all '+b.dataset.n;if(!open)g.scrollIntoView({block:'start'});if(lenis)lenis.resize()});
-
-/* previous-work sub tabs */
-{const tabs=$$('.subtabs [role=tab]');const sel=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$('#'+x.getAttribute('aria-controls')).hidden=!on});if(lenis)lenis.resize()};
- tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];sel(n);n.focus()}})})}
+/* brand folders: open one (its work shows below the folders), click again or ✕ to close */
+document.addEventListener('click',e=>{
+  const x=e.target.closest('.bp-x');
+  if(x){const b=$(`.bf[data-f="${x.dataset.close}"][aria-expanded="true"]`);if(b){bpToggle(b);b.focus({preventScroll:true});const r=b.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight){if(lenis)lenis.scrollTo(b,{offset:-innerHeight/3,duration:1.2});else b.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})}}return}
+  const b=e.target.closest('.bf');if(!b)return;
+  if(bpToggle(b)){const p=$('#bp-'+b.dataset.f);requestAnimationFrame(()=>go(p))}
+});
 
 /* ---------- cursor ---------- */
 const cur=$('.cur');let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my,fc=0;
@@ -788,9 +794,7 @@ addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;cur.style.opacity=1
 document.addEventListener('pointerover',e=>{cur.classList.toggle('big',!!e.target.closest('[data-view]'))});
 
 /* ---------- scroll engine ---------- */
-const hIn=$('#hIn'),curves=$$('[data-curve]'),pols=$$('[data-pol]'),tilts=$$('[data-tilt]');
-const c2=$('#c2'),gl=$('#gl'),glNow=$('#glNow'),glN=$('#glN'),cards=$$('#gl .card');
-const mq=[$('#mq1'),$('#mq2')],mqX=[0,0];
+const hIn=$('#hIn'),curves=$$('[data-curve]'),pols=$$('[data-pol]');
 const folEls=$$('.folder'),rail=$('#rail'),rts=$$('.rt');let curF=-2;
 let vh=innerHeight,vw=innerWidth,lastY=scrollY,vel=0;
 const navH=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navh'))||64;
@@ -800,14 +804,14 @@ addEventListener('resize',sizeUp);addEventListener('load',sizeUp);sizeUp();
 const railUpdate=()=>{const m=vw<=760,nh=navH(),step=10;let c=-1;
   folEls.forEach((f,k)=>{const top=f.getBoundingClientRect().top;if(top<=(m?nh+60:nh+k*step+2))c=k;if(!m)rts[k].classList.toggle('on',top<=nh+k*step+2)});
   const last=folEls[folEls.length-1].getBoundingClientRect();if(last.bottom<nh+60)c=-1;
-  if(c!==curF){curF=c;rts.forEach((t,k)=>{t.classList.toggle('cur',k===c);if(k===c)t.setAttribute('aria-current','location');else t.removeAttribute('aria-current')});
+  if(c!==curF){curF=c;rts.forEach((t,k)=>{t.classList.toggle('is-cur',k===c);if(k===c)t.setAttribute('aria-current','location');else t.removeAttribute('aria-current')});
     if(m&&c>=0){const t=rts[c];rail.scrollTo({left:t.offsetLeft-rail.clientWidth/2+t.offsetWidth/2,behavior:RM?'auto':'smooth'})}}};
 
 function frame(t){
   if(lenis)lenis.raf(t);
   const y=scrollY;vel+=((y-lastY)-vel)*.15;lastY=y;
   cx+=(mx-cx)*.2;cy+=(my-cy)*.2;if(++fc%10===0&&Math.abs(vel)>.5){const el=document.elementFromPoint(mx,my);cur.classList.toggle('big',!!(el&&el.closest('[data-view]')))}cur.style.transform=`translate(${cx}px,${cy}px)`;
-  railUpdate();
+  railUpdate();socUpdate(y);
   if(!RM){
     /* hero */
     if(y<vh*1.3){const h=cl(y/vh);hIn.style.transform=`translateY(${h*24}vh) scale(${1-h*.1})`;hIn.style.opacity=1-h*.8}
@@ -815,12 +819,6 @@ function frame(t){
     curves.forEach(s=>{const r=s.getBoundingClientRect();if(r.top>vh||r.bottom<0)return;const e=cl(1-r.top/vh);s.style.setProperty('--cry',((1-e)*Math.min(vw*.16,190)).toFixed(1)+'px')});
     /* about polaroid tumbles in */
     pols.forEach(p=>{const r=p.getBoundingClientRect();if(r.top>vh*1.4||r.bottom<-200)return;const s=+p.dataset.pol;const e=ease(cl((vh-r.top)/(vh*.85)));p.style.transform=`translate(${(1-e)*s*14}vw,${(1-e)*40}vh) rotate(${s*(4+(1-e)*28)}deg)`});
-    /* folder polaroids and notes tilt a little with scroll */
-    tilts.forEach(p=>{const r=p.getBoundingClientRect();if(r.top>vh||r.bottom<0)return;const d=(r.top+r.height/2-vh/2)/vh;p.style.transform=`rotate(${(d*6).toFixed(2)}deg)`;const c=p.querySelector('.clip');if(c)c.style.transform=`rotate(${(-d*10).toFixed(2)}deg)`});
-    /* grid parallax + counter */
-    {const r=gl.getBoundingClientRect();if(r.height&&r.top<vh&&r.bottom>0){const p=cl((vh-r.top)/(r.height+vh));if(vw>520)c2.style.transform=`translateY(${(.5-p)*vh*.35}px)`;let best=0,bd=1e9;cards.forEach(c=>{const cr=c.getBoundingClientRect(),d=Math.abs(cr.top+cr.height/2-vh/2);if(d<bd){bd=d;best=+c.dataset.k}});const g=grids[best];if(glNow.textContent!==g[3])glNow.textContent=g[3];glN.textContent=pad(best+1)}}
-    /* marquee */
-    const sp=1+Math.min(Math.abs(vel)*.12,14);mq.forEach((m,i)=>{const w=m.scrollWidth/3;mqX[i]-=(i?-1:1)*sp*.6;if(mqX[i]<-w)mqX[i]+=w;if(mqX[i]>0)mqX[i]-=w;m.style.transform=`translateX(${mqX[i]}px)`});
   }
   requestAnimationFrame(frame);
 }

@@ -1,6 +1,6 @@
 # The Social Edit by Munira — portfolio site
 
-Portfolio for Munira Sampalwala, a graphic designer and social media manager. Brand name: **The Social Edit by Munira**, tagline "Your story, our edit." One long scrolling page. Her work is kept like paper file folders on a graph-paper desk: a pile of folder tabs in the hero, then five folders that slide up over each other as you scroll. The pile appears only in the hero (Munira found a second pile at the start of the work repetitive).
+Portfolio for Munira Sampalwala, a graphic designer and social media manager. Brand name: **The Social Edit by Munira**, tagline "Your story, our edit." One scrolling page, kept short on purpose (about 9,800 px at 1440 wide). Her work is kept like paper file folders on a graph-paper desk: a pile of folder tabs in the hero, then five folders that slide up over each other as you scroll. Inside each work folder, every brand has its own little paper folder; opening one shows all of that brand's work. The pile appears only in the hero (Munira found a second pile at the start of the work repetitive).
 
 ## Links
 
@@ -19,15 +19,15 @@ Keep it static unless asked otherwise. If you split files, use `css/site.css` an
 
 ## Fonts
 
-Only the fonts from her PDF portfolio, self-hosted from `fonts/` as WOFF2 (licensed files supplied by the client; never swap in free look-alikes or download them from font sites):
+Only the fonts Munira chose, self-hosted from `fonts/` as WOFF2 (licensed files supplied by the client; never swap in free look-alikes or download them from font sites):
 
 | Role | Family | Files | Fallback stack |
 | --- | --- | --- | --- |
 | Display: headings, folder titles, brand names, big numbers | Perandory | `Perandory-Regular.woff2` | Didot, "Bodoni 72", Georgia, serif |
 | Body, labels, nav, captions, buttons | Century Gothic (`CenturyGothicWeb` in CSS) | `CenturyGothic.woff2`, `CenturyGothic-Italic.woff2`, `CenturyGothic-Bold.woff2` | "Century Gothic", "Questrial", "Avenir Next", system-ui, sans-serif |
-| Script accents: "Beautiful", open folder names, polaroid captions, "my creative journey" | Amoresa | `Amoresa.woff2` | "Snell Roundhand", cursive |
+| Script accents: "Beautiful", folder names, the polaroid caption, "My Creative Journey", "Aesthetic Feed Flow" | Aston Script (Munira asked for it in place of Amoresa, on every screen size) | `AstonScript.woff2` (also picked up from an installed copy via `local()`) | "Snell Roundhand", cursive |
 
-Headings (`h1`–`h3`) are uppercase Perandory with 0.01em letter spacing and line-height around 1.05. Script text inside a heading resets to `text-transform: none`. The CSS variables are `--f-display`, `--f-body` and `--f-script`.
+Copy uses Title Case for names, headings, labels and categories ("Social Media", "Ethnic Women’s Wear"); descriptions stay in sentence case. Headings (`h1`–`h3`) are uppercase Perandory with 0.01em letter spacing and line-height around 1.05. Script text inside a heading resets to `text-transform: none`. The CSS variables are `--f-display`, `--f-body` and `--f-script`.
 
 ## Design tokens
 
@@ -35,9 +35,9 @@ Colours come from Munira's palette card (Mahogany Jam, Almond Cream, Coconut Mil
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--olive` | `#6F6C43` Olive Grove | About and marquee backgrounds, Previous work folder, headings on light paper |
+| `--olive` | `#6F6C43` Olive Grove | About background, Previous Work folder, icons and headings on light paper |
 | `--mahogany` | `#4C0000` Mahogany Jam | Social media folder, contact section |
-| `--meadow` | `#ACB090` Meadow Mist | Design folder, marquee dots |
+| `--meadow` | `#ACB090` Meadow Mist | Design folder, icon circles |
 | `--cream` | `#F0EAD8` Almond Cream | Page background (with the graph-paper grid), script accents on dark colours |
 | `--milk` / `--paper` | `#F1EEE6` Coconut Milk | Text on olive and mahogany, cards, polaroids, tab labels; Branding folder |
 | `--ink` | `#2a2914` | Body text |
@@ -48,25 +48,20 @@ Graph paper: olive lines at 6% opacity on 24px squares (`.paper` and `body`). Th
 
 ## Page structure (top to bottom)
 
-1. `#top`: hero. Graph paper, the olive logo (`img/logo-olive.png`, recoloured to Olive Grove) with its wipe-in reveal, "Your story, our edit." on one line (`white-space: nowrap`, sized to fit 360px), a hand-drawn arrow that draws itself with the note "open a folder", and the five folder tabs (`#hPile`) peeking up from the bottom. No photos.
-2. `#about`: olive section with a curved top (`[data-curve]`, `--cry` set from scroll). One polaroid of `img/munira.jpg`, tumbling in with scroll, captioned "from pencils to pixels", and the faint coffee ring.
-3. `#services`: "What I bring to the table", four numbered services (Social media; Content & creative direction; Branding & identity; Graphic design & print), each with a one-line list of what's included and a link to its folder. Hover is text only.
-4. `#process`: "The making of a good edit", four paper index cards (conversation, brainstorm, creation, final edit).
-5. `#brands`: "Brands I've collaborated with", the logo wall from the `logos` array, each tile linking to the brand's Instagram.
-6. `.mq`: two marquee rows of account names that speed up with scroll velocity. Only the first copy of each row is focusable.
-7. `#work`: the heading "The work" with "a little less talk, a lot more work". No folder pile here.
-8. `.folders`: the five folders, in order. Each `section.folder` has `--k` (its index), `--fc` (body colour) and `--ft` (text colour), set from the `folders` array. The tab (`.f-tab`) and head (`.f-head`: script name, description, bullets, paper-clipped polaroid and arrow) are rendered from that array.
-   1. `#f-social` Social media: kept short on purpose. A compact head (no polaroid) and a sideways-scrolling strip of phones (`#feeds`), one per brand, with the brand's logo (or initials), category and Instagram link. Arrow buttons (`#fdP`, `#fdN`) scroll the strip. Clicking a phone opens that brand's screens in the lightbox.
-   2. `#f-previous` Previous work: two sub-tabs. **Grid layouts** (sticky side panel with a live counter, two columns with parallax on the second, strip reveal on each card) and **Creatives** (the stories, 9:16, grouped by brand).
-   3. `#f-design` Design: groups from `design` + `dGroups` (Novotel, Hosa, event posters, pitch decks, book cover).
-   4. `#f-branding` Branding: groups from `branding` + `bGroups` (Nuvia Hospitalities, Finesse Decor, Eterna, logo designs, Amafhh Herbarium).
-   5. `#f-print` Print: the Jamjar intro ("Sip. Savor. Scroll." and the Gin Seekers polaroid), then groups from `print` + `pGroups` (menus, invitations, personalised envelopes, planners/diaries/visiting cards, packaging, catalogues and flyers).
-   Every group shows its first 6 pieces; a "Show all N" button (`.pg-more`, `aria-expanded`) reveals the rest. Groups with a link show "See the project on Behance ↗".
-9. `#contact` (Mahogany Jam): "LET'S CREATE SOMETHING" / "Beautiful", a line saying she's available for retainers and one-off projects, then email (thesocialedit.bymunira@gmail.com), phone and WhatsApp, Behance and Instagram (@designedbymunira), and the white logo.
+1. `#top`: hero. Graph paper, the olive logo (`img/logo-olive.png`, recoloured to Olive Grove) with its wipe-in reveal, "Your story, our edit." on one line (`white-space: nowrap`, sized to fit 360px), a hand-drawn arrow that draws itself with the note "Open a Folder", and the five folder tabs (`#hPile`) peeking up from the bottom. No photos.
+2. `#about`: olive section with a curved top (`[data-curve]`, `--cry` set from scroll). One polaroid of `img/munira.jpg`, tumbling in with scroll, captioned "From Pencils to Pixels" (centred in the 64px strip at the bottom), and the faint coffee ring.
+3. `#services`: "What I bring to the table", five numbered services (Social Media; Content & Creative Direction; Branding & Identity; Graphic Design & Print; SEO & Performance Marketing, with Google Ads and Meta Ads), each with a one-line list of what's included and a link to its folder (SEO links to contact). Hover is text only.
+4. `#process`: "The Making of a Good Edit", four paper index cards, each with a line icon in Olive Grove in a Meadow Mist circle (speech bubbles, light bulb, pencil, sparkle). Two columns on phones.
+5. `#brands`: "Brands I've Collaborated With", the logo wall from the `logos` array: paper cards with the brand's cut-out logo, name, category and one line about it, each linking to the brand's Instagram. A sideways-scrolling strip at 600px and below.
+6. `#work`: the heading "The Work" with "A Little Less Talk, A Lot More Work". No folder pile here. (The accounts marquee was removed at Munira's request.)
+7. `.folders`: the five folders, in this order. Each `section.folder` has `--k` (its index), `--fc` (body colour) and `--ft` (text colour), set from the `folders` array. The tab (`.f-tab`) and head (`.f-head`: line icon, script name, one line) are rendered from that array; tabs carry the same icon. No bullet lists or polaroids in the heads.
+   1. `#f-social` Social Media ("Accounts I manage"): one phone (`#sp`) beside a list of brands (`#sl`). The phone is sticky; whichever row is nearest the phone's middle is the brand it shows (`socUpdate` in the scroll loop), so scrolling flips through the pages. Clicking a row scrolls it to the phone; tapping the phone opens that brand's screens in the lightbox. The list has top and bottom padding of half the phone's height so every row can reach the middle.
+   2. `#f-design` Design, 3. `#f-branding` Branding, 4. `#f-print` Print, 5. `#f-previous` Previous Work ("Aesthetic Feed Flow"): a grid of brand folders (`.bf`, `aria-expanded`). Opening one fills that folder's panel (`#bp-<folder>`) below the grid with the brand's heading, a line, its Behance or Instagram link and every piece; it scrolls into view. ✕ or a second click closes it. Only one brand per folder is open at a time.
+8. `#contact` (Mahogany Jam): "LET'S CREATE SOMETHING" / "Beautiful", "Have something in mind? Let's make it happen.", then email (thesocialedit.bymunira@gmail.com), phone and WhatsApp, Behance and Instagram (@designedbymunira), and a small white logo in the footer.
 
-**Folder tabs while reading (`.rail`):** on desktop the rail is a zero-height sticky strip under the nav. Each folder's tab appears there, at the same x position and `--k * --step` lower, the moment the folder's own tab reaches it, so tabs of passed folders stay as a cascade. At 760px and below it becomes one horizontal, scrollable tab bar under the nav that highlights the current folder (`.cur`, `aria-current`). Folder `scroll-margin-top` lines up with these positions, so in-page links land exactly.
+**Folder tabs while reading (`.rail`):** on desktop the rail is a zero-height sticky strip under the nav. Each folder's tab appears there, at the same x position and `--k * --step` lower, the moment the folder's own tab reaches it, so tabs of passed folders stay as a cascade. At 760px and below it becomes one horizontal, scrollable tab bar under the nav that highlights the current folder (`.is-cur`, `aria-current`; not `.cur`, which is the custom cursor's class). Folder `scroll-margin-top` lines up with these positions, so in-page links land exactly.
 
-**Lightbox (`#lb`, a native `<dialog>`):** every grid card, creative, design card and print item is a `<button class="vw" data-set="…" data-i="…">` with an accessible label, and its `::after` covers the whole item so a click anywhere opens it. Sets: `feeds`, `grids`, `creatives`, `design`, `branding`, `print`. Previous/next buttons, arrow keys, swipe, Esc, close button and backdrop click all work. Focus returns to the item on close. Page scroll and Lenis are stopped while it's open. The "view" cursor appears only over `[data-view]`, which is only set on items that open.
+**Lightbox (`#lb`, a native `<dialog>`):** every grid card, creative, design card and print item is a `<button class="vw" data-set="…" data-i="…">` with an accessible label, and its `::after` covers the whole item so a click anywhere opens it. Sets: `feed:<n>` (one per Instagram page) and `<folder>:<brand key>` (one per brand folder), so the counter and arrows stay inside one brand. Previous/next buttons, arrow keys, swipe, Esc, close button and backdrop click all work. Focus returns to the item on close. Page scroll and Lenis are stopped while it's open. The "view" cursor appears only over `[data-view]`, which is only set on items that open.
 
 Global extras: a custom cursor (`.cur`), a film-grain overlay, and a loader with a percentage counter that waits for the hero logo and the web fonts (with a 3 s fallback).
 
@@ -74,13 +69,10 @@ Global extras: a custom cursor (`.cur`), a film-grain overlay, and a loader with
 
 At the top of the script. To add work:
 
-- `brands` (Social media folder, phone strip): `['Name', 'Category', 'instagram_handle', ['screen-1','screen-2'], 'logo-stem']`. Screens are full phone screenshots at about 640×1387; the first is shown on the phone, all of them open in the lightbox. `logo-stem` is a file in `img/logos/` or `''` (initials are shown instead).
-- `logos` (logo wall): `['logo-stem', 'Brand', 'instagram_handle', '#tile background']`. Logos are square JPEGs in `img/logos/`, cropped with the logo's own background; the tile colour fills any gap.
-- `grids` (Previous work → Grid layouts): `['file-stem', width, height, 'Brand', 'Category']`. Width and height are the image's real pixel size, which prevents layout shift.
-- `stories` (Previous work → Creatives): `['file-stem', 'Brand']`, at 9:16. Grouped by brand in order of first appearance.
-- `design`, `branding`, `print` (folders 3 to 5) share one shape: `['file-stem', width, height, 'Title', 'Type', 'group', 'alt text']`. Files live in `img/design/`, `img/branding/` and `img/print/`. `group` is a key in that folder's table (`dGroups`, `bGroups`, `pGroups`): `key: ['Heading', 'One line about it', 'link or empty']`. Groups render in the table's order; a new project needs one table entry and its images. The first `menus` entry in `print` is the Gin Seekers polaroid and is left out of the grid.
-- `folders`: the five folders' id, label, colours, description, bullets and polaroid preview.
-- `accounts` and `agency`: the two marquee rows.
+- `brands` (Social Media phone): `['Name', 'Category', 'instagram_handle', ['screen-1','screen-2'], 'logo-stem']`. Screens are phone screenshots at 640×1387; the first shows on the phone, all of them open in the lightbox. `logo-stem` is a file in `img/logos/cut/` or `''` (initials are shown instead).
+- `logos` (logo wall): `['logo-stem', 'Brand', 'Category', 'One line about the brand', 'instagram_handle']`. Logos are transparent WebP cut-outs in `img/logos/cut/` (made from her logo files on black: pixels darker than the background threshold become transparent; Designers' Escape keeps its dark disc).
+- `design`, `branding`, `print`, `previous` share one shape: `['file-stem', width, height, 'Title', 'Type', 'brand key', 'alt text']`. Width and height are the image's real pixel size. Each has a brand table (`dBrands`, `bBrands`, `pBrands`, `wBrands`): `key: ['Brand', 'What is inside', 'One line about it', 'link or empty']`. Brand folders render in the table's order and show the first two pieces peeking out. A new brand needs one table entry and its pieces.
+- `folders`: the five folders' id, label, colours, one-line description and the two colours its brand folders alternate between (`'#bg/#text'`). `ICON` holds the five line icons.
 
 Images go in `img/` as JPEG: quality around 80, under 200 KB each, longest side 1000–1400 px (shrink rather than drop below quality 70). Every content image needs alt text.
 
@@ -89,7 +81,7 @@ Sources: the branding work came from Munira's PDFs (Finesse Brand Guidelines, Et
 ## Rules
 
 - Respect `prefers-reduced-motion`. Keep the existing guards (`RM`) and the CSS rule that switches motion off.
-- Don't put `overflow: hidden` on ancestors of the sticky elements (`.rail`, `.ph-stage`, `.gl-side`), or the pinning breaks. `html` and `body` use `overflow-x: clip`.
+- Don't put `overflow: hidden` on ancestors of the sticky elements (`.rail` and the Social Media phone `.sp`), or the pinning breaks. `html` and `body` use `overflow-x: clip`.
 - Keep text as real text (no text baked into images), with alt text on every content image.
 - Word reveals (`[data-split]` → `.w`) have padding and matching negative margin so script swashes are never clipped. Keep that room if you change them.
 - Test at 1920×1080, 1440×900, 1280×800, 1024×768, 768×1024, 390×844 and 360×740 before pushing. The phone section, the rail and the folder heads need the most care on mobile. Review screenshots go in `/review` (gitignored).
@@ -97,9 +89,9 @@ Sources: the branding work came from Munira's PDFs (Finesse Brand Guidelines, Et
 
 ## Open items (need Munira's input)
 
-- Fonts: the five WOFF2 files aren't in `fonts/` yet, so the site shows fallback fonts. Once they're added, re-check heading sizes and clipping at all seven sizes.
-- Logos: three brands in the Social media folder still show initials (A.M. Hasanali, Lily's Boutique, Ummehani Adnan Yamani). Add their logos to `img/logos/` and set the stem in `brands` (and `logos` for the wall).
-- Khao Man Gai Instagram link: there's none in the deck. It's no longer in the Social media folder but still appears in the accounts marquee.
+- Fonts: none of the WOFF2 files are in `fonts/` yet (Perandory, the three Century Gothic files, `AstonScript.woff2`), so the site shows fallback fonts; the script falls back to the device's cursive font (Comic Sans on Windows). Once they're added, re-check heading sizes and clipping at all seven sizes.
+- Logos: Ummehani Adnan Yamani still shows initials in the Social Media list and isn't on the logo wall.
+- The phone screens for Jet Set Go Egypt, Mariyam Tandiwala and Designers' Escape are public profile views (light Instagram web UI); the others are her own dark-mode screenshots. Swap in her screenshots if she has them.
 - Confirmation she's happy to show the work done at Detales Brand Communications, and the wedding invitations and envelopes (they show names).
 - Testimonials ("client love") were suggested but need real quotes from her clients before they go on the site.
 
