@@ -35,33 +35,37 @@ Colours come from Munira's palette card (Mahogany Jam, Almond Cream, Coconut Mil
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--olive` | `#6F6C43` Olive Grove | About background, Previous Work folder, icons and headings on light paper |
-| `--mahogany` | `#4C0000` Mahogany Jam | Social media folder, contact section |
-| `--meadow` | `#ACB090` Meadow Mist | Design folder, icon circles |
+| `--olive` | `#6F6C43` Olive Grove | About background, Design folder, icons, headings and service titles on light paper |
+| `--mahogany` | `#4C0000` Mahogany Jam | Social media folder, contact section, service titles on hover |
+| `--meadow` | `#ACB090` Meadow Mist | Branding folder, icon circles |
 | `--cream` | `#F0EAD8` Almond Cream | Page background (with the graph-paper grid), script accents on dark colours |
-| `--milk` / `--paper` | `#F1EEE6` Coconut Milk | Text on olive and mahogany, cards, polaroids, tab labels; Branding folder |
+| `--milk` / `--paper` | `#F1EEE6` Coconut Milk | Text on olive and mahogany, cards, polaroids, tab labels; Previous Work folder |
 | `--ink` | `#2a2914` | Body text |
 | `--soft` | `#5d5a40` | Small labels and secondary text on light backgrounds |
-| Print folder | `#E8E0CA` | One shade deeper than Almond Cream so its tab stands out from the page |
+| Print folder | `#E8E0CA` | One shade deeper than Almond Cream so its tab stands out from the page. Also the light brand folders in Design |
 
-Graph paper: olive lines at 6% opacity on 24px squares (`.paper` and `body`). The palette is fixed in light and dark modes because it's her brand. Text on Olive Grove must be Coconut Milk (`--milk`), not Almond Cream: Almond only reaches 4.48:1 there. Folders with light bodies (Design, Branding, Print) use ink text; don't put olive headings on Meadow Mist (2.4:1).
+The five folders run as one tonal blend, dark to light, in page order: Mahogany, Olive, Meadow, Print cream, Coconut Milk (Munira asked for the colours to blend without changing the order).
+
+Graph paper: olive lines at 6% opacity on 24px squares (`.paper` and `body`). The palette is fixed in light and dark modes because it's her brand. Text on Olive Grove must be Coconut Milk (`--milk`), not Almond Cream: Almond only reaches 4.48:1 there. Folders with light bodies (Branding, Print, Previous Work) use ink text; Design (olive) uses Coconut Milk; don't put olive headings on Meadow Mist (2.4:1).
 
 ## Page structure (top to bottom)
 
 1. `#top`: hero. Graph paper, the olive logo (`img/logo-olive.png`, recoloured to Olive Grove) with its wipe-in reveal, "Your story, our edit." on one line (`white-space: nowrap`, sized to fit 360px), a hand-drawn arrow that draws itself with the note "Open a Folder", and the five folder tabs (`#hPile`) peeking up from the bottom. No photos.
 2. `#about`: olive section with a curved top (`[data-curve]`, `--cry` set from scroll). One polaroid of `img/munira.jpg`, tumbling in with scroll, captioned "From Pencils to Pixels" (centred in the 64px strip at the bottom), and the faint coffee ring.
-3. `#services`: "What I bring to the table", five numbered services (Social Media; Content & Creative Direction; Branding & Identity; Graphic Design & Print; SEO & Performance Marketing, with Google Ads and Meta Ads), each with a one-line list of what's included and a link to its folder (SEO links to contact). Hover is text only.
+3. `#services`: "What I bring to the table", five numbered services (titles in Olive Grove, Mahogany Jam on hover) (Social Media; Content & Creative Direction; Branding & Identity; Graphic Design & Print; SEO & Performance Marketing, with Google Ads and Meta Ads), each with a one-line list of what's included and a link to its folder (SEO links to contact). Hover is text only.
 4. `#process`: "The Making of a Good Edit", four paper index cards, each with a line icon in Olive Grove in a Meadow Mist circle (speech bubbles, light bulb, pencil, sparkle). Two columns on phones.
-5. `#brands`: "Brands I've Collaborated With", the logo wall from the `logos` array: paper cards with the brand's cut-out logo, name, category and one line about it, each linking to the brand's Instagram. A sideways-scrolling strip at 600px and below.
+5. `#brands` ("Clients" in the nav, between Services and Work): "Brands I've Collaborated With", the logo wall from the `logos` array: small paper cards, five to a row, with the brand's cut-out logo, name, category and one line about it, each linking to the brand's Instagram. A sideways-scrolling strip at 600px and below.
 6. `#work`: the heading "The Work" with "A Little Less Talk, A Lot More Work". No folder pile here. (The accounts marquee was removed at Munira's request.)
 7. `.folders`: the five folders, in this order. Each `section.folder` has `--k` (its index), `--fc` (body colour) and `--ft` (text colour), set from the `folders` array. The tab (`.f-tab`) and head (`.f-head`: line icon, script name, one line) are rendered from that array; tabs carry the same icon. No bullet lists or polaroids in the heads.
-   1. `#f-social` Social Media ("Accounts I manage"): one phone (`#sp`) beside a list of brands (`#sl`). The phone is sticky; whichever row is nearest the phone's middle is the brand it shows (`socUpdate` in the scroll loop), so scrolling flips through the pages. Clicking a row scrolls it to the phone; tapping the phone opens that brand's screens in the lightbox. The list has top and bottom padding of half the phone's height so every row can reach the middle.
-   2. `#f-design` Design, 3. `#f-branding` Branding, 4. `#f-print` Print, 5. `#f-previous` Previous Work ("Aesthetic Feed Flow"): a grid of brand folders (`.bf`, `aria-expanded`). Opening one fills that folder's panel (`#bp-<folder>`) below the grid with the brand's heading, a line, its Behance or Instagram link and every piece; it scrolls into view. ✕ or a second click closes it. Only one brand per folder is open at a time.
+   1. `#f-social` Social Media ("Accounts I manage"; the last three rows are Smash Dock, Ummehani Adnan Yamani and A.M. Hasanali; Mariyam Tandiwala is not in this list, only on the logo wall and in Previous Work): one phone (`#sp`) beside a list of brands (`#sl`). The phone is sticky; whichever row is nearest the phone's middle is the brand it shows (`socUpdate` in the scroll loop), so scrolling flips through the pages. Clicking a row scrolls it to the phone; tapping the phone opens that brand's screens in the lightbox. The list has top and bottom padding of half the phone's height so every row can reach the middle.
+   2. `#f-design` Design, 3. `#f-branding` Branding, 4. `#f-print` Print, 5. `#f-previous` Previous Work ("Aesthetic Feed Flow"; also holds Jamjar Diner's menus, Little Food Co. and the Shalimar Hotel, which are not in Design or Print): a grid of brand folders (`.bf`, `aria-expanded`). Opening one fills that folder's panel (`#bp-<folder>`) below the grid with the brand's heading, a line, its Behance or Instagram link and every piece; it scrolls into view. ✕ or a second click closes it. Only one brand per folder is open at a time.
 8. `#contact` (Mahogany Jam): "LET'S CREATE SOMETHING" / "Beautiful", "Have something in mind? Let's make it happen.", then email (thesocialedit.bymunira@gmail.com), phone and WhatsApp, Behance and Instagram (@designedbymunira), and a small white logo in the footer.
 
 **Folder tabs while reading (`.rail`):** on desktop the rail is a zero-height sticky strip under the nav. Each folder's tab appears there, at the same x position and `--k * --step` lower, the moment the folder's own tab reaches it, so tabs of passed folders stay as a cascade. At 760px and below it becomes one horizontal, scrollable tab bar under the nav that highlights the current folder (`.is-cur`, `aria-current`; not `.cur`, which is the custom cursor's class). Folder `scroll-margin-top` lines up with these positions, so in-page links land exactly.
 
 **Lightbox (`#lb`, a native `<dialog>`):** every grid card, creative, design card and print item is a `<button class="vw" data-set="…" data-i="…">` with an accessible label, and its `::after` covers the whole item so a click anywhere opens it. Sets: `feed:<n>` (one per Instagram page) and `<folder>:<brand key>` (one per brand folder), so the counter and arrows stay inside one brand. Previous/next buttons, arrow keys, swipe, Esc, close button and backdrop click all work. Focus returns to the item on close. Page scroll and Lenis are stopped while it's open. The "view" cursor appears only over `[data-view]`, which is only set on items that open.
+
+Nav: the wordmark "The Social Edit" (`.mk`) sits outside `.top-nav` on purpose. The nav links use `mix-blend-mode: difference`; the wordmark must always stay black (`#111`), on a soft Almond Cream pill so it reads over dark sections. Nav links: About, Services, Clients, Work, Contact; Services hides at 640px and below, About at 400px and below.
 
 Global extras: a custom cursor (`.cur`), a film-grain overlay, and a loader with a percentage counter that waits for the hero logo and the web fonts (with a 3 s fallback).
 
@@ -70,9 +74,11 @@ Global extras: a custom cursor (`.cur`), a film-grain overlay, and a loader with
 At the top of the script. To add work:
 
 - `brands` (Social Media phone): `['Name', 'Category', 'instagram_handle', ['screen-1','screen-2'], 'logo-stem']`. Screens are phone screenshots at 640×1387; the first shows on the phone, all of them open in the lightbox. `logo-stem` is a file in `img/logos/cut/` or `''` (initials are shown instead).
-- `logos` (logo wall): `['logo-stem', 'Brand', 'Category', 'One line about the brand', 'instagram_handle']`. Logos are transparent WebP cut-outs in `img/logos/cut/` (made from her logo files on black: pixels darker than the background threshold become transparent; Designers' Escape keeps its dark disc).
+- `logos` (logo wall): `['logo-stem', 'Brand', 'Category', 'One line about the brand', 'instagram_handle']`. Logos are transparent WebP cut-outs in `img/logos/cut/`, made from her logo files on black: alpha comes from each pixel's brightest channel (dark pixels go fully transparent, so no black outlines), and edge pixels take the colour of the nearest solid pixel so there's no dark fringe. Designers' Escape loses its black disc and keeps only the gold.
 - `design`, `branding`, `print`, `previous` share one shape: `['file-stem', width, height, 'Title', 'Type', 'brand key', 'alt text']`. Width and height are the image's real pixel size. Each has a brand table (`dBrands`, `bBrands`, `pBrands`, `wBrands`): `key: ['Brand', 'What is inside', 'One line about it', 'link or empty']`. Brand folders render in the table's order and show the first two pieces peeking out. A new brand needs one table entry and its pieces.
 - `folders`: the five folders' id, label, colours, one-line description and the two colours its brand folders alternate between (`'#bg/#text'`). `ICON` holds the five line icons.
+
+Every image appears once on the whole site: don't put the same piece (or another photo of the same design) in two folders.
 
 Images go in `img/` as JPEG: quality around 80, under 200 KB each, longest side 1000–1400 px (shrink rather than drop below quality 70). Every content image needs alt text.
 
@@ -91,7 +97,7 @@ Sources: the branding work came from Munira's PDFs (Finesse Brand Guidelines, Et
 
 - Fonts: none of the WOFF2 files are in `fonts/` yet (Perandory, the three Century Gothic files, `AstonScript.woff2`), so the site shows fallback fonts; the script falls back to the device's cursive font (Comic Sans on Windows). Once they're added, re-check heading sizes and clipping at all seven sizes.
 - Logos: Ummehani Adnan Yamani still shows initials in the Social Media list and isn't on the logo wall.
-- The phone screens for Jet Set Go Egypt, Mariyam Tandiwala and Designers' Escape are public profile views (light Instagram web UI); the others are her own dark-mode screenshots. Swap in her screenshots if she has them.
+- The phone screens for Jet Set Go Egypt and Designers' Escape are public profile views (light Instagram web UI); the others are her own dark-mode screenshots. Swap in her screenshots if she has them.
 - Confirmation she's happy to show the work done at Detales Brand Communications, and the wedding invitations and envelopes (they show names).
 - Testimonials ("client love") were suggested but need real quotes from her clients before they go on the site.
 
