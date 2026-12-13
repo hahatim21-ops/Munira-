@@ -2,9 +2,9 @@
   "cleanUrls": true,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "the-social-edit-flame.vercel.app" }],
-      "destination": "https://thesocialedit-bymunira.vercel.app/:path*",
+      "destination": "https://thesocialedit-bymunira.vercel.app/$1",
       "permanent": true
     }
   ],
