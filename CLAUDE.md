@@ -19,13 +19,13 @@ Keep it static unless asked otherwise. If you split files, use `css/site.css` an
 
 ## Fonts
 
-Only the fonts Munira chose, self-hosted from `fonts/` as WOFF2 (licensed files supplied by the client; never swap in free look-alikes or download them from font sites without asking her). The script font is the one agreed exception: on 2026-12-26 she asked for one simple cursive on every device, so it is now Allura (free, SIL Open Font License, `fonts/Allura-OFL.txt`). Do not change the heading or body fonts unless she asks:
+Only the fonts Munira chose, self-hosted from `fonts/` as WOFF2 (licensed files supplied by the client; never swap in free look-alikes or download them from font sites without asking her). The script font is the one agreed exception: she wanted one simple handwriting font on every device and, shown Allura next to a rounded Comic Sans look, chose the rounded one everywhere (2026-12-26). It is Comic Neue Bold (free, SIL Open Font License, `fonts/ComicNeue-OFL.txt`); Comic Sans itself is not licensed for the web. Do not change the heading or body fonts unless she asks:
 
 | Role | Family | Files | Fallback stack |
 | --- | --- | --- | --- |
 | Display: headings, folder titles, brand names, big numbers | Perandory | `Perandory-Regular.woff2` | Didot, "Bodoni 72", Georgia, serif |
 | Body, labels, nav, captions, buttons | Century Gothic (`CenturyGothicWeb` in CSS) | `CenturyGothic.woff2`, `CenturyGothic-Italic.woff2`, `CenturyGothic-Bold.woff2` | "Century Gothic", "Questrial", "Avenir Next", system-ui, sans-serif |
-| Script accents: "Beautiful", folder names, the polaroid caption, "My Creative Journey", "Aesthetic Feed Flow" | Allura (`AlluraWeb` in CSS; replaced Aston Script, whose file never arrived) | `Allura-Regular.woff2` (preloaded; no `local()` or named device fonts, so phones and computers always match) | cursive |
+| Script accents: "Beautiful", folder names, the polaroid caption, "My Creative Journey", "Aesthetic Feed Flow" | Comic Neue Bold (`ComicNeueWeb` in CSS, declared as weight 400) | `ComicNeue-Bold.woff2` (preloaded; no `local()` or named device fonts, so phones and computers always match) | cursive |
 
 Copy uses Title Case for names, headings, labels and categories ("Social Media", "Ethnic Women’s Wear"); descriptions stay in sentence case. Headings (`h1`–`h3`) are uppercase Perandory with 0.01em letter spacing and line-height around 1.05. Script text inside a heading resets to `text-transform: none`. The CSS variables are `--f-display`, `--f-body` and `--f-script`.
 

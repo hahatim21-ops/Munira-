@@ -5,21 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Social Edit by Munira</title>
 <meta name="description" content="The Social Edit by Munira: graphic design and social media management by Munira Sampalwala.">
-<link rel="preload" href="fonts/Allura-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ComicNeue-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* VOICE  warm, editorial, a little playful: a designer with a coffee in hand
    IDEA   her work kept like paper file folders on a graph-paper desk
    COLOUR her palette: Mahogany Jam #4C0000, Olive Grove #6F6C43, Meadow Mist #ACB090, Almond Cream #F0EAD8, Coconut Milk #F1EEE6
-   TYPE   Perandory (display, uppercase headings), Century Gothic (body), Allura (script, the same file on every device) */
+   TYPE   Perandory (display, uppercase headings), Century Gothic (body), Comic Neue Bold (script, the same file on every device) */
 @font-face{font-family:"Perandory";src:url(fonts/Perandory-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"CenturyGothicWeb";src:url(fonts/CenturyGothic.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"CenturyGothicWeb";src:url(fonts/CenturyGothic-Italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:"CenturyGothicWeb";src:url(fonts/CenturyGothic-Bold.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:"AlluraWeb";src:url(fonts/Allura-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:block}
+/* the bold cut, declared as 400 because script text is set at normal weight */
+@font-face{font-family:"ComicNeueWeb";src:url(fonts/ComicNeue-Bold.woff2) format("woff2");font-weight:400;font-style:normal;font-display:block}
 :root{--olive:#6F6C43;--olive-d:#4f4d2f;--mahogany:#4C0000;--meadow:#ACB090;--cream:#F0EAD8;--milk:#F1EEE6;--paper:#F1EEE6;--ink:#2a2914;--soft:#5d5a40;
   --f-display:"Perandory",Didot,"Bodoni 72",Georgia,serif;
   --f-body:"CenturyGothicWeb","Century Gothic","Questrial","Avenir Next",system-ui,sans-serif;
-  --f-script:"AlluraWeb",cursive;
+  --f-script:"ComicNeueWeb",cursive;
   --navh:64px;--step:10px;--tabh:44px;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
@@ -125,7 +126,7 @@ section,header{scroll-margin-top:var(--navh)}
 .about{background:var(--olive);color:var(--milk);padding:clamp(80px,12vh,140px) max(6vw,16px) clamp(56px,9vh,110px)}
 .ab{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center}
 .ab h2{font-size:clamp(40px,5.4vw,80px);margin:0 0 .4em}
-.ab h2 em{display:block;font-family:var(--f-script);font-style:normal;text-transform:none;letter-spacing:0;font-size:1.09em;line-height:1.1;color:var(--milk);margin-top:.1em}
+.ab h2 em{display:block;font-family:var(--f-script);font-style:normal;text-transform:none;letter-spacing:0;font-size:.86em;line-height:1.25;color:var(--milk);margin-top:.1em}
 .ab p{font-size:clamp(16px,1.4vw,19px);max-width:52ch;color:var(--milk)}
 .ab .lab{color:var(--milk)}
 .pol-stage{position:relative;height:clamp(420px,42vw,560px);display:grid;place-items:center}
@@ -135,7 +136,7 @@ section,header{scroll-margin-top:var(--navh)}
 .pol.missing img{visibility:hidden}
 .pol.missing .pimg::after{content:"photo: img/munira.jpg";position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);font-size:13px;letter-spacing:.06em}
 .pol{container-type:inline-size}
-.pol figcaption{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:center;padding:0 10px 2px;text-align:center;color:var(--ink);font-size:min(38px,11cqw);line-height:1.2;white-space:nowrap}
+.pol figcaption{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:center;padding:0 10px 2px;text-align:center;color:var(--ink);font-size:min(28px,7.6cqw);line-height:1.2;white-space:nowrap}
 .pol .clip{top:-38px;left:22%;rotate:-6deg}
 .ring{position:absolute;left:8%;top:6%;width:170px;opacity:.5;pointer-events:none}
 @media (max-width:760px){.ab{grid-template-columns:1fr}.pol-stage{height:400px}}
@@ -242,7 +243,7 @@ section,header{scroll-margin-top:var(--navh)}
 .cover{padding:clamp(60px,10vh,110px) max(3vw,10px) clamp(10px,2vh,20px);position:relative;z-index:1}
 .cover-head{max-width:1240px;margin:0 auto clamp(30px,5vh,56px);padding:0 max(3vw,6px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 40px}
 .cover-head h2{font-size:clamp(48px,7vw,110px);margin:0;color:var(--olive)}
-.cover-head .script{font-size:clamp(39px,4.6vw,64px);color:var(--olive);margin:0;line-height:1.22}
+.cover-head .script{font-size:clamp(28px,3.5vw,50px);color:var(--olive);margin:0;line-height:1.35}
 </style>
 <section class="cover" id="work" aria-labelledby="h-work">
   <div class="cover-head" data-io><div><p class="lab">Portfolio</p><h2 id="h-work" data-split>The Work</h2></div><p class="script">A Little Less Talk, A Lot More Work</p></div>
@@ -268,7 +269,7 @@ section,header{scroll-margin-top:var(--navh)}
 .f-head{max-width:1280px;margin:0 auto;padding:clamp(40px,7vh,76px) max(5vw,20px) clamp(24px,4vh,44px)}
 .f-intro{display:flex;align-items:center;gap:clamp(14px,2vw,26px)}
 .f-ic{flex:none;width:clamp(52px,5.6vw,76px);height:clamp(52px,5.6vw,76px);border-radius:50%;display:grid;place-items:center;border:1.5px solid currentColor;opacity:.9}
-.f-name{font-size:clamp(53px,7.1vw,110px);line-height:1.05;margin:0;padding:.05em .12em .12em 0}
+.f-name{font-size:clamp(38px,5.7vw,88px);line-height:1.2;margin:0;padding:.05em .12em .12em 0}
 .f-desc{font-size:clamp(17px,1.5vw,21px);line-height:1.4;margin:.1em 0 0;max-width:46ch}
 .f-sec{max-width:1280px;margin:0 auto;padding:0 max(5vw,20px)}
 @media (prefers-reduced-motion:reduce){.f-tab,.f-head{transform:none}}
@@ -321,7 +322,7 @@ section,header{scroll-margin-top:var(--navh)}
 }
 
 /* folders 2 to 5: a little paper folder per brand; opening one shows all of its work below */
-.bf-kicker{font-size:clamp(39px,4.6vw,64px);line-height:1.15;margin:0 0 clamp(16px,3vh,30px)}
+.bf-kicker{font-size:clamp(28px,3.5vw,50px);line-height:1.3;margin:0 0 clamp(16px,3vh,30px)}
 .bfs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:clamp(26px,3.6vw,40px) clamp(14px,2vw,26px)}
 .bf{all:unset;cursor:pointer;position:relative;display:block;width:100%;aspect-ratio:5/4;perspective:700px;color:var(--mt)}
 .bf:focus-visible{outline:2px solid currentColor;outline-offset:6px;border-radius:10px}
@@ -408,7 +409,7 @@ section,header{scroll-margin-top:var(--navh)}
 .ct{position:relative;z-index:8;background:var(--mahogany);color:var(--milk);padding:clamp(80px,13vh,150px) max(6vw,16px) 36px;overflow:hidden}
 .ct-in{max-width:1240px;margin:0 auto}
 .ct h2{font-size:clamp(44px,6.4vw,100px);line-height:1;margin:0}
-.ct h2 .script{display:block;font-size:1.44em;line-height:1.13;color:var(--milk);padding:0 .3em .15em .5em;clip-path:inset(-25% 100% -40% -25%);transition:clip-path 2s cubic-bezier(.65,0,.2,1) .5s}
+.ct h2 .script{display:block;font-size:1.15em;line-height:1.35;color:var(--milk);padding:0 .3em .15em .5em;clip-path:inset(-25% 100% -40% -25%);transition:clip-path 2s cubic-bezier(.65,0,.2,1) .5s}
 .ct .in .script{clip-path:inset(-25% -25% -40% -25%)}
 .ct-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),auto));gap:30px;margin-top:clamp(40px,6vh,70px);padding-top:30px;border-top:1px solid rgba(241,238,230,.3)}
 .ct-grid .lab{color:var(--milk);margin:0 0 6px}
