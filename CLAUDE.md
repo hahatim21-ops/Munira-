@@ -19,13 +19,13 @@ Keep it static unless asked otherwise. If you split files, use `css/site.css` an
 
 ## Fonts
 
-Only the fonts Munira chose, self-hosted from `fonts/` as WOFF2 (licensed files supplied by the client; never swap in free look-alikes or download them from font sites):
+Only the fonts Munira chose, self-hosted from `fonts/` as WOFF2 (licensed files supplied by the client; never swap in free look-alikes or download them from font sites without asking her). The script font is the one agreed exception: on 2026-12-26 she asked for one simple cursive on every device, so it is now Allura (free, SIL Open Font License, `fonts/Allura-OFL.txt`). Do not change the heading or body fonts unless she asks:
 
 | Role | Family | Files | Fallback stack |
 | --- | --- | --- | --- |
 | Display: headings, folder titles, brand names, big numbers | Perandory | `Perandory-Regular.woff2` | Didot, "Bodoni 72", Georgia, serif |
 | Body, labels, nav, captions, buttons | Century Gothic (`CenturyGothicWeb` in CSS) | `CenturyGothic.woff2`, `CenturyGothic-Italic.woff2`, `CenturyGothic-Bold.woff2` | "Century Gothic", "Questrial", "Avenir Next", system-ui, sans-serif |
-| Script accents: "Beautiful", folder names, the polaroid caption, "My Creative Journey", "Aesthetic Feed Flow" | Aston Script (Munira asked for it in place of Amoresa, on every screen size) | `AstonScript.woff2` (also picked up from an installed copy via `local()`) | "Snell Roundhand", cursive |
+| Script accents: "Beautiful", folder names, the polaroid caption, "My Creative Journey", "Aesthetic Feed Flow" | Allura (`AlluraWeb` in CSS; replaced Aston Script, whose file never arrived) | `Allura-Regular.woff2` (preloaded; no `local()` or named device fonts, so phones and computers always match) | cursive |
 
 Copy uses Title Case for names, headings, labels and categories ("Social Media", "Ethnic Women’s Wear"); descriptions stay in sentence case. Headings (`h1`–`h3`) are uppercase Perandory with 0.01em letter spacing and line-height around 1.05. Script text inside a heading resets to `text-transform: none`. The CSS variables are `--f-display`, `--f-body` and `--f-script`.
 
@@ -95,7 +95,7 @@ Sources: the branding work came from Munira's PDFs (Finesse Brand Guidelines, Et
 
 ## Open items (need Munira's input)
 
-- Fonts: none of the WOFF2 files are in `fonts/` yet (Perandory, the three Century Gothic files, `AstonScript.woff2`), so the site shows fallback fonts; the script falls back to the device's cursive font (Comic Sans on Windows). Once they're added, re-check heading sizes and clipping at all seven sizes.
+- Fonts: the Perandory and three Century Gothic WOFF2 files are not in `fonts/` yet, so headings and body text show fallback fonts, which differ between devices. Once they're added, re-check heading sizes and clipping at all seven sizes.
 - Logos: Ummehani Adnan Yamani still shows initials in the Social Media list and isn't on the logo wall.
 - The phone screens for Jet Set Go Egypt and Designers' Escape are public profile views (light Instagram web UI); the others are her own dark-mode screenshots. Swap in her screenshots if she has them.
 - Confirmation she's happy to show the work done at Detales Brand Communications, and the wedding invitations and envelopes (they show names).
